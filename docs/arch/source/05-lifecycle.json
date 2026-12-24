@@ -1,0 +1,126 @@
+{
+  "schema_version": 3,
+  "diagram_type": "lifecycle",
+  "meta": {
+    "title": "The life of one reservation",
+    "locale": "en",
+    "output": "05-lifecycle.html",
+    "quality_profile": "showcase"
+  },
+  "mainPath": [
+    "free",
+    "review",
+    "active",
+    "cancel_review",
+    "cancelled"
+  ],
+  "states": [
+    {
+      "id": "free",
+      "type": "start",
+      "label": "Free slot",
+      "sublabel": "no active booking",
+      "detail": "A slot is one instrument for one hour on the lab booking day.",
+      "step": "01"
+    },
+    {
+      "id": "review",
+      "type": "waiting",
+      "label": "Reserve review",
+      "sublabel": "slot is not held",
+      "detail": "A temporary proposal with its own ID. Nothing is saved yet.",
+      "step": "02"
+    },
+    {
+      "id": "active",
+      "type": "success",
+      "label": "Active",
+      "sublabel": "slot is occupied",
+      "detail": "A saved booking with its own ID.",
+      "step": "03"
+    },
+    {
+      "id": "cancel_review",
+      "type": "waiting",
+      "label": "Cancel review",
+      "sublabel": "booking still active",
+      "detail": "The saved status stays Active until Confirm passes its recheck.",
+      "step": "04"
+    },
+    {
+      "id": "cancelled",
+      "type": "neutral",
+      "label": "Cancelled",
+      "sublabel": "slot is free again",
+      "detail": "The booking keeps its ID and stays in the history.",
+      "step": "05",
+      "tag": "final"
+    },
+    {
+      "id": "not_saved",
+      "type": "failure",
+      "label": "Not reserved",
+      "sublabel": "schedule unchanged",
+      "detail": "The app explains the issue and lets the member try again."
+    }
+  ],
+  "transitions": [
+    {
+      "id": "free-review",
+      "from": "free",
+      "to": "review",
+      "label": "Reserve, slot is free"
+    },
+    {
+      "id": "review-active",
+      "from": "review",
+      "to": "active",
+      "label": "Confirm, recheck passes",
+      "variant": "emphasis"
+    },
+    {
+      "id": "active-cancel-review",
+      "from": "active",
+      "to": "cancel_review",
+      "label": "Cancel, one owned match"
+    },
+    {
+      "id": "cancel-review-cancelled",
+      "from": "cancel_review",
+      "to": "cancelled",
+      "label": "Confirm, recheck passes",
+      "variant": "emphasis"
+    },
+    {
+      "id": "review-not-saved",
+      "from": "review",
+      "to": "not_saved",
+      "label": "Back or conflict",
+      "variant": "security"
+    },
+    {
+      "id": "cancel-review-active",
+      "from": "cancel_review",
+      "to": "active",
+      "label": "Back"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Two saved states only",
+      "items": [
+        "The database stores Active or Cancelled. Both reviews are temporary and are not stored statuses.",
+        "A member switch, Reset or a new request also closes an open review. A review does not expire."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "A cancelled booking never reopens",
+      "items": [
+        "A later reservation for the same slot gets a new ID.",
+        "If the booking is no longer active at Confirm, the app explains this and changes nothing."
+      ]
+    }
+  ]
+}

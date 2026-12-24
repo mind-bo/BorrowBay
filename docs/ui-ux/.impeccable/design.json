@@ -1,0 +1,389 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-24T07:35:43Z",
+  "title": "Design System: BorrowBay",
+  "extensions": {
+    "colorMeta": {
+      "ultramarine": {
+        "role": "primary",
+        "displayName": "Ultramarine",
+        "canonical": "#1d2fb8",
+        "tonalRamp": [
+          "#10153d",
+          "#121d73",
+          "#1a2aa3",
+          "#2237d8",
+          "#5364e4",
+          "#8894ec",
+          "#b9bff4",
+          "#ebedfa"
+        ]
+      },
+      "ultramarine-tint": {
+        "role": "neutral",
+        "displayName": "Ultramarine Tint",
+        "canonical": "#dfe3fb",
+        "tonalRamp": [
+          "#0e153e",
+          "#0f1d76",
+          "#152aa8",
+          "#1c38de",
+          "#4e64e9",
+          "#8594f0",
+          "#b6c0f6",
+          "#eaedfa"
+        ]
+      },
+      "ground": {
+        "role": "neutral",
+        "displayName": "Cool Ground",
+        "canonical": "#f5f6f8",
+        "tonalRamp": [
+          "#21242c",
+          "#373e4e",
+          "#4e596f",
+          "#677693",
+          "#8a96ad",
+          "#aeb6c6",
+          "#cfd4dd",
+          "#f0f2f4"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "White Surface",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#262626",
+          "#424242",
+          "#5e5e5e",
+          "#7d7d7d",
+          "#9c9c9c",
+          "#bababa",
+          "#d6d6d6",
+          "#f2f2f2"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#101014",
+        "tonalRamp": [
+          "#23232a",
+          "#3b3b4a",
+          "#545469",
+          "#6f6f8b",
+          "#9090a7",
+          "#b2b2c2",
+          "#d2d2db",
+          "#f1f1f3"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Soft Ink",
+        "canonical": "#474a5c",
+        "tonalRamp": [
+          "#22232a",
+          "#3a3c4b",
+          "#52566b",
+          "#6d718d",
+          "#8f92a8",
+          "#b1b4c3",
+          "#d1d2db",
+          "#f1f1f4"
+        ]
+      },
+      "slate-line": {
+        "role": "neutral",
+        "displayName": "Slate Line",
+        "canonical": "#5a5d70",
+        "tonalRamp": [
+          "#23242a",
+          "#3b3d4a",
+          "#545769",
+          "#6f738b",
+          "#9194a6",
+          "#b3b5c2",
+          "#d2d3db",
+          "#f1f1f3"
+        ]
+      },
+      "poster-yellow": {
+        "role": "secondary",
+        "displayName": "Poster Yellow",
+        "canonical": "#ffd21f",
+        "tonalRamp": [
+          "#453908",
+          "#856a00",
+          "#bd9700",
+          "#fac800",
+          "#ffd738",
+          "#ffe375",
+          "#ffefad",
+          "#fcf8e8"
+        ]
+      },
+      "vermilion": {
+        "role": "tertiary",
+        "displayName": "Vermilion",
+        "canonical": "#b8300f",
+        "tonalRamp": [
+          "#40160c",
+          "#7b200a",
+          "#ae2e0e",
+          "#e73c13",
+          "#f06847",
+          "#f59780",
+          "#f9c1b4",
+          "#fbedea"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The hour range on the review and booked blocks, and the booking date on the start screen."
+      },
+      "wordmark": {
+        "displayName": "Wordmark",
+        "purpose": "The product name in the masthead."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Block and dialog headings, instrument and booking ID lines, start lead and example heading."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Messages, notes, table cells and input."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Member label, source line, controls, waiting line, table caption, notice and equipment list."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "press",
+        "value": "translateY(1px)",
+        "purpose": "Active state of block and dialog buttons. No transition."
+      },
+      {
+        "name": "disclosure",
+        "value": "rotate(180deg)",
+        "purpose": "Chevron of an open source. No transition."
+      },
+      {
+        "name": "waiting-pulse",
+        "value": "1.1s ease-out 4 (opacity 0.2 at 50%), 0.2s offsets",
+        "purpose": "Waiting marks. Ends within 5s. None under reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "table-fixed",
+        "value": "40rem"
+      },
+      {
+        "name": "narrow",
+        "value": "36rem"
+      },
+      {
+        "name": "narrowest",
+        "value": "22rem"
+      },
+      {
+        "name": "short-height",
+        "value": "32rem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "Back on a review block and Keep bookings in the Reset dialog.",
+      "html": "<button class=\"ds-btn\">Back</button>",
+      "css": ".ds-btn{font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:1.125rem;line-height:1.45;font-variant-numeric:tabular-nums;border-radius:0;min-height:3rem;min-width:7.5rem;padding:.625rem 2.25rem;font-weight:800;white-space:nowrap;cursor:pointer;background:transparent;color:var(--ink,#101014);border:2px solid var(--ink,#101014)} .ds-btn:hover{background:var(--surface,#fff)} .ds-btn:active{transform:translateY(1px)} .ds-btn:focus-visible{outline:3px solid var(--ink,#101014);outline-offset:3px}"
+    },
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Confirm on a review block and Reset in the dialog.",
+      "html": "<button class=\"ds-btn-primary\">Confirm</button>",
+      "css": ".ds-btn-primary{font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:1.125rem;line-height:1.45;font-variant-numeric:tabular-nums;border-radius:0;min-height:3rem;min-width:7.5rem;padding:.625rem 2.25rem;font-weight:800;white-space:nowrap;cursor:pointer;background:var(--ink,#101014);color:var(--surface,#fff);border:2px solid var(--ink,#101014)} .ds-btn-primary:hover{background:var(--blue,#1d2fb8);border-color:var(--blue,#1d2fb8)} .ds-btn-primary:active{transform:translateY(1px)} .ds-btn-primary:focus-visible{outline:3px solid var(--ink,#101014);outline-offset:3px}"
+    },
+    {
+      "name": "Masthead",
+      "kind": "nav",
+      "refersTo": "masthead",
+      "description": "Wordmark, demo member and Reset.",
+      "html": "<header class=\"ds-mast\"><span class=\"ds-word\">BorrowBay</span><label>Demo member <select class=\"ds-select\"><option>Maya</option><option>Leo</option></select></label><button class=\"ds-reset\">Reset</button></header>",
+      "css": ".ds-mast{font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:1.125rem;line-height:1.45;font-variant-numeric:tabular-nums;border-radius:0;display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1rem;padding:1rem clamp(min(1rem,5vw),3vw,2.5rem);background:var(--blue,#1d2fb8);color:var(--surface,#fff);font-weight:700} .ds-mast label{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem} .ds-word{font-size:2.25rem;font-weight:800;letter-spacing:-.02em;line-height:1.1;margin-inline-end:auto} .ds-select{font:inherit;border-radius:0;min-height:2.75rem;min-width:8rem;padding:.5rem .75rem;background:var(--surface,#fff);color:var(--ink,#101014);border:2px solid var(--surface,#fff)} .ds-reset{font:inherit;border-radius:0;min-height:2.75rem;padding:.5rem 1.25rem;background:transparent;color:var(--surface,#fff);border:2px solid var(--surface,#fff);cursor:pointer} .ds-reset:hover{background:var(--surface,#fff);color:var(--blue,#1d2fb8)} .ds-reset:active{background:var(--surface,#fff);color:var(--blue,#1d2fb8)} .ds-reset:focus-visible{outline:3px solid var(--surface,#fff);outline-offset:3px} .ds-select:focus-visible{outline:3px solid var(--surface,#fff);outline-offset:3px}"
+    },
+    {
+      "name": "Member Message",
+      "kind": "custom",
+      "refersTo": "member-message",
+      "description": "The member's turn, aligned right.",
+      "html": "<div class=\"ds-msg\">Reserve it for one hour.</div>",
+      "css": ".ds-msg{font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:1.125rem;line-height:1.45;font-variant-numeric:tabular-nums;border-radius:0;margin-left:auto;width:fit-content;max-width:85%;padding:.625rem 1.125rem;background:var(--blue-tint,#dfe3fb);color:var(--ink,#101014)}"
+    },
+    {
+      "name": "Citation",
+      "kind": "custom",
+      "refersTo": "passage",
+      "description": "Source line with an expandable quoted passage.",
+      "html": "<details class=\"ds-source\"><summary><span class=\"ds-id\">P3</span><span class=\"ds-title\">Camera collection policy</span><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M3 6l5 5 5-5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/></svg></summary><blockquote class=\"ds-passage\"><p>Collect the thermal camera at the front desk. Bring your lab badge.</p><cite>Policy P3</cite></blockquote></details>",
+      "css": ".ds-source{font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:1.125rem;line-height:1.45;font-variant-numeric:tabular-nums;border-radius:0;color:var(--ink,#101014)} .ds-source summary{display:inline-flex;align-items:center;flex-wrap:wrap;gap:.75rem;min-height:2rem;list-style:none;cursor:pointer;font-weight:700} .ds-source summary:hover .ds-title{text-decoration:underline;text-underline-offset:.2em} .ds-id{background:var(--ink,#101014);color:var(--surface,#fff);padding:.125rem .625rem} .ds-source svg{width:1rem;height:1rem} .ds-source[open] svg{transform:rotate(180deg)} .ds-passage{margin:.5rem 0 0;padding:.75rem 1.125rem;background:var(--surface,#fff)} .ds-passage p{margin:0} .ds-passage cite{display:block;font-style:normal;color:var(--ink-soft,#474a5c)} .ds-source summary:focus-visible{outline:3px solid var(--blue,#1d2fb8);outline-offset:3px} .ds-source{margin-top:.375rem} .ds-source+.ds-source{margin-top:.25rem} .ds-source[open]+.ds-source{margin-top:.75rem}"
+    },
+    {
+      "name": "Review Block",
+      "kind": "card",
+      "refersTo": "review-block",
+      "description": "The pending reservation or cancellation, before Confirm.",
+      "html": "<section class=\"ds-review\"><h2>Review reservation for Maya on January 15</h2><p class=\"ds-time\">10:00–11:00</p><p class=\"ds-what\">Thermal camera (CAM-01), Eastern time</p><div class=\"ds-actions\"><p><strong>Not booked yet.</strong> This slot is still available to other members.</p><button class=\"ds-back\">Back</button><button class=\"ds-ok\">Confirm</button></div></section>",
+      "css": ".ds-review{font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:1.125rem;line-height:1.45;font-variant-numeric:tabular-nums;border-radius:0;background:var(--yellow,#ffd21f);color:var(--ink,#101014);padding:1.375rem clamp(1rem,4vw,1.875rem) 1.5rem} .ds-review h2,.ds-review p{margin:0} .ds-review h2{font-size:1.375rem;font-weight:800;line-height:1.25} .ds-time{font-size:clamp(2.5rem,15.5vw,6rem);font-weight:800;line-height:1.05;letter-spacing:-.035em;padding-block:.375rem} .ds-what{font-size:1.375rem;font-weight:700} .ds-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:.75rem;margin-top:.875rem} .ds-actions p{margin-inline-end:auto} .ds-back,.ds-ok{font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:1.125rem;line-height:1.45;font-variant-numeric:tabular-nums;border-radius:0;min-height:3rem;min-width:7.5rem;padding:.625rem 2.25rem;font-weight:800;white-space:nowrap;cursor:pointer;border:2px solid var(--ink,#101014)} .ds-back{background:transparent;color:var(--ink,#101014)} .ds-back:hover{background:var(--surface,#fff)} .ds-ok{background:var(--ink,#101014);color:var(--surface,#fff)} .ds-ok:hover{background:var(--blue,#1d2fb8);border-color:var(--blue,#1d2fb8)} .ds-back:active,.ds-ok:active{transform:translateY(1px)} .ds-back:focus-visible{outline:3px solid var(--ink,#101014);outline-offset:3px} .ds-ok:focus-visible{outline:3px solid var(--ink,#101014);outline-offset:3px}"
+    },
+    {
+      "name": "Composer",
+      "kind": "input",
+      "refersTo": "composer-field",
+      "description": "Message input with Send. Grows to 8 lines. Send wraps when the field is narrow and is disabled while the member waits.",
+      "html": "<div class=\"ds-field\"><textarea rows=\"1\" aria-label=\"Message\" placeholder=\"Ask about equipment or manage a booking\"></textarea><button class=\"ds-send\">Send</button></div>",
+      "css": ".ds-field{display:flex;flex-wrap:wrap;background:var(--surface,#fff);border:2px solid var(--line,#5a5d70)} .ds-field:focus-within{border-color:var(--blue,#1d2fb8);outline:3px solid var(--blue,#1d2fb8);outline-offset:2px} .ds-field textarea{font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:1.125rem;line-height:1.45;font-variant-numeric:tabular-nums;border-radius:0;flex:1 1 8rem;field-sizing:content;max-height:8lh;overflow-y:auto;min-width:0;min-height:3.25rem;padding:.8rem 1.25rem;border:0;background:transparent;color:var(--ink,#101014);resize:none;outline:none;caret-color:var(--blue,#1d2fb8)} .ds-field textarea::placeholder{color:var(--ink-soft,#474a5c)} .ds-send{font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:1.125rem;line-height:1.45;font-variant-numeric:tabular-nums;border-radius:0;border:0;background:transparent;color:var(--blue,#1d2fb8);font-weight:800;padding-inline:1.25rem;margin-inline-start:auto;min-height:3rem;cursor:pointer} .ds-send:hover{background:var(--blue-tint,#dfe3fb)} .ds-send:active{background:var(--blue-tint,#dfe3fb)} .ds-send:focus-visible{outline:3px solid var(--blue,#1d2fb8);outline-offset:3px} .ds-send[aria-disabled=\"true\"]{color:var(--ink-soft,#474a5c);background:var(--ground,#f5f6f8);font-weight:400;cursor:default}"
+    },
+    {
+      "name": "Start Screen",
+      "kind": "custom",
+      "description": "Empty conversation: optional notice, booking date, equipment and example questions.",
+      "html": "<section class=\"ds-start\"><p class=\"ds-notice\" role=\"status\">Demo reset. The three starting bookings are active again.</p><h2>January 15</h2><p class=\"ds-lead\">Book lab equipment for tomorrow.</p><ul class=\"ds-eq\"><li>Oscilloscope (OSC-01)</li><li>Thermal camera (CAM-01)</li><li>Logic analyzer (LOG-01)</li></ul><p>Each slot is one hour and starts on the hour, from 08:00 to 17:00 Eastern time. Nothing changes until you select Confirm.</p><h3>You can ask</h3><ul><li>“What have I booked?”</li></ul></section>",
+      "css": ".ds-start{font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:1.125rem;line-height:1.45;font-variant-numeric:tabular-nums;color:var(--ink,#101014)} .ds-start h2,.ds-start h3,.ds-start p,.ds-start ul{margin:0;padding:0;list-style:none} .ds-start h2{font-size:clamp(2.5rem,15.5vw,6rem);font-weight:800;line-height:1.05;letter-spacing:-.035em} .ds-start .ds-lead,.ds-start h3{font-size:1.375rem;font-weight:800;line-height:1.25} .ds-start .ds-lead{margin-top:.75rem} .ds-start .ds-notice{background:var(--surface,#fff);padding:.625rem 1.125rem;margin-bottom:1rem;font-weight:700} .ds-start .ds-eq{margin-block:1rem;font-weight:700} .ds-start h3{margin:1.5rem 0 .25rem}"
+    },
+    {
+      "name": "Waiting Indicator",
+      "kind": "custom",
+      "refersTo": "waiting-mark",
+      "description": "Shown in the answer position until the reply arrives. The line reads Trying again after Retry.",
+      "html": "<p class=\"ds-wait\"><span class=\"ds-pulse\" aria-hidden=\"true\"><i></i><i></i><i></i></span>Working on your request</p>",
+      "css": ".ds-wait{font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:1.125rem;line-height:1.45;font-variant-numeric:tabular-nums;color:var(--ink,#101014);display:flex;align-items:center;gap:.75rem;margin:0;font-weight:700} .ds-pulse{display:inline-flex;gap:.25rem} .ds-pulse i{width:.625rem;height:.625rem;background:var(--blue,#1d2fb8);animation:ds-pulse 1.1s ease-out 4} .ds-pulse i:nth-child(2){animation-delay:.2s} .ds-pulse i:nth-child(3){animation-delay:.4s} @keyframes ds-pulse{50%{opacity:.2}} @media (prefers-reduced-motion:reduce){.ds-pulse i{animation:none}}"
+    },
+    {
+      "name": "Availability Answer",
+      "kind": "custom",
+      "description": "Bold state lead, then instrument, date, time and zone.",
+      "html": "<p class=\"ds-avail\"><strong>Occupied by your booking B102.</strong> Thermal camera <span>(CAM-01)</span>, January 15, from 15:00 to 16:00 Eastern time.</p>",
+      "css": ".ds-avail{font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:1.125rem;line-height:1.45;font-variant-numeric:tabular-nums;color:var(--ink,#101014);max-width:68ch;margin:0;text-wrap:pretty} .ds-avail span{white-space:nowrap}"
+    },
+    {
+      "name": "Booked Block",
+      "kind": "card",
+      "refersTo": "booked-block",
+      "description": "A saved reservation. No buttons.",
+      "html": "<section class=\"ds-booked\"><h2>Booked for Maya on January 15</h2><p class=\"ds-time\">10:00–11:00</p><p class=\"ds-what\">Thermal camera (CAM-01), Eastern time</p><p class=\"ds-what\">Booking ID B103</p></section>",
+      "css": ".ds-booked{font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:1.125rem;line-height:1.45;font-variant-numeric:tabular-nums;border-radius:0;padding:1.375rem clamp(1rem,4vw,1.875rem) 1.5rem;background:var(--blue,#1d2fb8);color:var(--surface,#fff)} .ds-booked h2,.ds-booked p{margin:0} .ds-booked h2{font-size:1.375rem;font-weight:800;line-height:1.25} .ds-booked .ds-time{font-size:clamp(2.5rem,15.5vw,6rem);font-weight:800;line-height:1.05;letter-spacing:-.035em;margin-block:.375rem} .ds-booked .ds-what{font-size:1.375rem;font-weight:700} .ds-booked :focus-visible{outline:3px solid var(--surface,#fff);outline-offset:3px}"
+    },
+    {
+      "name": "Record Block",
+      "kind": "card",
+      "refersTo": "record-block",
+      "description": "A closed review or a cancelled booking. No buttons.",
+      "html": "<section class=\"ds-record\"><h2>Review closed</h2><p>You selected Back. Nothing was booked.</p><p>Thermal camera (CAM-01), January 15, from 10:00 to 11:00 Eastern time.</p></section>",
+      "css": ".ds-record{font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:1.125rem;line-height:1.45;font-variant-numeric:tabular-nums;border-radius:0;padding:1.375rem clamp(1rem,4vw,1.875rem) 1.5rem;background:var(--surface,#fff);color:var(--ink,#101014)} .ds-record h2,.ds-record p{margin:0} .ds-record h2{font-size:1.375rem;font-weight:800;line-height:1.25} .ds-record h2+p{margin-top:.375rem}"
+    },
+    {
+      "name": "Alert Block",
+      "kind": "card",
+      "refersTo": "alert-block",
+      "description": "A conflict at Confirm or a model failure. Retry appears for a model failure.",
+      "html": "<section class=\"ds-alert\"><h2>No reply</h2><div class=\"ds-actions\"><p>BorrowBay could not reach the assistant. Your bookings did not change.</p><button class=\"ds-retry\">Retry</button></div></section>",
+      "css": ".ds-alert{font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:1.125rem;line-height:1.45;font-variant-numeric:tabular-nums;border-radius:0;padding:1.375rem clamp(1rem,4vw,1.875rem) 1.5rem;background:var(--vermilion,#b8300f);color:var(--surface,#fff)} .ds-alert h2,.ds-alert p{margin:0} .ds-alert h2{font-size:1.375rem;font-weight:800;line-height:1.25} .ds-alert .ds-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:.75rem;margin-top:.875rem} .ds-alert .ds-actions p{margin-inline-end:auto} .ds-retry{font:inherit;border-radius:0;min-height:3rem;min-width:7.5rem;padding:.625rem 2.25rem;font-weight:800;cursor:pointer;background:var(--surface,#fff);color:var(--vermilion,#b8300f);border:2px solid var(--surface,#fff)} .ds-retry:hover{background:var(--ink,#101014);border-color:var(--ink,#101014);color:var(--surface,#fff)} .ds-retry:active{transform:translateY(1px)} .ds-retry:focus-visible{outline:3px solid var(--surface,#fff);outline-offset:3px}"
+    },
+    {
+      "name": "Booking Table",
+      "kind": "custom",
+      "refersTo": "booking-table",
+      "description": "Booking list and lookup by ID. Stacks at 36rem and below.",
+      "html": "<table class=\"ds-book\"><caption>Booking B101, Eastern time</caption><thead><tr><th>Booking</th><th>Instrument</th><th>Date</th><th>Start</th><th>End</th><th>Status</th></tr></thead><tbody><tr><th>B101</th><td>Oscilloscope (OSC-01)</td><td>January 15</td><td>14:00</td><td>15:00</td><td>Active</td></tr></tbody></table>",
+      "css": ".ds-book{font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:1.125rem;line-height:1.45;font-variant-numeric:tabular-nums;border-radius:0;color:var(--ink,#101014);width:100%;border-collapse:collapse} .ds-book thead,.ds-book tbody{background:var(--surface,#fff)} .ds-book caption{text-align:start;font-weight:700;padding-bottom:.375rem} .ds-book th,.ds-book td{text-align:start;vertical-align:top;padding:.625rem .875rem} .ds-book thead th{font-weight:400;color:var(--ink-soft,#474a5c)} .ds-book tr{border-bottom:2px solid var(--ground,#f5f6f8)}"
+    },
+    {
+      "name": "Reset Dialog",
+      "kind": "custom",
+      "refersTo": "dialog",
+      "description": "Confirms Reset over a flat scrim. Open with showModal().",
+      "html": "<div class=\"ds-dialog\" role=\"dialog\" aria-label=\"Reset the demo?\"><h2>Reset the demo?</h2><p>Reset restores the starting bookings, removes all other bookings and clears the chat.</p><div class=\"ds-actions\"><button class=\"ds-keep\">Keep bookings</button><button class=\"ds-do\">Reset</button></div></div>",
+      "css": ".ds-dialog{font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:1.125rem;line-height:1.45;font-variant-numeric:tabular-nums;border-radius:0;width:min(32rem,100%);background:var(--surface,#fff);color:var(--ink,#101014);border:2px solid var(--ink,#101014);padding:min(1.5rem,5vw)} .ds-dialog h2{margin:0 0 .5rem;font-size:1.375rem;font-weight:800;line-height:1.25} .ds-dialog p{margin:0} .ds-dialog .ds-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:.75rem;margin-top:.875rem} .ds-dialog button{font:inherit;border-radius:0;flex:1 1 9rem;min-width:min-content;min-height:3rem;padding:.625rem min(1.25rem,4vw);font-weight:800;cursor:pointer;border:2px solid var(--ink,#101014)} .ds-keep{background:transparent;color:var(--ink,#101014)} .ds-keep:hover{background:var(--surface,#fff)} .ds-do{background:var(--ink,#101014);color:var(--surface,#fff)} .ds-do:hover{background:var(--blue,#1d2fb8);border-color:var(--blue,#1d2fb8)} .ds-dialog button:active{transform:translateY(1px)} .ds-dialog button:focus-visible{outline:3px solid var(--ink,#101014);outline-offset:3px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Institute Poster",
+    "overview": "The interface follows a 1970s research institute poster program. Flat color areas, square corners and one typeface do the work. Borders are few. Nothing casts a shadow.\n\nThe chat pane stays quiet until a booking is about to change, has changed or could not change. Then a flat block states the result. The block fill names the state: yellow for pending, blue for booked, white for a closed record, red for a failure. A pending or booked slot shows a very large hour. The empty start screen uses the same display size for the booking date, without a fill. The design rejects a white assistant card with a blue button.\n\nThis document records the built screens 1 to 13 in `docs/ui-ux/` (25 HTML files, `screens/01-reservation-review.html` to `screens/13c-retrying.html`), with `borrowbay.css`. `SCREENS.md` lists the files. The data on the screens is sample data. Rules marked \"not yet built\" have no evidence on a screen.",
+    "keyCharacteristics": [
+      "Flat color areas separate content.",
+      "Corners are square.",
+      "One typeface, Hanken Grotesk.",
+      "Numerals are tabular.",
+      "A block is the strongest item in a conversation that has one, and its fill names the state."
+    ],
+    "rules": [
+      {
+        "name": "The Fill Names the State Rule",
+        "body": "Yellow is pending. Ultramarine is booked. White is a closed record. Vermilion is a conflict at Confirm or a model failure. Do not use one fill for a different state.",
+        "section": "colors"
+      },
+      {
+        "name": "The Yellow Means Pending Rule",
+        "body": "The review block uses Poster Yellow for a change that the member did not confirm. The built screens use yellow for nothing else.",
+        "section": "colors"
+      },
+      {
+        "name": "The Vermilion Reserve Rule",
+        "body": "Use Vermilion only for conflict and error states. Do not set Vermilion text on Poster Yellow. The contrast is below 4.5:1.",
+        "section": "colors"
+      },
+      {
+        "name": "The Three Sizes Rule",
+        "body": "Below the wordmark, use only three sizes: body, headline and display.",
+        "section": "typography"
+      },
+      {
+        "name": "The Aligned Numbers Rule",
+        "body": "Set tabular numerals on the page. Do not break a time or an instrument ID across lines.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Area Rule",
+        "body": "Separate content with a flat fill. Do not add a shadow.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** separate content with flat fills.",
+      "**Do** keep corners at 0px.",
+      "**Do** keep control heights at 2.75rem or more, and block, dialog and Send buttons at 3rem or more. The source disclosure line is 2rem or more.",
+      "**Do** show the source beside the answer that uses it.",
+      "**Do** name the member and the day in the review and booked headings.",
+      "**Do** pair each instrument name with its ID.",
+      "**Do** state that nothing changed on an alert block.",
+      "**Do** remove the buttons from a review that is closed or saved."
+    ],
+    "donts": [
+      "**Don't** add shadows or gradients.",
+      "**Don't** put a review into a white card with a blue button.",
+      "**Don't** use Poster Yellow for decoration.",
+      "**Don't** use Vermilion outside conflict and error states.",
+      "**Don't** use a block for a refusal before a review opens.",
+      "**Don't** add a fourth text size below the wordmark.",
+      "**Don't** add a calendar or a slot picker."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "043a034ee6499ac260d9355259d4a1336e794f5172f1a1caf6cb6b0e8c5ef998"
+  }
+}

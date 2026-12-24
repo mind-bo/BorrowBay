@@ -1,0 +1,559 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Maya books and cancels a camera slot",
+    "locale": "en",
+    "output": "03-sequence.html",
+    "quality_profile": "showcase"
+  },
+  "participants": [
+    {
+      "id": "maya",
+      "type": "external",
+      "label": "Maya",
+      "sublabel": "lab member",
+      "icon": "person"
+    },
+    {
+      "id": "app",
+      "type": "backend",
+      "label": "BorrowBay",
+      "sublabel": "chat and orchestrator",
+      "detail": "The local application. It checks every proposal from the model and adds the member identity."
+    },
+    {
+      "id": "llm",
+      "type": "cloud",
+      "label": "Hosted LLM",
+      "sublabel": "proposes, composes",
+      "icon": "ai"
+    },
+    {
+      "id": "search",
+      "type": "backend",
+      "label": "Document search",
+      "sublabel": "approved sources only",
+      "icon": "search"
+    },
+    {
+      "id": "sched",
+      "type": "database",
+      "label": "Lab schedule",
+      "sublabel": "booking functions, SQLite"
+    }
+  ],
+  "segments": [
+    {
+      "from": 154,
+      "to": 404,
+      "label": "1. Pickup rule"
+    },
+    {
+      "from": 426,
+      "to": 616,
+      "label": "2. Availability"
+    },
+    {
+      "from": 638,
+      "to": 986,
+      "label": "3. Reserve"
+    },
+    {
+      "from": 1008,
+      "to": 1198,
+      "label": "4. View bookings"
+    },
+    {
+      "from": 1220,
+      "to": 1536,
+      "label": "5. Cancel only the 10:00 slot"
+    },
+    {
+      "from": 1558,
+      "to": 1748,
+      "label": "6. Check again"
+    }
+  ],
+  "messages": [
+    {
+      "id": "m1",
+      "from": "maya",
+      "to": "app",
+      "y": 180,
+      "label": "Where is camera pickup?"
+    },
+    {
+      "id": "m2",
+      "from": "app",
+      "to": "llm",
+      "y": 210,
+      "label": "Prompt and turn"
+    },
+    {
+      "id": "m3",
+      "from": "llm",
+      "to": "app",
+      "y": 240,
+      "label": "SEARCH_DOCUMENTS",
+      "variant": "return"
+    },
+    {
+      "id": "m4",
+      "from": "app",
+      "to": "search",
+      "y": 270,
+      "label": "Keyword search"
+    },
+    {
+      "id": "m5",
+      "from": "search",
+      "to": "app",
+      "y": 300,
+      "label": "P3 passage",
+      "variant": "return"
+    },
+    {
+      "id": "m5a",
+      "from": "app",
+      "to": "llm",
+      "y": 330,
+      "label": "Question, passage",
+      "detail": "The model composes the answer only from the approved passages."
+    },
+    {
+      "id": "m5b",
+      "from": "llm",
+      "to": "app",
+      "y": 360,
+      "label": "Answer text",
+      "variant": "return"
+    },
+    {
+      "id": "m6",
+      "from": "app",
+      "to": "maya",
+      "y": 390,
+      "label": "Front desk, badge [P3]",
+      "variant": "return"
+    },
+    {
+      "id": "m7",
+      "from": "maya",
+      "to": "app",
+      "y": 452,
+      "label": "Free tomorrow at 10?"
+    },
+    {
+      "id": "m8",
+      "from": "app",
+      "to": "llm",
+      "y": 482,
+      "label": "Prompt and turn"
+    },
+    {
+      "id": "m9",
+      "from": "llm",
+      "to": "app",
+      "y": 512,
+      "label": "CHECK_AVAILABILITY",
+      "variant": "return"
+    },
+    {
+      "id": "m10",
+      "from": "app",
+      "to": "sched",
+      "y": 542,
+      "label": "Check CAM-01 at 10:00"
+    },
+    {
+      "id": "m11",
+      "from": "sched",
+      "to": "app",
+      "y": 572,
+      "label": "Free",
+      "variant": "return"
+    },
+    {
+      "id": "m12",
+      "from": "app",
+      "to": "maya",
+      "y": 602,
+      "label": "Free, 10:00 to 11:00",
+      "variant": "return"
+    },
+    {
+      "id": "m13",
+      "from": "maya",
+      "to": "app",
+      "y": 664,
+      "label": "Reserve it for one hour"
+    },
+    {
+      "id": "m14",
+      "from": "app",
+      "to": "llm",
+      "y": 694,
+      "label": "Prompt and turn"
+    },
+    {
+      "id": "m15",
+      "from": "llm",
+      "to": "app",
+      "y": 724,
+      "label": "RESERVE",
+      "variant": "return"
+    },
+    {
+      "id": "m16",
+      "from": "app",
+      "to": "sched",
+      "y": 754,
+      "label": "Check slot rules and schedule"
+    },
+    {
+      "id": "m17",
+      "from": "sched",
+      "to": "app",
+      "y": 784,
+      "label": "Free",
+      "variant": "return"
+    },
+    {
+      "id": "m18",
+      "from": "app",
+      "to": "maya",
+      "y": 814,
+      "label": "Review R1, not held",
+      "variant": "return",
+      "detail": "R1 stands for the unique ID of this pending action."
+    },
+    {
+      "id": "m19",
+      "from": "maya",
+      "to": "app",
+      "y": 850,
+      "label": "Confirm R1",
+      "variant": "emphasis",
+      "detail": "The app handles Confirm directly. It does not call the model."
+    },
+    {
+      "id": "m20",
+      "from": "app",
+      "to": "sched",
+      "y": 880,
+      "label": "Recheck and save in one transaction",
+      "variant": "emphasis",
+      "note": "Slot taken: nothing is saved",
+      "detail": "If another member took the slot, the app explains the conflict and leaves the schedule unchanged."
+    },
+    {
+      "id": "m21",
+      "from": "sched",
+      "to": "app",
+      "y": 942,
+      "label": "Active booking and new ID",
+      "variant": "return"
+    },
+    {
+      "id": "m22",
+      "from": "app",
+      "to": "maya",
+      "y": 972,
+      "label": "Confirmed with new ID",
+      "variant": "return"
+    },
+    {
+      "id": "m23",
+      "from": "maya",
+      "to": "app",
+      "y": 1034,
+      "label": "What have I booked?"
+    },
+    {
+      "id": "m24",
+      "from": "app",
+      "to": "llm",
+      "y": 1064,
+      "label": "Prompt and turn"
+    },
+    {
+      "id": "m25",
+      "from": "llm",
+      "to": "app",
+      "y": 1094,
+      "label": "LIST_BOOKINGS",
+      "variant": "return"
+    },
+    {
+      "id": "m26",
+      "from": "app",
+      "to": "sched",
+      "y": 1124,
+      "label": "Read active bookings for Maya"
+    },
+    {
+      "id": "m27",
+      "from": "sched",
+      "to": "app",
+      "y": 1154,
+      "label": "B101, B102 and the new ID",
+      "variant": "return"
+    },
+    {
+      "id": "m28",
+      "from": "app",
+      "to": "maya",
+      "y": 1184,
+      "label": "List of 3 bookings",
+      "variant": "return"
+    },
+    {
+      "id": "m29",
+      "from": "maya",
+      "to": "app",
+      "y": 1246,
+      "label": "Cancel my 10 am slot"
+    },
+    {
+      "id": "m30",
+      "from": "app",
+      "to": "llm",
+      "y": 1276,
+      "label": "Prompt and turn"
+    },
+    {
+      "id": "m31",
+      "from": "llm",
+      "to": "app",
+      "y": 1306,
+      "label": "CANCEL",
+      "variant": "return"
+    },
+    {
+      "id": "m32",
+      "from": "app",
+      "to": "sched",
+      "y": 1336,
+      "label": "Match her active booking"
+    },
+    {
+      "id": "m33",
+      "from": "sched",
+      "to": "app",
+      "y": 1366,
+      "label": "One match: the new ID",
+      "variant": "return"
+    },
+    {
+      "id": "m34",
+      "from": "app",
+      "to": "maya",
+      "y": 1396,
+      "label": "Review R2, booking ID",
+      "variant": "return"
+    },
+    {
+      "id": "m35",
+      "from": "maya",
+      "to": "app",
+      "y": 1432,
+      "label": "Confirm R2",
+      "variant": "emphasis"
+    },
+    {
+      "id": "m36",
+      "from": "app",
+      "to": "sched",
+      "y": 1462,
+      "label": "Recheck and cancel only that ID",
+      "variant": "emphasis"
+    },
+    {
+      "id": "m37",
+      "from": "sched",
+      "to": "app",
+      "y": 1492,
+      "label": "Cancelled, B102 still active",
+      "variant": "return"
+    },
+    {
+      "id": "m38",
+      "from": "app",
+      "to": "maya",
+      "y": 1522,
+      "label": "10:00 slot cancelled",
+      "variant": "return"
+    },
+    {
+      "id": "m39",
+      "from": "maya",
+      "to": "app",
+      "y": 1584,
+      "label": "Is it free now?"
+    },
+    {
+      "id": "m40",
+      "from": "app",
+      "to": "llm",
+      "y": 1614,
+      "label": "Prompt and turn"
+    },
+    {
+      "id": "m41",
+      "from": "llm",
+      "to": "app",
+      "y": 1644,
+      "label": "CHECK_AVAILABILITY",
+      "variant": "return"
+    },
+    {
+      "id": "m42",
+      "from": "app",
+      "to": "sched",
+      "y": 1674,
+      "label": "Check CAM-01 at 10:00"
+    },
+    {
+      "id": "m43",
+      "from": "sched",
+      "to": "app",
+      "y": 1704,
+      "label": "Free",
+      "variant": "return"
+    },
+    {
+      "id": "m44",
+      "from": "app",
+      "to": "maya",
+      "y": 1734,
+      "label": "Yes, 10:00 is free",
+      "variant": "return"
+    }
+  ],
+  "activations": [
+    {
+      "participant": "app",
+      "from": 180,
+      "to": 390
+    },
+    {
+      "participant": "llm",
+      "from": 210,
+      "to": 240
+    },
+    {
+      "participant": "search",
+      "from": 270,
+      "to": 300
+    },
+    {
+      "participant": "llm",
+      "from": 330,
+      "to": 360
+    },
+    {
+      "participant": "app",
+      "from": 452,
+      "to": 602
+    },
+    {
+      "participant": "llm",
+      "from": 482,
+      "to": 512
+    },
+    {
+      "participant": "sched",
+      "from": 542,
+      "to": 572
+    },
+    {
+      "participant": "app",
+      "from": 664,
+      "to": 972
+    },
+    {
+      "participant": "llm",
+      "from": 694,
+      "to": 724
+    },
+    {
+      "participant": "sched",
+      "from": 754,
+      "to": 784
+    },
+    {
+      "participant": "sched",
+      "from": 880,
+      "to": 942
+    },
+    {
+      "participant": "app",
+      "from": 1034,
+      "to": 1184
+    },
+    {
+      "participant": "llm",
+      "from": 1064,
+      "to": 1094
+    },
+    {
+      "participant": "sched",
+      "from": 1124,
+      "to": 1154
+    },
+    {
+      "participant": "app",
+      "from": 1246,
+      "to": 1522
+    },
+    {
+      "participant": "llm",
+      "from": 1276,
+      "to": 1306
+    },
+    {
+      "participant": "sched",
+      "from": 1336,
+      "to": 1366
+    },
+    {
+      "participant": "sched",
+      "from": 1462,
+      "to": 1492
+    },
+    {
+      "participant": "app",
+      "from": 1584,
+      "to": 1734
+    },
+    {
+      "participant": "llm",
+      "from": 1614,
+      "to": 1644
+    },
+    {
+      "participant": "sched",
+      "from": 1674,
+      "to": 1704
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "How to read it",
+      "items": [
+        "R1 and R2 are the IDs of the two review cards. Confirm always names one of them.",
+        "Confirm and Back go to the app directly. They never call the model.",
+        "A rule question calls the model twice: to propose the search, then to compose the answer."
+      ]
+    },
+    {
+      "dot": "slate",
+      "title": "Left out",
+      "items": [
+        "Request log writes are in the architecture and data flow views."
+      ]
+    }
+  ]
+}

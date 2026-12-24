@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rule answers · BorrowBay</title>
+  <link rel="stylesheet" href="../borrowbay.css">
+</head>
+<body>
+  <a class="skip" href="#message">Skip to message</a>
+
+  <header class="masthead">
+    <h1 class="wordmark">BorrowBay</h1>
+    <div class="member">
+      <label for="member">Demo member</label>
+      <select id="member" aria-describedby="member-help">
+        <option selected>Maya</option>
+        <option>Leo</option>
+      </select>
+      <span class="member-help" id="member-help">Switching clears the chat</span>
+    </div>
+    <button class="reset" type="button">Reset</button>
+  </header>
+
+  <main>
+    <div role="log" aria-label="Conversation">
+      <ol class="turns">
+        <li class="from-member"><span class="visually-hidden">You: </span>What is the cancellation policy?</li>
+        <li class="from-app">
+          <p><span class="visually-hidden">BorrowBay: </span>You can cancel at any time before the slot starts. There is no penalty, and the slot becomes available immediately.</p>
+          <details class="source">
+            <summary>
+              <span class="source-id">P1</span>
+              <span class="source-title">Cancellation policy</span>
+              <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            </summary>
+            <blockquote class="passage">
+              <p>A member can cancel a booking at any time before the slot starts. There is no penalty. The slot becomes available immediately. Only the member who made the booking can cancel it.</p>
+              <cite>Policy P1</cite>
+            </blockquote>
+          </details>
+        </li>
+        <li class="from-member"><span class="visually-hidden">You: </span>How long can I book the oscilloscope?</li>
+        <li class="from-app">
+          <p><span class="visually-hidden">BorrowBay: </span>The oscilloscope <span class="nowrap">(OSC-01)</span> limit is two hours. BorrowBay offers one-hour reservations only.</p>
+          <details class="source">
+            <summary>
+              <span class="source-id">P2</span>
+              <span class="source-title">Booking policy</span>
+              <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            </summary>
+            <blockquote class="passage">
+              <p>An oscilloscope booking can last up to two hours. The booking interface offers one-hour reservations only.</p>
+              <cite>Policy P2</cite>
+            </blockquote>
+          </details>
+        </li>
+        <li class="from-member"><span class="visually-hidden">You: </span>Which camera accessories are supported?</li>
+        <li class="from-app">
+          <p><span class="visually-hidden">BorrowBay: </span>A tripod mount, a <span class="nowrap">USB-C</span> cable and a close-up lens.</p>
+          <details class="source">
+            <summary>
+              <span class="source-id">M1</span>
+              <span class="source-title">Equipment manual</span>
+              <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            </summary>
+            <blockquote class="passage">
+              <p>The thermal camera <span class="nowrap">CAM-01</span> supports three accessories: a tripod mount, a <span class="nowrap">USB-C</span> cable and a close-up lens.</p>
+              <cite>Manual M1</cite>
+            </blockquote>
+          </details>
+        </li>
+        <li class="from-member"><span class="visually-hidden">You: </span>Can I take the thermal camera home overnight?</li>
+        <li class="from-app">
+          <p><span class="visually-hidden">BorrowBay: </span>I couldn’t find that in the lab documents.</p>
+        </li>
+      </ol>
+    </div>
+
+    <form class="composer">
+      <label class="visually-hidden" for="message">Message</label>
+      <div class="composer-field">
+        <textarea id="message" rows="1" autocomplete="off" placeholder="Ask about equipment or manage a booking"></textarea>
+        <button class="send" type="button">Send</button>
+      </div>
+      <p class="demo-note">Sample data. Today is January 14 on the demo clock.</p>
+    </form>
+  </main>
+</body>
+</html>

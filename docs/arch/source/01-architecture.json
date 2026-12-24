@@ -1,0 +1,350 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "BorrowBay: what the first release is made of",
+    "locale": "en",
+    "output": "01-architecture.html",
+    "quality_profile": "showcase"
+  },
+  "components": [
+    {
+      "id": "member",
+      "type": "external",
+      "label": "Lab member",
+      "sublabel": "Maya or Leo, no real sign-in",
+      "detail": "Fictional demo members. The member selector sets who is asking.",
+      "icon": "person",
+      "pos": [
+        40,
+        530
+      ],
+      "size": [
+        200,
+        80
+      ]
+    },
+    {
+      "id": "chat",
+      "type": "frontend",
+      "label": "Chat and review cards",
+      "sublabel": "Selector, citations, Confirm, Back",
+      "detail": "A single chat pane holds the question, the evidence and the decision.",
+      "pos": [
+        400,
+        530
+      ],
+      "size": [
+        230,
+        80
+      ]
+    },
+    {
+      "id": "orchestrator",
+      "type": "backend",
+      "label": "LLM orchestrator",
+      "sublabel": "Checks each proposed operation",
+      "detail": "Runs in the application. It handles one operation per turn and requires confirmation before a change.",
+      "pos": [
+        400,
+        360
+      ],
+      "size": [
+        230,
+        80
+      ]
+    },
+    {
+      "id": "prompt",
+      "type": "backend",
+      "label": "System prompt",
+      "sublabel": "Frozen for v1.0-baseline",
+      "detail": "The release checklist freezes the prompts, documents, clock, configuration and starting records.",
+      "icon": "doc",
+      "pos": [
+        790,
+        200
+      ],
+      "size": [
+        200,
+        80
+      ]
+    },
+    {
+      "id": "llm",
+      "type": "cloud",
+      "label": "Hosted LLM API",
+      "sublabel": "Open-source model, provider-run",
+      "detail": "The provider runs the model. On-device inference is out of scope.",
+      "icon": "ai",
+      "pos": [
+        40,
+        360
+      ],
+      "size": [
+        200,
+        80
+      ]
+    },
+    {
+      "id": "search",
+      "type": "backend",
+      "label": "Document search",
+      "sublabel": "Keyword rank, two citations max",
+      "detail": "Ranks matches and returns up to two passages. Each has a source type and ID.",
+      "icon": "search",
+      "pos": [
+        400,
+        200
+      ],
+      "size": [
+        230,
+        80
+      ]
+    },
+    {
+      "id": "index",
+      "type": "database",
+      "label": "Document index",
+      "sublabel": "P1, P2, P3 and M1 only",
+      "detail": "Member note N1 is outside the approved set.",
+      "pos": [
+        790,
+        50
+      ],
+      "size": [
+        200,
+        80
+      ]
+    },
+    {
+      "id": "docs",
+      "type": "external",
+      "label": "Manuals and policies",
+      "sublabel": "Approved lab documents",
+      "detail": "P1 cancellation, P2 booking, P3 camera collection, M1 equipment manual.",
+      "icon": "doc",
+      "pos": [
+        400,
+        50
+      ],
+      "size": [
+        230,
+        80
+      ]
+    },
+    {
+      "id": "tools",
+      "type": "backend",
+      "label": "Booking tools",
+      "sublabel": "Entry point for schedule work",
+      "detail": "The orchestrator calls these tools for availability, member bookings and changes.",
+      "icon": "tool",
+      "pos": [
+        790,
+        360
+      ],
+      "size": [
+        200,
+        80
+      ]
+    },
+    {
+      "id": "functions",
+      "type": "backend",
+      "label": "Booking functions",
+      "sublabel": "Recheck and save as one step",
+      "detail": "After Confirm, they recheck and save in one database transaction. A unique index allows one active booking per instrument and start time.",
+      "pos": [
+        1110,
+        360
+      ],
+      "size": [
+        200,
+        80
+      ]
+    },
+    {
+      "id": "schedule",
+      "type": "database",
+      "label": "SQLite schedule",
+      "sublabel": "Bookings and their status",
+      "detail": "Stores booking ID, equipment ID, member ID, start, end and status. Availability is derived, not stored.",
+      "pos": [
+        1110,
+        530
+      ],
+      "size": [
+        200,
+        80
+      ]
+    },
+    {
+      "id": "log",
+      "type": "database",
+      "label": "Request log",
+      "sublabel": "One entry per turn",
+      "detail": "Request ID, source IDs, proposed operation, decision and affected record IDs.",
+      "pos": [
+        790,
+        530
+      ],
+      "size": [
+        200,
+        80
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Local application",
+      "wraps": [
+        "chat",
+        "orchestrator",
+        "prompt",
+        "search",
+        "index",
+        "docs",
+        "tools",
+        "functions",
+        "schedule",
+        "log"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "member-chat",
+      "from": "member",
+      "to": "chat",
+      "label": "Ask or Confirm",
+      "variant": "emphasis"
+    },
+    {
+      "id": "chat-orchestrator",
+      "from": "chat",
+      "to": "orchestrator",
+      "label": "One turn",
+      "variant": "emphasis",
+      "fromSide": "top",
+      "toSide": "bottom"
+    },
+    {
+      "id": "orchestrator-chat",
+      "from": "orchestrator",
+      "to": "chat",
+      "label": "Answer or review card",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "prompt-orchestrator",
+      "from": "prompt",
+      "to": "orchestrator",
+      "label": "Instructions"
+    },
+    {
+      "id": "orchestrator-llm",
+      "from": "orchestrator",
+      "to": "llm",
+      "label": "Prompt and turn",
+      "detail": "For a rule question, a second call sends the approved passages."
+    },
+    {
+      "id": "llm-orchestrator",
+      "from": "llm",
+      "to": "orchestrator",
+      "label": "One proposed operation",
+      "detail": "The model proposes. The application checks the proposal before it acts. For a rule question, the second reply is the answer text."
+    },
+    {
+      "id": "orchestrator-search",
+      "from": "orchestrator",
+      "to": "search",
+      "label": "Rule question",
+      "fromSide": "top",
+      "toSide": "bottom"
+    },
+    {
+      "id": "search-orchestrator",
+      "from": "search",
+      "to": "orchestrator",
+      "label": "Passages and IDs",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "docs-index",
+      "from": "docs",
+      "to": "index",
+      "label": "Indexed text"
+    },
+    {
+      "id": "index-search",
+      "from": "index",
+      "to": "search",
+      "label": "Approved passages"
+    },
+    {
+      "id": "orchestrator-tools",
+      "from": "orchestrator",
+      "to": "tools",
+      "label": "Checked operation",
+      "variant": "emphasis"
+    },
+    {
+      "id": "tools-orchestrator",
+      "from": "tools",
+      "to": "orchestrator",
+      "label": "Availability or booking ID"
+    },
+    {
+      "id": "tools-functions",
+      "from": "tools",
+      "to": "functions",
+      "label": "Reserve, cancel, look up",
+      "variant": "emphasis"
+    },
+    {
+      "id": "functions-schedule",
+      "from": "functions",
+      "to": "schedule",
+      "label": "Read and write bookings",
+      "variant": "emphasis",
+      "detail": "A write happens only after Confirm and a passing recheck."
+    },
+    {
+      "id": "orchestrator-log",
+      "from": "orchestrator",
+      "to": "log",
+      "label": "Turn and decision",
+      "variant": "dashed"
+    },
+    {
+      "id": "tools-log",
+      "from": "tools",
+      "to": "log",
+      "label": "Affected record IDs",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "The model proposes, the app decides",
+      "items": [
+        "The hosted model proposes one operation per turn. It also composes a rule answer from the approved passages.",
+        "The local app checks the member and the slot. It saves a change only after Confirm."
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "What stays local",
+      "items": [
+        "Document search, booking functions, the schedule and the request log are local.",
+        "Only the model runs outside the application."
+      ]
+    }
+  ]
+}

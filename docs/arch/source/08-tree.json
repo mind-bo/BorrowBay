@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "diagram_type": "tree",
+  "meta": {
+    "title": "How the first release is organised",
+    "locale": "en",
+    "output": "08-tree.html",
+    "quality_profile": "showcase"
+  },
+  "layout": {
+    "direction": "right"
+  },
+  "nodes": [
+    {
+      "id": "root",
+      "label": "BorrowBay v1.0",
+      "sublabel": "Shared lab equipment"
+    },
+    {
+      "id": "chat",
+      "label": "Chat experience",
+      "parent": "root",
+      "sublabel": "One pane"
+    },
+    {
+      "id": "selector",
+      "label": "Member selector",
+      "parent": "chat",
+      "sublabel": "A switch clears the context"
+    },
+    {
+      "id": "conv",
+      "label": "Conversation",
+      "parent": "chat",
+      "sublabel": "One operation per turn"
+    },
+    {
+      "id": "card",
+      "label": "Review card",
+      "parent": "chat",
+      "sublabel": "Confirm or Back"
+    },
+    {
+      "id": "res",
+      "label": "Result",
+      "parent": "chat",
+      "sublabel": "Saved ID or status"
+    },
+    {
+      "id": "rules",
+      "label": "Equipment rules",
+      "parent": "root",
+      "sublabel": "Approved documents only"
+    },
+    {
+      "id": "p1",
+      "label": "P1 Cancellation policy",
+      "parent": "rules",
+      "sublabel": "Cancel before the slot starts"
+    },
+    {
+      "id": "p2",
+      "label": "P2 Booking policy",
+      "parent": "rules",
+      "sublabel": "Two-hour oscilloscope limit"
+    },
+    {
+      "id": "p3",
+      "label": "P3 Camera collection",
+      "parent": "rules",
+      "sublabel": "Front desk, lab badge"
+    },
+    {
+      "id": "m1",
+      "label": "M1 Equipment manual",
+      "parent": "rules",
+      "sublabel": "Three supported accessories"
+    },
+    {
+      "id": "sched",
+      "label": "Schedule answers",
+      "parent": "root",
+      "sublabel": "Fresh lookup each time"
+    },
+    {
+      "id": "avail",
+      "label": "Availability",
+      "parent": "sched",
+      "sublabel": "Free or occupied"
+    },
+    {
+      "id": "mine",
+      "label": "My bookings",
+      "parent": "sched",
+      "sublabel": "Own active bookings only"
+    },
+    {
+      "id": "change",
+      "label": "Reservations",
+      "parent": "root",
+      "sublabel": "Change only after Confirm"
+    },
+    {
+      "id": "reserve",
+      "label": "Reserve a slot",
+      "parent": "change",
+      "sublabel": "Tomorrow, on the hour"
+    },
+    {
+      "id": "cancel",
+      "label": "Cancel a booking",
+      "parent": "change",
+      "sublabel": "Only the chosen ID"
+    },
+    {
+      "id": "records",
+      "label": "Local records",
+      "parent": "root",
+      "sublabel": "Kept by the application"
+    },
+    {
+      "id": "sqlite",
+      "label": "SQLite schedule",
+      "parent": "records",
+      "sublabel": "Bookings and status"
+    },
+    {
+      "id": "log",
+      "label": "Request log",
+      "parent": "records",
+      "sublabel": "One entry per turn"
+    },
+    {
+      "id": "reset",
+      "label": "Reset",
+      "parent": "records",
+      "sublabel": "Restores bookings, clears session"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "slate",
+      "title": "Out of scope",
+      "items": [
+        "Staff approvals, live calendars, payments, maintenance and uploads.",
+        "Cloud hosting of the app, on-device inference, MCP integrations and additional agents."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Fictional content",
+      "items": [
+        "The P1 cancellation terms and the M1 accessory list are fictional.",
+        "The implementation decisions file holds the text."
+      ]
+    }
+  ]
+}

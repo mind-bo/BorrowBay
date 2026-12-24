@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Retrying · BorrowBay</title>
+  <link rel="stylesheet" href="../borrowbay.css">
+</head>
+<body>
+  <a class="skip" href="#message">Skip to message</a>
+
+  <header class="masthead">
+    <h1 class="wordmark">BorrowBay</h1>
+    <div class="member">
+      <label for="member">Demo member</label>
+      <select id="member" aria-describedby="member-help">
+        <option selected>Maya</option>
+        <option>Leo</option>
+      </select>
+      <span class="member-help" id="member-help">Switching clears the chat</span>
+    </div>
+    <button class="reset" type="button">Reset</button>
+  </header>
+
+  <main>
+    <div role="log" aria-label="Conversation">
+      <ol class="turns">
+        <li class="from-member"><span class="visually-hidden">You: </span>Is it free tomorrow at 10 am?</li>
+        <li class="from-app">
+          <p class="waiting"><span class="visually-hidden">BorrowBay: </span><span class="pulse" aria-hidden="true"><i></i><i></i><i></i></span>Trying again</p>
+        </li>
+      </ol>
+    </div>
+
+    <form class="composer">
+      <label class="visually-hidden" for="message">Message</label>
+      <div class="composer-field">
+        <textarea id="message" rows="1" autocomplete="off" placeholder="Ask about equipment or manage a booking"></textarea>
+        <button class="send" type="button" aria-disabled="true">Send</button>
+      </div>
+      <p class="demo-note">Sample data. Today is January 14 on the demo clock.</p>
+    </form>
+  </main>
+</body>
+</html>

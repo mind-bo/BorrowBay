@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Booking cancelled · BorrowBay</title>
+  <link rel="stylesheet" href="../borrowbay.css">
+</head>
+<body>
+  <a class="skip" href="#message">Skip to message</a>
+
+  <header class="masthead">
+    <h1 class="wordmark">BorrowBay</h1>
+    <div class="member">
+      <label for="member">Demo member</label>
+      <select id="member" aria-describedby="member-help">
+        <option selected>Maya</option>
+        <option>Leo</option>
+      </select>
+      <span class="member-help" id="member-help">Switching clears the chat</span>
+    </div>
+    <button class="reset" type="button">Reset</button>
+  </header>
+
+  <main>
+    <div role="log" aria-label="Conversation">
+      <ol class="turns">
+        <li class="from-member"><span class="visually-hidden">You: </span>Cancel my camera booking.</li>
+        <li class="from-app">
+          <p><span class="visually-hidden">BorrowBay: </span>Which one, 10:00 or 15:00?</p>
+        </li>
+        <li class="from-member"><span class="visually-hidden">You: </span>10:00</li>
+        <li>
+          <section class="review is-record" aria-labelledby="block-title">
+            <h2 id="block-title" tabindex="-1"><span class="visually-hidden">BorrowBay: </span>Booking B103 cancelled</h2>
+            <p>Thermal camera <span class="nowrap">(CAM-01)</span>, January&nbsp;15, from 10:00 to 11:00 Eastern time. The slot is free again. Your other bookings did not change.</p>
+          </section>
+        </li>
+        <li class="from-member"><span class="visually-hidden">You: </span>Is the same slot free now?</li>
+        <li class="from-app">
+          <p><span class="visually-hidden">BorrowBay: </span><strong>Free.</strong> Thermal camera <span class="nowrap">(CAM-01)</span>, January&nbsp;15, from 10:00 to 11:00 Eastern time.</p>
+        </li>
+      </ol>
+    </div>
+
+    <form class="composer">
+      <label class="visually-hidden" for="message">Message</label>
+      <div class="composer-field">
+        <textarea id="message" rows="1" autocomplete="off" placeholder="Ask about equipment or manage a booking"></textarea>
+        <button class="send" type="button">Send</button>
+      </div>
+      <p class="demo-note">Sample data. Today is January 14 on the demo clock.</p>
+    </form>
+  </main>
+</body>
+</html>

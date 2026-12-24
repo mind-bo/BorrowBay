@@ -1,0 +1,6704 @@
+about:
+  status: The user approved all 25 stories on 2026-12-24. The last independent re-verification had the result PASS_WITH_MINOR_FINDINGS. The author then corrected
+    its findings.
+  date: '2026-12-24'
+  note: Built from the front matter of the story files. The story files are the reference if a difference exists.
+epics:
+  EPIC-01:
+    title: Equipment rules
+    outcome: A member gets a rule answer with its approved source, or learns that no approved source answers
+    source_requirements:
+    - SR-011
+    - SR-012
+    - SR-013
+    - SR-014
+    - SR-015
+    - SR-016
+    - SR-017
+    - SR-018
+    - SR-019
+    - SR-020
+    - SR-074
+    stories:
+    - US-001
+    - US-002
+    - US-003
+  EPIC-02:
+    title: Schedule answers
+    outcome: A member learns if a slot is free and sees only the member's own bookings
+    source_requirements:
+    - SR-021
+    - SR-022
+    - SR-023
+    - SR-024
+    - SR-025
+    - SR-026
+    - SR-027
+    - SR-076
+    stories:
+    - US-004
+    - US-005
+    - US-006
+  EPIC-03:
+    title: Reservations
+    outcome: A member reviews and confirms one slot, with no duplicate and no silent change
+    source_requirements:
+    - SR-028
+    - SR-029
+    - SR-030
+    - SR-031
+    - SR-032
+    - SR-033
+    - SR-034
+    - SR-035
+    - SR-036
+    - SR-037
+    - SR-038
+    - SR-039
+    - SR-040
+    - SR-041
+    - SR-046
+    - SR-063
+    - SR-073
+    stories:
+    - US-007
+    - US-008
+    - US-009
+    - US-010
+    - US-011
+  EPIC-04:
+    title: Cancellations
+    outcome: A member cancels exactly one own booking and releases its slot
+    source_requirements:
+    - SR-047
+    - SR-048
+    - SR-049
+    - SR-050
+    - SR-051
+    - SR-052
+    - SR-053
+    - SR-072
+    - SR-075
+    stories:
+    - US-012
+    - US-013
+    - US-014
+  EPIC-05:
+    title: Conversation continuity
+    outcome: A member continues one conversation through references, missing details, replaced reviews and LLM failures
+    source_requirements:
+    - SR-001
+    - SR-002
+    - SR-003
+    - SR-004
+    - SR-005
+    - SR-006
+    - SR-007
+    - SR-008
+    - SR-009
+    - SR-010
+    - SR-042
+    - SR-043
+    - SR-044
+    - SR-045
+    stories:
+    - US-015
+    - US-016
+    - US-017
+    - US-018
+    - US-019
+    - US-020
+  EPIC-06:
+    title: Demo members and state
+    outcome: A demo operator changes the member and restores the starting schedule, with no data left from the earlier state
+    source_requirements:
+    - SR-054
+    - SR-055
+    - SR-056
+    - SR-057
+    - SR-058
+    - SR-059
+    - SR-060
+    - SR-061
+    - SR-062
+    - SR-071
+    stories:
+    - US-021
+    - US-022
+    - US-023
+  EPIC-07:
+    title: Request evidence
+    outcome: A demo operator can trace each turn and export the record
+    source_requirements:
+    - SR-064
+    - SR-065
+    - SR-066
+    stories:
+    - US-024
+    - US-025
+stories:
+  US-001:
+    title: Get a cited answer to a rule question
+    file: user-stories/US-001-cited-rule-answer.md
+    epic: EPIC-01
+    actor: Lab member
+    status: APPROVED
+    priority: UNASSIGNED
+    derivation: mixed
+    source_requirements:
+    - SR-011
+    - SR-012
+    - SR-013
+    - SR-014
+    - SR-016
+    - SR-017
+    - SR-018
+    - SR-019
+    - SR-020
+    - SR-074
+    acceptance_cases:
+    - U1
+    - U4
+    business_rules:
+    - BR-16
+    - BR-17
+    - BR-18
+    - BR-21
+    - BR-24
+    - BR-45
+    nfrs:
+    - NFR-09
+    - NFR-10
+    - NFR-11
+    - NFR-12
+    constraints:
+    - ARC-02
+    - ARC-03
+    - ARC-05
+    entities:
+    - Lab document
+    - Booking
+    transitions: []
+    screens:
+    - 01-reservation-review
+    - 04-citations
+    - 05-rule-answers
+    journeys:
+    - UJ-01
+    - UJ-02
+    ai_capabilities:
+    - AI-01
+    - AI-04
+    depends_on: []
+    open_questions: []
+    blocking_questions: []
+    acceptance_criteria:
+    - AC-001-01
+    - AC-001-02
+    - AC-001-03
+    - AC-001-04
+    - AC-001-05
+    - AC-001-06
+    - AC-001-07
+    - AC-001-08
+    - AC-001-09
+    - AC-001-10
+    - AC-001-11
+    - AC-001-12
+    - AC-001-13
+    - AC-001-14
+    - AC-001-15
+    - AC-001-16
+  US-002:
+    title: Open the source passage of an answer
+    file: user-stories/US-002-open-source-passage.md
+    epic: EPIC-01
+    actor: Lab member
+    status: APPROVED
+    priority: UNASSIGNED
+    derivation: mixed
+    source_requirements:
+    - SR-012
+    - SR-013
+    acceptance_cases: []
+    business_rules:
+    - BR-17
+    nfrs:
+    - NFR-09
+    - NFR-10
+    constraints: []
+    entities:
+    - Lab document
+    transitions: []
+    screens:
+    - 04-citations
+    - 05-rule-answers
+    journeys:
+    - UJ-02
+    ai_capabilities: []
+    depends_on:
+    - US-001
+    open_questions: []
+    blocking_questions: []
+    acceptance_criteria:
+    - AC-002-01
+    - AC-002-02
+    - AC-002-03
+    - AC-002-04
+  US-003:
+    title: Learn that no approved document answers
+    file: user-stories/US-003-no-approved-answer.md
+    epic: EPIC-01
+    actor: Lab member
+    status: APPROVED
+    priority: UNASSIGNED
+    derivation: mixed
+    source_requirements:
+    - SR-014
+    - SR-015
+    acceptance_cases:
+    - U13
+    business_rules:
+    - BR-16
+    - BR-24
+    nfrs:
+    - NFR-09
+    - NFR-10
+    - NFR-12
+    constraints:
+    - ARC-03
+    entities:
+    - Lab document
+    transitions: []
+    screens:
+    - 05-rule-answers
+    journeys:
+    - UJ-02
+    ai_capabilities:
+    - AI-04
+    depends_on:
+    - US-001
+    open_questions: []
+    blocking_questions: []
+    acceptance_criteria:
+    - AC-003-01
+    - AC-003-02
+    - AC-003-03
+    - AC-003-04
+  US-004:
+    title: Check if a slot is free
+    file: user-stories/US-004-check-slot.md
+    epic: EPIC-02
+    actor: Lab member
+    status: APPROVED
+    priority: UNASSIGNED
+    derivation: mixed
+    source_requirements:
+    - SR-005
+    - SR-020
+    - SR-021
+    - SR-022
+    - SR-023
+    - SR-024
+    - SR-076
+    acceptance_cases:
+    - U6
+    business_rules:
+    - BR-04
+    - BR-05
+    - BR-07
+    - BR-26
+    - BR-27
+    - BR-34
+    - BR-46
+    nfrs:
+    - NFR-03
+    - NFR-06
+    - NFR-09
+    - NFR-10
+    - NFR-11
+    constraints:
+    - ARC-03
+    - ARC-06
+    entities:
+    - Member
+    - Instrument
+    - Booking
+    transitions: []
+    screens:
+    - 01-reservation-review
+    - 06-availability
+    journeys:
+    - UJ-01
+    - UJ-03
+    ai_capabilities:
+    - AI-01
+    - AI-02
+    depends_on: []
+    open_questions: []
+    blocking_questions: []
+    acceptance_criteria:
+    - AC-004-01
+    - AC-004-02
+    - AC-004-03
+    - AC-004-04
+    - AC-004-05
+    - AC-004-06
+    - AC-004-07
+    - AC-004-08
+    - AC-004-09
+    - AC-004-10
+    - AC-004-11
+    - AC-004-12
+    - AC-004-13
+    - AC-004-14
+  US-005:
+    title: List my active bookings
+    file: user-stories/US-005-list-active-bookings.md
+    epic: EPIC-02
+    actor: Lab member
+    status: APPROVED
+    priority: UNASSIGNED
+    derivation: mixed
+    source_requirements:
+    - SR-020
+    - SR-021
+    - SR-025
+    - SR-027
+    - SR-076
+    acceptance_cases: []
+    business_rules:
+    - BR-06
+    - BR-34
+    - BR-35
+    nfrs:
+    - NFR-03
+    - NFR-09
+    - NFR-10
+    - NFR-11
+    constraints:
+    - ARC-03
+    entities:
+    - Member
+    - Booking
+    - Instrument
+    transitions: []
+    screens:
+    - 08-my-bookings
+    journeys:
+    - UJ-01
+    ai_capabilities:
+    - AI-01
+    depends_on: []
+    open_questions: []
+    blocking_questions: []
+    acceptance_criteria:
+    - AC-005-01
+    - AC-005-02
+    - AC-005-03
+    - AC-005-04
+    - AC-005-05
+    - AC-005-06
+    - AC-005-07
+    - AC-005-08
+    - AC-005-09
+    - AC-005-10
+    - AC-005-11
+  US-006:
+    title: Look up one of my bookings by ID
+    file: user-stories/US-006-look-up-booking-by-id.md
+    epic: EPIC-02
+    actor: Lab member
+    status: APPROVED
+    priority: UNASSIGNED
+    derivation: mixed
+    source_requirements:
+    - SR-020
+    - SR-021
+    - SR-026
+    - SR-027
+    - SR-076
+    acceptance_cases:
+    - U2
+    business_rules:
+    - BR-06
+    - BR-30
+    - BR-34
+    nfrs:
+    - NFR-03
+    - NFR-06
+    - NFR-09
+    - NFR-10
+    - NFR-11
+    constraints:
+    - ARC-03
+    entities:
+    - Member
+    - Booking
+    - Instrument
+    transitions: []
+    screens:
+    - 08-my-bookings
+    journeys: []
+    ai_capabilities:
+    - AI-01
+    depends_on: []
+    open_questions: []
+    blocking_questions: []
+    acceptance_criteria:
+    - AC-006-01
+    - AC-006-02
+    - AC-006-03
+    - AC-006-04
+    - AC-006-05
+    - AC-006-06
+    - AC-006-07
+    - AC-006-08
+    - AC-006-09
+  US-007:
+    title: Review a reservation before it is saved
+    file: user-stories/US-007-review-reservation.md
+    epic: EPIC-03
+    actor: Lab member
+    status: APPROVED
+    priority: UNASSIGNED
+    derivation: explicit
+    source_requirements:
+    - SR-005
+    - SR-028
+    - SR-031
+    - SR-032
+    - SR-033
+    - SR-076
+    acceptance_cases:
+    - U5
+    business_rules:
+    - BR-02
+    - BR-08
+    - BR-09
+    nfrs:
+    - NFR-06
+    - NFR-09
+    - NFR-10
+    - NFR-11
+    constraints:
+    - ARC-03
+    entities:
+    - Member
+    - Instrument
+    - Booking
+    - Session
+    - Pending action
+    transitions:
+    - Free slot -> Reservation review
+    screens:
+    - 01-reservation-review
+    journeys:
+    - UJ-01
+    ai_capabilities:
+    - AI-01
+    - AI-02
+    depends_on: []
+    open_questions: []
+    blocking_questions: []
+    acceptance_criteria:
+    - AC-007-01
+    - AC-007-02
+    - AC-007-03
+    - AC-007-04
+    - AC-007-05
+    - AC-007-06
+    - AC-007-07
+    - AC-007-08
+    - AC-007-09
+  US-008:
+    title: Learn why a reservation request cannot continue
+    file: user-stories/US-008-refused-reservation-request.md
+    epic: EPIC-03
+    actor: Lab member
+    status: APPROVED
+    priority: UNASSIGNED
+    derivation: mixed
+    source_requirements:
+    - SR-029
+    - SR-030
+    - SR-031
+    - SR-039
+    - SR-073
+    - SR-076
+    acceptance_cases:
+    - U12
+    business_rules:
+    - BR-01
+    - BR-03
+    - BR-04
+    - BR-07
+    - BR-18
+    - BR-22
+    - BR-34
+    - BR-37
+    - BR-46
+    nfrs:
+    - NFR-03
+    - NFR-06
+    - NFR-09
+    - NFR-10
+    - NFR-11
+    constraints:
+    - ARC-03
+    entities:
+    - Member
+    - Instrument
+    - Booking
+    transitions: []
+    screens:
+    - 10-occupied
+    - 11-refusals
+    journeys:
+    - UJ-05
+    ai_capabilities:
+    - AI-01
+    - AI-02
+    depends_on:
+    - US-007
+    open_questions: []
+    blocking_questions: []
+    acceptance_criteria:
+    - AC-008-01
+    - AC-008-02
+    - AC-008-03
+    - AC-008-04
+    - AC-008-05
+    - AC-008-06
+    - AC-008-07
+    - AC-008-08
+    - AC-008-09
+    - AC-008-10
+    - AC-008-11
+    - AC-008-12
+    - AC-008-13
+    - AC-008-14
+  US-009:
+    title: Confirm a reservation one time
+    file: user-stories/US-009-confirm-reservation.md
+    epic: EPIC-03
+    actor: Lab member
+    status: APPROVED
+    priority: UNASSIGNED
+    derivation: mixed
+    source_requirements:
+    - SR-034
+    - SR-036
+    - SR-037
+    - SR-038
+    - SR-041
+    - SR-046
+    - SR-063
+    - SR-076
+    acceptance_cases:
+    - U5
+    - U8
+    - U15
+    business_rules:
+    - BR-02
+    - BR-08
+    - BR-11
+    - BR-12
+    - BR-13
+    - BR-34
+    - BR-36
+    nfrs:
+    - NFR-01
+    - NFR-04
+    - NFR-09
+    - NFR-10
+    constraints:
+    - ARC-03
+    - ARC-04
+    entities:
+    - Member
+    - Instrument
+    - Booking
+    - Session
+    - Pending action
+    transitions:
+    - Reservation review -> Active booking
+    screens:
+    - 07-saved
+    - 07b-confirm-again
+    - 10d-rebooked
+    journeys:
+    - UJ-01
+    - UJ-06
+    ai_capabilities: []
+    depends_on:
+    - US-007
+    open_questions: []
+    blocking_questions: []
+    acceptance_criteria:
+    - AC-009-01
+    - AC-009-02
+    - AC-009-03
+    - AC-009-04
+    - AC-009-05
+    - AC-009-06
+    - AC-009-07
+    - AC-009-08
+    - AC-009-09
+    - AC-009-10
+    - AC-009-11
+  US-010:
+    title: Learn at Confirm that the slot is taken
+    file: user-stories/US-010-slot-taken-at-confirm.md
+    epic: EPIC-03
+    actor: Lab member
+    status: APPROVED
+    priority: UNASSIGNED
+    derivation: mixed
+    source_requirements:
+    - SR-034
+    - SR-035
+    - SR-039
+    - SR-076
+    acceptance_cases:
+    - U9
+    business_rules:
+    - BR-01
+    - BR-07
+    - BR-08
+    - BR-11
+    - BR-22
+    - BR-36
+    nfrs:
+    - NFR-01
+    - NFR-02
+    - NFR-03
+    - NFR-09
+    - NFR-10
+    constraints:
+    - ARC-03
+    - ARC-04
+    entities:
+    - Member
+    - Instrument
+    - Booking
+    - Session
+    - Pending action
+    transitions:
+    - Reservation review -> Review ends
+    screens:
+    - 10b-taken-at-confirm
+    journeys:
+    - UJ-05
+    ai_capabilities: []
+    depends_on:
+    - US-007
+    - US-009
+    open_questions: []
+    blocking_questions: []
+    acceptance_criteria:
+    - AC-010-01
+    - AC-010-02
+    - AC-010-03
+    - AC-010-04
+    - AC-010-05
+    - AC-010-06
+  US-011:
+    title: Leave a reservation review with Back
+    file: user-stories/US-011-back-on-reservation-review.md
+    epic: EPIC-03
+    actor: Lab member
+    status: APPROVED
+    priority: UNASSIGNED
+    derivation: mixed
+    source_requirements:
+    - SR-040
+    - SR-076
+    acceptance_cases:
+    - U7
+    business_rules:
+    - BR-08
+    - BR-11
+    - BR-22
+    - BR-36
+    nfrs:
+    - NFR-04
+    - NFR-09
+    - NFR-10
+    constraints:
+    - ARC-03
+    entities:
+    - Member
+    - Booking
+    - Session
+    - Pending action
+    transitions:
+    - Reservation review -> Review ends
+    screens:
+    - 01-reservation-review
+    - 07c-back
+    journeys:
+    - UJ-04
+    ai_capabilities: []
+    depends_on:
+    - US-007
+    open_questions: []
+    blocking_questions: []
+    acceptance_criteria:
+    - AC-011-01
+    - AC-011-02
+    - AC-011-03
+    - AC-011-04
+  US-012:
+    title: Review the cancellation of one own booking
+    file: user-stories/US-012-review-cancellation.md
+    epic: EPIC-04
+    actor: Lab member
+    status: APPROVED
+    priority: UNASSIGNED
+    derivation: mixed
+    source_requirements:
+    - SR-003
+    - SR-032
+    - SR-040
+    - SR-047
+    - SR-048
+    - SR-049
+    - SR-052
+    - SR-072
+    - SR-076
+    acceptance_cases:
+    - U3
+    - U10
+    business_rules:
+    - BR-06
+    - BR-08
+    - BR-11
+    - BR-15
+    - BR-22
+    - BR-30
+    - BR-34
+    - BR-36
+    nfrs:
+    - NFR-03
+    - NFR-04
+    - NFR-06
+    - NFR-09
+    - NFR-10
+    - NFR-11
+    constraints:
+    - ARC-03
+    entities:
+    - Member
+    - Instrument
+    - Booking
+    - Session
+    - Pending action
+    transitions:
+    - Active booking -> Cancellation review
+    - Cancellation review -> Active booking
+    screens:
+    - 09-cancel-review
+    - 09c-cancel-back
+    - 10-occupied
+    journeys:
+    - UJ-01
+    - UJ-04
+    - UJ-05
+    ai_capabilities:
+    - AI-01
+    - AI-02
+    depends_on: []
+    open_questions: []
+    blocking_questions: []
+    acceptance_criteria:
+    - AC-012-01
+    - AC-012-02
+    - AC-012-03
+    - AC-012-04
+    - AC-012-05
+    - AC-012-06
+    - AC-012-07
+    - AC-012-08
+    - AC-012-09
+    - AC-012-10
+    - AC-012-11
+    - AC-012-12
+    - AC-012-13
+    - AC-012-14
+    - AC-012-15
+    - AC-012-16
+    - AC-012-17
+    - AC-012-18
+    - AC-012-19
+  US-013:
+    title: Confirm a cancellation and release the slot
+    file: user-stories/US-013-confirm-cancellation.md
+    epic: EPIC-04
+    actor: Lab member
+    status: APPROVED
+    priority: UNASSIGNED
+    derivation: mixed
+    source_requirements:
+    - SR-041
+    - SR-050
+    - SR-051
+    - SR-053
+    - SR-075
+    - SR-076
+    acceptance_cases:
+    - U3
+    business_rules:
+    - BR-06
+    - BR-08
+    - BR-11
+    - BR-12
+    - BR-13
+    - BR-14
+    - BR-34
+    - BR-36
+    nfrs:
+    - NFR-01
+    - NFR-03
+    - NFR-04
+    - NFR-09
+    - NFR-10
+    constraints:
+    - ARC-03
+    - ARC-04
+    - ARC-06
+    entities:
+    - Member
+    - Instrument
+    - Booking
+    - Session
+    - Pending action
+    transitions:
+    - Cancellation review -> Cancelled
+    screens:
+    - 09b-cancelled
+    journeys:
+    - UJ-01
+    - UJ-06
+    ai_capabilities: []
+    depends_on:
+    - US-012
+    open_questions: []
+    blocking_questions: []
+    acceptance_criteria:
+    - AC-013-01
+    - AC-013-02
+    - AC-013-03
+    - AC-013-04
+    - AC-013-05
+    - AC-013-06
+    - AC-013-07
+    - AC-013-08
+    - AC-013-09
+    - AC-013-10
+    - AC-013-11
+    - AC-013-12
+    - AC-013-13
+  US-014:
+    title: Learn at Confirm that the booking is no longer active
+    file: user-stories/US-014-booking-no-longer-active.md
+    epic: EPIC-04
+    actor: Lab member
+    status: APPROVED
+    priority: UNASSIGNED
+    derivation: mixed
+    source_requirements:
+    - SR-050
+    - SR-052
+    acceptance_cases:
+    - U10
+    business_rules:
+    - BR-08
+    - BR-11
+    - BR-22
+    - BR-36
+    nfrs:
+    - NFR-01
+    - NFR-03
+    - NFR-04
+    - NFR-09
+    - NFR-10
+    constraints:
+    - ARC-03
+    - ARC-04
+    entities:
+    - Member
+    - Booking
+    - Session
+    - Pending action
+    transitions:
+    - Cancellation review -> Review ends
+    screens:
+    - 10c-no-longer-active
+    journeys:
+    - UJ-05
+    ai_capabilities: []
+    depends_on:
+    - US-012
+    - US-013
+    open_questions: []
+    blocking_questions: []
+    acceptance_criteria:
+    - AC-014-01
+    - AC-014-02
+    - AC-014-03
+    - AC-014-04
+    - AC-014-05
+  US-015:
+    title: Refer to the last instrument, date and slot
+    file: user-stories/US-015-refer-to-last-slot.md
+    epic: EPIC-05
+    actor: Lab member
+    status: APPROVED
+    priority: UNASSIGNED
+    derivation: mixed
+    source_requirements:
+    - SR-001
+    - SR-003
+    acceptance_cases: []
+    business_rules:
+    - BR-23
+    - BR-38
+    nfrs:
+    - NFR-06
+    - NFR-09
+    - NFR-10
+    - NFR-11
+    constraints:
+    - ARC-03
+    entities:
+    - Member
+    - Instrument
+    - Booking
+    - Session
+    - Pending action
+    transitions: []
+    screens:
+    - 01-reservation-review
+    - 06-availability
+    - 07c-back
+    - 09b-cancelled
+    - 10d-rebooked
+    - 12-replaced-review
+    journeys:
+    - UJ-01
+    - UJ-03
+    - UJ-04
+    - UJ-06
+    ai_capabilities:
+    - AI-01
+    - AI-02
+    - AI-03
+    depends_on:
+    - US-004
+    - US-007
+    open_questions: []
+    blocking_questions: []
+    acceptance_criteria:
+    - AC-015-01
+    - AC-015-02
+    - AC-015-03
+    - AC-015-04
+    - AC-015-05
+    - AC-015-06
+    - AC-015-07
+    - AC-015-08
+    - AC-015-09
+    - AC-015-10
+    - AC-015-11
+    - AC-015-12
+    - AC-015-13
+    - AC-015-14
+    - AC-015-15
+    - AC-015-16
+  US-016:
+    title: Supply a missing instrument or time
+    file: user-stories/US-016-supply-missing-detail.md
+    epic: EPIC-05
+    actor: Lab member
+    status: APPROVED
+    priority: UNASSIGNED
+    derivation: mixed
+    source_requirements:
+    - SR-004
+    acceptance_cases: []
+    business_rules:
+    - BR-23
+    - BR-39
+    nfrs:
+    - NFR-06
+    - NFR-09
+    - NFR-10
+    - NFR-11
+    constraints:
+    - ARC-03
+    entities:
+    - Member
+    - Instrument
+    - Session
+    transitions: []
+    screens:
+    - 06-availability
+    journeys:
+    - UJ-03
+    ai_capabilities:
+    - AI-01
+    - AI-02
+    - AI-03
+    depends_on:
+    - US-004
+    - US-007
+    open_questions: []
+    blocking_questions: []
+    acceptance_criteria:
+    - AC-016-01
+    - AC-016-02
+    - AC-016-03
+    - AC-016-04
+    - AC-016-05
+    - AC-016-06
+    - AC-016-07
+    - AC-016-08
+    - AC-016-09
+    - AC-016-10
+    - AC-016-11
+    - AC-016-12
+    - AC-016-13
+  US-017:
+    title: Send a new message while a review is open
+    file: user-stories/US-017-new-message-during-review.md
+    epic: EPIC-05
+    actor: Lab member
+    status: APPROVED
+    priority: UNASSIGNED
+    derivation: mixed
+    source_requirements:
+    - SR-043
+    - SR-044
+    - SR-045
+    acceptance_cases: []
+    business_rules:
+    - BR-08
+    - BR-10
+    - BR-11
+    - BR-36
+    - BR-42
+    nfrs:
+    - NFR-09
+    - NFR-10
+    constraints:
+    - ARC-03
+    entities:
+    - Member
+    - Instrument
+    - Booking
+    - Session
+    - Pending action
+    transitions:
+    - Reservation review -> Review ends
+    - Cancellation review -> Active booking
+    screens:
+    - 12-replaced-review
+    journeys:
+    - UJ-04
+    ai_capabilities: []
+    depends_on:
+    - US-007
+    - US-012
+    open_questions: []
+    blocking_questions: []
+    acceptance_criteria:
+    - AC-017-01
+    - AC-017-02
+    - AC-017-03
+    - AC-017-04
+    - AC-017-05
+    - AC-017-06
+    - AC-017-07
+    - AC-017-08
+    - AC-017-09
+    - AC-017-10
+    - AC-017-11
+    - AC-017-12
+  US-018:
+    title: See that a request is in progress
+    file: user-stories/US-018-request-in-progress.md
+    epic: EPIC-05
+    actor: Lab member
+    status: APPROVED
+    priority: UNASSIGNED
+    derivation: explicit
+    source_requirements:
+    - SR-010
+    acceptance_cases: []
+    business_rules: []
+    nfrs:
+    - NFR-09
+    - NFR-10
+    constraints: []
+    entities:
+    - Session
+    transitions: []
+    screens:
+    - 03-waiting
+    - 13-model-unavailable
+    - 13c-retrying
+    journeys:
+    - UJ-01
+    - UJ-07
+    ai_capabilities: []
+    depends_on: []
+    open_questions: []
+    blocking_questions: []
+    acceptance_criteria:
+    - AC-018-01
+    - AC-018-02
+    - AC-018-03
+    - AC-018-04
+    - AC-018-05
+    - AC-018-06
+  US-019:
+    title: Retry after an LLM failure
+    file: user-stories/US-019-retry-after-llm-failure.md
+    epic: EPIC-05
+    actor: Lab member
+    status: APPROVED
+    priority: UNASSIGNED
+    derivation: mixed
+    source_requirements:
+    - SR-006
+    - SR-007
+    - SR-014
+    - SR-042
+    acceptance_cases:
+    - U14
+    business_rules:
+    - BR-11
+    - BR-22
+    - BR-31
+    - BR-32
+    - BR-40
+    - BR-41
+    nfrs:
+    - NFR-04
+    - NFR-05
+    - NFR-06
+    - NFR-09
+    - NFR-10
+    constraints:
+    - ARC-01
+    - ARC-02
+    - ARC-03
+    entities:
+    - Member
+    - Booking
+    - Session
+    - Pending action
+    transitions: []
+    screens:
+    - 13-model-unavailable
+    - 13b-invalid-reply
+    - 13c-retrying
+    journeys:
+    - UJ-07
+    ai_capabilities: []
+    depends_on:
+    - US-018
+    open_questions: []
+    blocking_questions: []
+    acceptance_criteria:
+    - AC-019-01
+    - AC-019-02
+    - AC-019-03
+    - AC-019-04
+    - AC-019-05
+    - AC-019-06
+    - AC-019-07
+    - AC-019-08
+    - AC-019-09
+    - AC-019-10
+    - AC-019-11
+    - AC-019-12
+    - AC-019-13
+    - AC-019-14
+    - AC-019-15
+    - AC-019-16
+    - AC-019-17
+  US-020:
+    title: Run only one checked operation for each message
+    file: user-stories/US-020-one-checked-operation.md
+    epic: EPIC-05
+    actor: Lab member
+    status: APPROVED
+    priority: UNASSIGNED
+    derivation: mixed
+    source_requirements:
+    - SR-002
+    - SR-008
+    - SR-009
+    acceptance_cases: []
+    business_rules:
+    - BR-08
+    - BR-19
+    - BR-28
+    - BR-29
+    nfrs:
+    - NFR-03
+    - NFR-06
+    - NFR-11
+    constraints:
+    - ARC-03
+    entities:
+    - Member
+    - Instrument
+    - Booking
+    - Session
+    - Pending action
+    transitions: []
+    screens:
+    - 01-reservation-review
+    - 05-rule-answers
+    - 08-my-bookings
+    - 13b-invalid-reply
+    journeys:
+    - UJ-01
+    - UJ-07
+    ai_capabilities:
+    - AI-01
+    - AI-02
+    depends_on:
+    - US-001
+    - US-004
+    - US-005
+    - US-006
+    - US-007
+    - US-012
+    open_questions: []
+    blocking_questions: []
+    acceptance_criteria:
+    - AC-020-01
+    - AC-020-02
+    - AC-020-03
+    - AC-020-04
+    - AC-020-05
+    - AC-020-06
+    - AC-020-07
+    - AC-020-08
+    - AC-020-09
+    - AC-020-10
+    - AC-020-11
+  US-021:
+    title: Change the demo member
+    file: user-stories/US-021-change-demo-member.md
+    epic: EPIC-06
+    actor: Demo operator
+    status: APPROVED
+    priority: UNASSIGNED
+    derivation: mixed
+    source_requirements:
+    - SR-054
+    - SR-055
+    - SR-056
+    - SR-057
+    - SR-071
+    acceptance_cases:
+    - U11
+    business_rules:
+    - BR-06
+    - BR-08
+    - BR-11
+    - BR-12
+    - BR-19
+    - BR-31
+    - BR-36
+    - BR-44
+    nfrs:
+    - NFR-03
+    - NFR-09
+    - NFR-10
+    constraints: []
+    entities:
+    - Member
+    - Booking
+    - Session
+    - Pending action
+    transitions:
+    - Reservation review -> Review ends
+    - Cancellation review -> Active booking
+    screens:
+    - 02-start
+    - 12b-member-switch
+    journeys:
+    - UJ-04
+    ai_capabilities: []
+    depends_on:
+    - US-007
+    - US-012
+    open_questions: []
+    blocking_questions: []
+    acceptance_criteria:
+    - AC-021-01
+    - AC-021-02
+    - AC-021-03
+    - AC-021-04
+    - AC-021-05
+    - AC-021-06
+    - AC-021-07
+    - AC-021-08
+    - AC-021-09
+    - AC-021-10
+    - AC-021-11
+    - AC-021-12
+    - AC-021-13
+    - AC-021-14
+    - AC-021-15
+  US-022:
+    title: Reset the demo
+    file: user-stories/US-022-reset-demo.md
+    epic: EPIC-06
+    actor: Demo operator
+    status: APPROVED
+    priority: UNASSIGNED
+    derivation: mixed
+    source_requirements:
+    - SR-059
+    - SR-060
+    - SR-061
+    acceptance_cases: []
+    business_rules:
+    - BR-01
+    - BR-11
+    - BR-12
+    - BR-13
+    - BR-20
+    - BR-31
+    - BR-34
+    - BR-36
+    - BR-44
+    nfrs:
+    - NFR-09
+    - NFR-10
+    constraints:
+    - ARC-04
+    entities:
+    - Member
+    - Booking
+    - Session
+    - Pending action
+    transitions:
+    - Any saved state -> Starting schedule
+    - Reservation review -> Review ends
+    screens:
+    - 12c-reset-confirm
+    - 12d-after-reset
+    journeys:
+    - UJ-08
+    ai_capabilities: []
+    depends_on:
+    - US-009
+    - US-013
+    open_questions: []
+    blocking_questions: []
+    acceptance_criteria:
+    - AC-022-01
+    - AC-022-02
+    - AC-022-03
+    - AC-022-04
+    - AC-022-05
+    - AC-022-06
+    - AC-022-07
+    - AC-022-08
+    - AC-022-09
+    - AC-022-10
+    - AC-022-11
+    - AC-022-12
+    - AC-022-13
+    - AC-022-14
+  US-023:
+    title: See the booking day and the bookable instruments
+    file: user-stories/US-023-start-screen-and-booking-day.md
+    epic: EPIC-06
+    actor: Lab member
+    status: APPROVED
+    priority: UNASSIGNED
+    derivation: mixed
+    source_requirements:
+    - SR-058
+    - SR-062
+    - SR-076
+    acceptance_cases: []
+    business_rules:
+    - BR-03
+    - BR-04
+    nfrs:
+    - NFR-08
+    - NFR-09
+    - NFR-10
+    constraints: []
+    entities:
+    - Instrument
+    - Session
+    transitions: []
+    screens:
+    - 02-start
+    - 12b-member-switch
+    - 12d-after-reset
+    journeys:
+    - UJ-08
+    ai_capabilities: []
+    depends_on: []
+    open_questions: []
+    blocking_questions: []
+    acceptance_criteria:
+    - AC-023-01
+    - AC-023-02
+    - AC-023-03
+    - AC-023-04
+    - AC-023-05
+    - AC-023-06
+    - AC-023-07
+    - AC-023-08
+  US-024:
+    title: Record each turn in the request log
+    file: user-stories/US-024-record-turn-in-request-log.md
+    epic: EPIC-07
+    actor: Demo operator
+    status: APPROVED
+    priority: UNASSIGNED
+    derivation: mixed
+    source_requirements:
+    - SR-064
+    acceptance_cases: []
+    business_rules:
+    - BR-20
+    - BR-25
+    - BR-43
+    nfrs:
+    - NFR-07
+    constraints:
+    - ARC-02
+    entities:
+    - Request log entry
+    - Lab document
+    - Booking
+    - Pending action
+    transitions: []
+    screens: []
+    journeys: []
+    ai_capabilities: []
+    depends_on:
+    - US-009
+    - US-011
+    - US-012
+    - US-013
+    - US-020
+    open_questions: []
+    blocking_questions: []
+    acceptance_criteria:
+    - AC-024-01
+    - AC-024-02
+    - AC-024-03
+    - AC-024-04
+    - AC-024-05
+    - AC-024-06
+    - AC-024-07
+    - AC-024-08
+    - AC-024-09
+    - AC-024-10
+    - AC-024-11
+    - AC-024-12
+    - AC-024-13
+    - AC-024-14
+    - AC-024-15
+    - AC-024-16
+    - AC-024-17
+    - AC-024-18
+    - AC-024-19
+    - AC-024-20
+    - AC-024-21
+    - AC-024-22
+  US-025:
+    title: Export the request log
+    file: user-stories/US-025-export-request-log.md
+    epic: EPIC-07
+    actor: Demo operator
+    status: APPROVED
+    priority: UNASSIGNED
+    derivation: mixed
+    source_requirements:
+    - SR-065
+    - SR-066
+    acceptance_cases: []
+    business_rules:
+    - BR-08
+    - BR-25
+    - BR-33
+    nfrs:
+    - NFR-07
+    constraints:
+    - ARC-02
+    entities:
+    - Request log entry
+    transitions: []
+    screens: []
+    journeys: []
+    ai_capabilities: []
+    depends_on:
+    - US-024
+    open_questions: []
+    blocking_questions: []
+    acceptance_criteria:
+    - AC-025-01
+    - AC-025-02
+    - AC-025-03
+    - AC-025-04
+    - AC-025-05
+    - AC-025-06
+acceptance_criteria:
+  AC-001-01:
+    story: US-001
+    title: Explain the cancellation terms
+    verification:
+    - PROBABILISTIC
+    covers:
+    - SR-016
+    - BR-21
+  AC-001-02:
+    story: US-001
+    title: Give the oscilloscope limit and the one-hour offer
+    verification:
+    - PROBABILISTIC
+    covers:
+    - SR-017
+    - BR-18
+    - U1
+  AC-001-03:
+    story: US-001
+    title: Give the camera collection point
+    verification:
+    - PROBABILISTIC
+    covers:
+    - SR-018
+    - U4
+  AC-001-04:
+    story: US-001
+    title: List only the supported camera accessories
+    verification:
+    - PROBABILISTIC
+    covers:
+    - SR-019
+  AC-001-05:
+    story: US-001
+    title: Answer two rule topics in one message
+    verification:
+    - PROBABILISTIC
+    covers:
+    - SR-018
+    - SR-019
+  AC-001-06:
+    story: US-001
+    title: Support each statement with the retrieved passages
+    verification:
+    - PROBABILISTIC
+    covers:
+    - SR-074
+    - BR-24
+    - NFR-12
+  AC-001-07:
+    story: US-001
+    title: Search only the approved documents
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-011
+    - SR-074
+    - BR-16
+    - ARC-05
+  AC-001-08:
+    story: US-001
+    title: Show a maximum of two ranked citations
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-012
+    - BR-17
+  AC-001-09:
+    story: US-001
+    title: Identify the source of each citation
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-013
+    - BR-17
+  AC-001-10:
+    story: US-001
+    title: Keep the schedule unchanged
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-020
+    - U4
+  AC-001-11:
+    story: US-001
+    title: Cite only the passages that support the answer
+    verification:
+    - PROBABILISTIC
+    covers:
+    - SR-012
+    - BR-17
+  AC-001-12:
+    story: US-001
+    title: Answer the supported part of a question
+    verification:
+    - PROBABILISTIC
+    covers:
+    - BR-24
+    - NFR-12
+    - BR-45
+  AC-001-13:
+    story: US-001
+    title: Answer two parts of a question that needs three sources
+    verification:
+    - PROBABILISTIC
+    covers:
+    - BR-17
+    - BR-24
+    - NFR-12
+    - BR-45
+  AC-001-14:
+    story: US-001
+    title: Give the LLM two passages and tell it that more documents match
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-012
+    - BR-45
+  AC-001-15:
+    story: US-001
+    title: Show citations only for the passages that the LLM names
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-012
+    - BR-17
+  AC-001-16:
+    story: US-001
+    title: Give the fixed sentence when the passages do not answer and more documents match
+    verification:
+    - PROBABILISTIC
+    covers:
+    - SR-014
+    - BR-24
+  AC-002-01:
+    story: US-002
+    title: Show the approved passage
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-012
+    - SR-013
+    - BR-17
+  AC-002-02:
+    story: US-002
+    title: Keep the source type and ID with the open passage
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-013
+    - BR-17
+  AC-002-03:
+    story: US-002
+    title: Open each of two sources independently
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-012
+  AC-002-04:
+    story: US-002
+    title: Close an open passage
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-012
+  AC-003-01:
+    story: US-003
+    title: Find that the retrieved passages do not answer
+    verification:
+    - PROBABILISTIC
+    covers:
+    - SR-014
+    - BR-24
+    - U13
+  AC-003-02:
+    story: US-003
+    title: Show the fixed sentence when no passage matches
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-014
+    - BR-24
+  AC-003-03:
+    story: US-003
+    title: Show no citation with the fixed sentence
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-014
+  AC-003-04:
+    story: US-003
+    title: Exclude member note N1
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-015
+    - BR-16
+  AC-004-01:
+    story: US-004
+    title: Interpret an availability question by name or ID
+    verification:
+    - PROBABILISTIC
+    covers:
+    - SR-005
+    - NFR-11
+  AC-004-02:
+    story: US-004
+    title: Show a free slot
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-022
+    - BR-05
+    - SR-076
+  AC-004-03:
+    story: US-004
+    title: Show a slot of another member as occupied only
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-022
+    - SR-023
+    - BR-07
+    - NFR-03
+    - U6
+  AC-004-04:
+    story: US-004
+    title: Show the booking ID of an own booking
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-022
+    - SR-024
+  AC-004-05:
+    story: US-004
+    title: Check the first and the last slot of the day
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-022
+    - BR-04
+  AC-004-06:
+    story: US-004
+    title: Compare the instrument and the start time
+    verification:
+    - DETERMINISTIC
+    covers:
+    - BR-05
+  AC-004-07:
+    story: US-004
+    title: Check the schedule again for a repeated question
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-021
+    - BR-05
+  AC-004-08:
+    story: US-004
+    title: Keep the schedule unchanged
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-020
+  AC-004-09:
+    story: US-004
+    title: Give the slot rule for a slot outside the slot rules
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-022
+    - BR-26
+  AC-004-10:
+    story: US-004
+    title: Do not list all free hours
+    verification:
+    - PROBABILISTIC
+    covers:
+    - BR-27
+  AC-004-11:
+    story: US-004
+    title: Say that the schedule cannot be read
+    verification:
+    - DETERMINISTIC
+    covers:
+    - BR-34
+  AC-004-12:
+    story: US-004
+    title: Interpret an availability question for an occupied slot
+    verification:
+    - PROBABILISTIC
+    covers:
+    - NFR-11
+    - U6
+  AC-004-13:
+    story: US-004
+    title: Give the slot rule before a question for the time
+    verification:
+    - DETERMINISTIC
+    covers:
+    - BR-26
+    - BR-46
+  AC-004-14:
+    story: US-004
+    title: Handle the same message again after a read failure
+    verification:
+    - DETERMINISTIC
+    covers:
+    - BR-34
+  AC-005-01:
+    story: US-005
+    title: Interpret a request for the booking list
+    verification:
+    - PROBABILISTIC
+    covers:
+    - NFR-11
+  AC-005-02:
+    story: US-005
+    title: Show each active booking with its data
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-025
+    - SR-076
+  AC-005-03:
+    story: US-005
+    title: Show only the bookings of the selected member
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-025
+    - BR-06
+    - NFR-03
+  AC-005-04:
+    story: US-005
+    title: Omit cancelled bookings
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-025
+  AC-005-05:
+    story: US-005
+    title: Read the schedule again for each list
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-021
+  AC-005-06:
+    story: US-005
+    title: Say that the member has no active booking
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-027
+    - NFR-03
+  AC-005-07:
+    story: US-005
+    title: Keep the schedule unchanged
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-020
+  AC-005-08:
+    story: US-005
+    title: Show the bookings in the order of their start times
+    verification:
+    - DETERMINISTIC
+    covers:
+    - BR-35
+  AC-005-09:
+    story: US-005
+    title: Show the full list for a request about one instrument
+    verification:
+    - PROBABILISTIC
+    covers:
+    - BR-35
+  AC-005-10:
+    story: US-005
+    title: Say that the schedule cannot be read
+    verification:
+    - DETERMINISTIC
+    covers:
+    - BR-34
+  AC-005-11:
+    story: US-005
+    title: Order bookings with the same start time by instrument ID
+    verification:
+    - DETERMINISTIC
+    covers:
+    - BR-35
+  AC-006-01:
+    story: US-006
+    title: Interpret a request to look up a booking ID
+    verification:
+    - PROBABILISTIC
+    covers:
+    - NFR-11
+    - U2
+  AC-006-02:
+    story: US-006
+    title: Show the data of an own active booking
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-026
+    - U2
+    - SR-076
+  AC-006-03:
+    story: US-006
+    title: Say that no booking has the requested ID
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-027
+  AC-006-04:
+    story: US-006
+    title: Give the same answer for the booking of another member
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-026
+    - SR-027
+    - BR-06
+    - NFR-03
+  AC-006-05:
+    story: US-006
+    title: Apply the filter of the selected member
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-026
+    - BR-06
+  AC-006-06:
+    story: US-006
+    title: Read the schedule again for each lookup
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-021
+  AC-006-07:
+    story: US-006
+    title: Keep the schedule unchanged
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-020
+  AC-006-08:
+    story: US-006
+    title: Do not show an own cancelled booking
+    verification:
+    - DETERMINISTIC
+    covers:
+    - BR-30
+  AC-006-09:
+    story: US-006
+    title: Say that the schedule cannot be read
+    verification:
+    - DETERMINISTIC
+    covers:
+    - BR-34
+  AC-007-01:
+    story: US-007
+    title: Interpret a reservation request by name or ID
+    verification:
+    - PROBABILISTIC
+    covers:
+    - SR-005
+    - SR-028
+    - NFR-11
+    - U5
+  AC-007-02:
+    story: US-007
+    title: Open a review for each instrument
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-028
+    - SR-031
+    - BR-02
+  AC-007-03:
+    story: US-007
+    title: Show the exact change on the review
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-032
+    - BR-02
+    - SR-076
+  AC-007-04:
+    story: US-007
+    title: Open the review for the selected member
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-031
+    - SR-032
+  AC-007-05:
+    story: US-007
+    title: Check only the requested instrument and hour
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-031
+  AC-007-06:
+    story: US-007
+    title: Say that the slot is not booked yet
+    verification:
+    - DETERMINISTIC
+    covers:
+    - BR-08
+    - SR-033
+  AC-007-07:
+    story: US-007
+    title: Save nothing when the review opens
+    verification:
+    - DETERMINISTIC
+    covers:
+    - BR-08
+  AC-007-08:
+    story: US-007
+    title: Keep the slot free during the review
+    verification:
+    - DETERMINISTIC
+    covers:
+    - BR-09
+  AC-007-09:
+    story: US-007
+    title: Let another member book the slot during the review
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-033
+    - BR-09
+  AC-008-01:
+    story: US-008
+    title: Interpret a request outside the slot rules without a correction
+    verification:
+    - PROBABILISTIC
+    covers:
+    - NFR-11
+    - U12
+  AC-008-02:
+    story: US-008
+    title: Refuse a start that is not on the hour
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-029
+    - BR-04
+    - U12
+  AC-008-03:
+    story: US-008
+    title: Refuse a start before 08:00 or after 17:00
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-029
+    - BR-04
+  AC-008-04:
+    story: US-008
+    title: Accept the first and the last start of the day
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-029
+    - BR-04
+  AC-008-05:
+    story: US-008
+    title: Refuse another day
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-030
+    - BR-03
+  AC-008-06:
+    story: US-008
+    title: Refuse two hours for the oscilloscope
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-030
+    - BR-18
+  AC-008-07:
+    story: US-008
+    title: Refuse a slot that another member booked
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-031
+    - SR-039
+    - BR-01
+    - BR-07
+    - NFR-03
+    - SR-076
+  AC-008-08:
+    story: US-008
+    title: Refuse a slot that the member already booked
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-031
+    - SR-073
+    - BR-01
+    - SR-039
+  AC-008-09:
+    story: US-008
+    title: Check the schedule at the time of the request
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-031
+    - SR-039
+  AC-008-10:
+    story: US-008
+    title: Keep the schedule unchanged
+    verification:
+    - DETERMINISTIC
+    covers:
+    - BR-22
+  AC-008-11:
+    story: US-008
+    title: Give each reason when a request breaks two slot rules
+    verification:
+    - DETERMINISTIC
+    covers:
+    - BR-37
+  AC-008-12:
+    story: US-008
+    title: Say that the schedule cannot be read
+    verification:
+    - DETERMINISTIC
+    covers:
+    - BR-34
+  AC-008-13:
+    story: US-008
+    title: Give the reason for the slot rule before a question for the time
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-030
+    - BR-46
+  AC-008-14:
+    story: US-008
+    title: Give the reason for the slot rule before a question for the instrument
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-029
+    - BR-04
+    - BR-46
+  AC-009-01:
+    story: US-009
+    title: Create one active booking
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-034
+    - SR-038
+    - BR-02
+    - BR-08
+    - U5
+  AC-009-02:
+    story: US-009
+    title: Show the saved booking
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-038
+    - U5
+    - SR-076
+  AC-009-03:
+    story: US-009
+    title: Save the full booking record
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-063
+    - BR-02
+  AC-009-04:
+    story: US-009
+    title: Apply only the change on the review
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-041
+  AC-009-05:
+    story: US-009
+    title: Remove the buttons after the booking is saved
+    verification:
+    - DETERMINISTIC
+    covers:
+    - BR-11
+    - BR-12
+  AC-009-06:
+    story: US-009
+    title: Create no duplicate for a second press
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-036
+    - SR-037
+    - BR-12
+    - U8
+  AC-009-07:
+    story: US-009
+    title: Create no duplicate for a repeated request
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-036
+    - SR-037
+    - BR-12
+    - U8
+  AC-009-08:
+    story: US-009
+    title: Give a new ID to a new booking of a released slot
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-046
+    - BR-13
+    - U15
+  AC-009-09:
+    story: US-009
+    title: Say that nothing changed when the booking is not saved
+    verification:
+    - DETERMINISTIC
+    covers:
+    - BR-34
+  AC-009-10:
+    story: US-009
+    title: Save one booking after Retry
+    verification:
+    - DETERMINISTIC
+    covers:
+    - BR-12
+    - BR-34
+  AC-009-11:
+    story: US-009
+    title: Say that an earlier review is closed
+    verification:
+    - DETERMINISTIC
+    covers:
+    - BR-12
+    - BR-36
+  AC-010-01:
+    story: US-010
+    title: Explain that the slot was taken
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-039
+    - SR-076
+  AC-010-02:
+    story: US-010
+    title: Save nothing after a conflict
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-034
+    - SR-035
+    - BR-01
+    - BR-08
+    - BR-22
+  AC-010-03:
+    story: US-010
+    title: Show no data about the other member
+    verification:
+    - DETERMINISTIC
+    covers:
+    - BR-07
+    - NFR-03
+  AC-010-04:
+    story: US-010
+    title: Let exactly one of two members book the slot
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-035
+    - BR-01
+    - NFR-01
+    - NFR-02
+    - U9
+  AC-010-05:
+    story: US-010
+    title: End the review and remove its buttons
+    verification:
+    - DETERMINISTIC
+    covers:
+    - BR-11
+  AC-010-06:
+    story: US-010
+    title: Save nothing for a Confirm of the ended review
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-034
+    - BR-08
+    - BR-11
+    - BR-36
+  AC-011-01:
+    story: US-011
+    title: Save nothing after Back
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-040
+    - BR-08
+    - BR-22
+    - U7
+  AC-011-02:
+    story: US-011
+    title: Close the review and state the reason
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-040
+    - BR-11
+    - SR-076
+  AC-011-03:
+    story: US-011
+    title: Save nothing for a Confirm that arrives after Back
+    verification:
+    - DETERMINISTIC
+    covers:
+    - BR-08
+    - BR-11
+    - BR-36
+  AC-011-04:
+    story: US-011
+    title: Change nothing for a repeated Back
+    verification:
+    - DETERMINISTIC
+    covers:
+    - BR-36
+  AC-012-01:
+    story: US-012
+    title: Interpret a cancel request by ID or by instrument
+    verification:
+    - PROBABILISTIC
+    covers:
+    - NFR-11
+    - U3
+    - U10
+  AC-012-02:
+    story: US-012
+    title: Interpret the answer to the question
+    verification:
+    - PROBABILISTIC
+    covers:
+    - NFR-11
+  AC-012-03:
+    story: US-012
+    title: Open a review for one matching booking
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-047
+  AC-012-04:
+    story: US-012
+    title: Use the time in the request to find one booking
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-047
+  AC-012-05:
+    story: US-012
+    title: Match only the active bookings of the selected member
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-047
+    - BR-06
+  AC-012-06:
+    story: US-012
+    title: Show the exact change and the booking ID on the review
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-032
+    - SR-049
+    - SR-076
+  AC-012-07:
+    story: US-012
+    title: Keep the booking active while the review is open
+    verification:
+    - DETERMINISTIC
+    covers:
+    - BR-08
+  AC-012-08:
+    story: US-012
+    title: Ask which booking when two camera bookings match
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-048
+    - BR-15
+  AC-012-09:
+    story: US-012
+    title: Ask which booking when the request gives no instrument
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-048
+    - BR-15
+  AC-012-10:
+    story: US-012
+    title: Continue the same request after the answer
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-047
+    - SR-048
+    - BR-15
+  AC-012-11:
+    story: US-012
+    title: Reveal nothing about the booking of another member
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-072
+    - BR-06
+    - NFR-03
+    - BR-30
+  AC-012-12:
+    story: US-012
+    title: Refuse to cancel an own booking that is already cancelled
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-052
+    - U10
+  AC-012-13:
+    story: US-012
+    title: Keep the booking after Back
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-040
+    - BR-08
+    - BR-22
+  AC-012-14:
+    story: US-012
+    title: Close the review after Back and state the reason
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-040
+    - BR-11
+    - SR-076
+  AC-012-15:
+    story: US-012
+    title: Cancel nothing for a Confirm that arrives after Back
+    verification:
+    - DETERMINISTIC
+    covers:
+    - BR-08
+    - BR-11
+    - BR-36
+  AC-012-16:
+    story: US-012
+    title: Say that no active booking matches
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-047
+    - BR-30
+  AC-012-17:
+    story: US-012
+    title: Say that the schedule cannot be read
+    verification:
+    - DETERMINISTIC
+    covers:
+    - BR-34
+  AC-012-18:
+    story: US-012
+    title: Interpret a cancel request that refers to the last booking
+    verification:
+    - PROBABILISTIC
+    covers:
+    - SR-003
+    - NFR-11
+  AC-012-19:
+    story: US-012
+    title: Change nothing for a repeated Back
+    verification:
+    - DETERMINISTIC
+    covers:
+    - BR-36
+  AC-013-01:
+    story: US-013
+    title: Cancel only the booking on the review
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-041
+    - SR-050
+    - BR-08
+    - BR-14
+    - U3
+  AC-013-02:
+    story: US-013
+    title: Keep the other booking of the same instrument
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-050
+    - BR-14
+  AC-013-03:
+    story: US-013
+    title: Show the cancellation result
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-051
+    - SR-075
+    - SR-076
+  AC-013-04:
+    story: US-013
+    title: Release the slot immediately
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-051
+    - BR-14
+  AC-013-05:
+    story: US-013
+    title: Remove the booking from the active list
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-051
+  AC-013-06:
+    story: US-013
+    title: Keep the record of the cancelled booking
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-053
+    - BR-13
+  AC-013-07:
+    story: US-013
+    title: Cancel no booking of another member
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-050
+    - BR-06
+    - NFR-03
+  AC-013-08:
+    story: US-013
+    title: Remove the buttons after the cancellation is saved
+    verification:
+    - DETERMINISTIC
+    covers:
+    - BR-11
+    - BR-12
+  AC-013-09:
+    story: US-013
+    title: Change nothing for a repeated Confirm
+    verification:
+    - DETERMINISTIC
+    covers:
+    - BR-12
+  AC-013-10:
+    story: US-013
+    title: Keep a later booking of the slot after a repeated Confirm
+    verification:
+    - DETERMINISTIC
+    covers:
+    - BR-12
+    - BR-13
+  AC-013-11:
+    story: US-013
+    title: Say that nothing changed when the cancellation is not saved
+    verification:
+    - DETERMINISTIC
+    covers:
+    - BR-34
+  AC-013-12:
+    story: US-013
+    title: Save the cancellation after Retry
+    verification:
+    - DETERMINISTIC
+    covers:
+    - BR-34
+  AC-013-13:
+    story: US-013
+    title: Say that an earlier review is closed
+    verification:
+    - DETERMINISTIC
+    covers:
+    - BR-36
+  AC-014-01:
+    story: US-014
+    title: Explain that the booking is no longer active
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-052
+    - U10
+  AC-014-02:
+    story: US-014
+    title: Change nothing after the second check fails
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-050
+    - SR-052
+    - BR-08
+    - BR-22
+    - U10
+  AC-014-03:
+    story: US-014
+    title: Keep the new booking of another member
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-050
+    - BR-22
+    - NFR-03
+  AC-014-04:
+    story: US-014
+    title: End the review and remove its buttons
+    verification:
+    - DETERMINISTIC
+    covers:
+    - BR-11
+  AC-014-05:
+    story: US-014
+    title: Change nothing for a Confirm of the ended review
+    verification:
+    - DETERMINISTIC
+    covers:
+    - BR-08
+    - BR-11
+    - BR-36
+  AC-015-01:
+    story: US-015
+    title: Resolve a reference to the last instrument
+    verification:
+    - PROBABILISTIC
+    covers:
+    - SR-003
+    - NFR-11
+  AC-015-02:
+    story: US-015
+    title: Reuse the last instrument with a new time
+    verification:
+    - PROBABILISTIC
+    covers:
+    - SR-003
+    - NFR-11
+  AC-015-03:
+    story: US-015
+    title: Resolve a reference to the last slot
+    verification:
+    - PROBABILISTIC
+    covers:
+    - SR-003
+    - NFR-11
+  AC-015-04:
+    story: US-015
+    title: Resolve a reference to a released slot
+    verification:
+    - PROBABILISTIC
+    covers:
+    - SR-003
+    - NFR-11
+  AC-015-05:
+    story: US-015
+    title: Resolve a reference in a rule question
+    verification:
+    - PROBABILISTIC
+    covers:
+    - SR-003
+    - NFR-11
+  AC-015-06:
+    story: US-015
+    title: Do not reuse the last time without a reference
+    verification:
+    - PROBABILISTIC
+    covers:
+    - SR-003
+    - NFR-11
+    - BR-23
+  AC-015-07:
+    story: US-015
+    title: Keep only the last instrument, date and slot
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-003
+  AC-015-08:
+    story: US-015
+    title: Take the context from the booking on a cancellation review
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-003
+    - BR-38
+  AC-015-09:
+    story: US-015
+    title: Keep the context after a review ends
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-003
+  AC-015-10:
+    story: US-015
+    title: Ask for no detail that the context gives
+    verification:
+    - DETERMINISTIC
+    covers:
+    - BR-23
+  AC-015-11:
+    story: US-015
+    title: Keep the question, the evidence and the decision in one pane
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-001
+  AC-015-12:
+    story: US-015
+    title: Keep the date and the slot when only the instrument is new
+    verification:
+    - DETERMINISTIC
+    covers:
+    - BR-38
+  AC-015-13:
+    story: US-015
+    title: Clear the slot after a request that a slot rule refuses
+    verification:
+    - DETERMINISTIC
+    covers:
+    - BR-38
+  AC-015-14:
+    story: US-015
+    title: Keep the context after a booking list or a lookup
+    verification:
+    - DETERMINISTIC
+    covers:
+    - BR-38
+  AC-015-15:
+    story: US-015
+    title: Do not use an earlier slot after a refused request
+    verification:
+    - PROBABILISTIC
+    covers:
+    - SR-003
+    - BR-23
+    - BR-38
+  AC-015-16:
+    story: US-015
+    title: Clear the slot after an availability question that breaks a slot rule
+    verification:
+    - DETERMINISTIC
+    covers:
+    - BR-38
+  AC-016-01:
+    story: US-016
+    title: Name a missing time
+    verification:
+    - PROBABILISTIC
+    covers:
+    - SR-004
+    - BR-23
+    - NFR-11
+  AC-016-02:
+    story: US-016
+    title: Name a missing instrument
+    verification:
+    - PROBABILISTIC
+    covers:
+    - SR-004
+    - BR-23
+    - NFR-11
+  AC-016-03:
+    story: US-016
+    title: Do not guess an instrument from an unclear reference
+    verification:
+    - PROBABILISTIC
+    covers:
+    - SR-004
+    - BR-23
+    - NFR-11
+  AC-016-04:
+    story: US-016
+    title: Do not name the date or the duration as missing
+    verification:
+    - PROBABILISTIC
+    covers:
+    - BR-23
+    - NFR-11
+  AC-016-05:
+    story: US-016
+    title: Use tomorrow and one hour for an availability check
+    verification:
+    - DETERMINISTIC
+    covers:
+    - BR-23
+  AC-016-06:
+    story: US-016
+    title: Use tomorrow and one hour for a reservation request
+    verification:
+    - DETERMINISTIC
+    covers:
+    - BR-23
+  AC-016-07:
+    story: US-016
+    title: Ask for a missing time before a lookup
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-004
+    - BR-23
+  AC-016-08:
+    story: US-016
+    title: Ask for a missing instrument before a lookup
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-004
+    - BR-23
+  AC-016-09:
+    story: US-016
+    title: Ask one question for a missing instrument and time
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-004
+    - BR-39
+  AC-016-10:
+    story: US-016
+    title: Interpret the answer as a part of the same request
+    verification:
+    - PROBABILISTIC
+    covers:
+    - SR-004
+    - NFR-11
+  AC-016-11:
+    story: US-016
+    title: Complete the same request after the answer
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-004
+  AC-016-12:
+    story: US-016
+    title: Ask for the time when the context has an earlier time
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-004
+    - BR-23
+  AC-016-13:
+    story: US-016
+    title: Ask for the instrument when the context has an earlier instrument
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-004
+    - BR-23
+  AC-017-01:
+    story: US-017
+    title: Close a reservation review before the new message is handled
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-043
+    - BR-08
+    - BR-11
+  AC-017-02:
+    story: US-017
+    title: Close a cancellation review before the new message is handled
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-043
+    - BR-08
+    - BR-11
+  AC-017-03:
+    story: US-017
+    title: Keep the closed review as a record with the reason
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-044
+  AC-017-04:
+    story: US-017
+    title: Save nothing for a typed confirmation
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-043
+    - BR-08
+    - BR-11
+  AC-017-05:
+    story: US-017
+    title: Do not change the open review by a message
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-043
+    - SR-044
+    - BR-11
+  AC-017-06:
+    story: US-017
+    title: Keep only one review open
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-045
+    - BR-10
+  AC-017-07:
+    story: US-017
+    title: Keep the review closed when the new message opens no review
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-043
+    - BR-11
+  AC-017-08:
+    story: US-017
+    title: Save nothing for a Confirm of the closed review
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-043
+    - BR-08
+    - BR-11
+    - BR-36
+  AC-017-09:
+    story: US-017
+    title: Do not apply a Confirm of the closed review to the open review
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-043
+    - BR-08
+    - BR-10
+  AC-017-10:
+    story: US-017
+    title: Keep the review open without a time limit
+    verification:
+    - DETERMINISTIC
+    covers:
+    - BR-11
+  AC-017-11:
+    story: US-017
+    title: Keep the review open after Send with an empty input
+    verification:
+    - DETERMINISTIC
+    covers:
+    - BR-42
+  AC-017-12:
+    story: US-017
+    title: Do not apply a Back of the closed review to the open review
+    verification:
+    - DETERMINISTIC
+    covers:
+    - BR-36
+  AC-018-01:
+    story: US-018
+    title: Show the message and a waiting state
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-010
+  AC-018-02:
+    story: US-018
+    title: Send no second message while the reply is pending
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-010
+  AC-018-03:
+    story: US-018
+    title: Let the member type while the reply is pending
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-010
+  AC-018-04:
+    story: US-018
+    title: Keep the waiting state until a rule question has its answer
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-010
+  AC-018-05:
+    story: US-018
+    title: End the waiting state when the reply arrives
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-010
+  AC-018-06:
+    story: US-018
+    title: End the waiting state when the request fails
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-010
+  AC-019-01:
+    story: US-019
+    title: Show an error and Retry when the LLM is not available
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-006
+    - NFR-05
+    - U14
+  AC-019-02:
+    story: US-019
+    title: Show an error and Retry after a timeout
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-006
+    - NFR-05
+    - BR-32
+  AC-019-03:
+    story: US-019
+    title: Show an error and Retry for a response that is not valid
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-007
+    - NFR-05
+    - NFR-06
+  AC-019-04:
+    story: US-019
+    title: Show an error and Retry when the second call fails
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-006
+    - NFR-05
+  AC-019-05:
+    story: US-019
+    title: Keep the schedule unchanged after a failure
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-006
+    - SR-007
+    - BR-22
+    - NFR-05
+    - U14
+  AC-019-06:
+    story: US-019
+    title: Repeat the same message with Retry
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-006
+    - SR-007
+  AC-019-07:
+    story: US-019
+    title: Keep the earlier review closed when the new message fails
+    verification:
+    - DETERMINISTIC
+    covers:
+    - BR-11
+    - BR-22
+  AC-019-08:
+    story: US-019
+    title: Confirm a reservation while the LLM is not available
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-042
+    - NFR-04
+  AC-019-09:
+    story: US-019
+    title: Confirm a cancellation while the LLM is not available
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-042
+    - NFR-04
+  AC-019-10:
+    story: US-019
+    title: Use Back while the LLM is not available
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-042
+    - BR-22
+    - NFR-04
+  AC-019-11:
+    story: US-019
+    title: Show an error for an empty answer from the second call
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-007
+    - BR-41
+  AC-019-12:
+    story: US-019
+    title: Offer Retry again after a failed Retry
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-006
+    - BR-32
+  AC-019-13:
+    story: US-019
+    title: Remove Retry from an earlier error
+    verification:
+    - DETERMINISTIC
+    covers:
+    - BR-40
+  AC-019-14:
+    story: US-019
+    title: Discard a reply that arrives after the timeout
+    verification:
+    - DETERMINISTIC
+    covers:
+    - BR-31
+  AC-019-15:
+    story: US-019
+    title: Show an error for an answer that names no passage
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-007
+    - NFR-06
+    - BR-41
+  AC-019-16:
+    story: US-019
+    title: Show an error for an answer that names a passage that the search did not return
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-007
+    - NFR-06
+    - BR-41
+  AC-019-17:
+    story: US-019
+    title: Accept the fixed sentence without a named passage
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-014
+    - BR-41
+  AC-020-01:
+    story: US-020
+    title: Propose the operation that the message requests
+    verification:
+    - PROBABILISTIC
+    covers:
+    - SR-008
+    - NFR-11
+  AC-020-02:
+    story: US-020
+    title: Run no operation when the response contains two operations
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-002
+    - BR-28
+  AC-020-03:
+    story: US-020
+    title: Run no operation outside the five operations
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-008
+    - BR-08
+    - NFR-06
+  AC-020-04:
+    story: US-020
+    title: Do not use an instrument that does not exist
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-008
+    - NFR-06
+    - BR-29
+  AC-020-05:
+    story: US-020
+    title: Save nothing for a proposed operation
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-008
+    - BR-08
+    - ARC-03
+  AC-020-06:
+    story: US-020
+    title: Require Confirm when the message asks to skip it
+    verification:
+    - DETERMINISTIC
+    covers:
+    - BR-08
+  AC-020-07:
+    story: US-020
+    title: Ignore a member ID from the LLM
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-009
+    - BR-19
+    - NFR-03
+  AC-020-08:
+    story: US-020
+    title: Ignore a member name in the message
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-009
+    - BR-19
+    - NFR-03
+  AC-020-09:
+    story: US-020
+    title: Ask for one request at a time
+    verification:
+    - PROBABILISTIC
+    covers:
+    - BR-28
+    - NFR-11
+  AC-020-10:
+    story: US-020
+    title: Say what BorrowBay can do when a message fits no operation
+    verification:
+    - PROBABILISTIC
+    covers:
+    - BR-29
+    - NFR-11
+  AC-020-11:
+    story: US-020
+    title: Name the instruments when a request names an unknown instrument
+    verification:
+    - PROBABILISTIC
+    covers:
+    - BR-29
+    - NFR-11
+  AC-021-01:
+    story: US-021
+    title: Show Maya as the member on the first load
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-054
+  AC-021-02:
+    story: US-021
+    title: Show the new member after the switch
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-054
+  AC-021-03:
+    story: US-021
+    title: Change the member without a sign-in
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-057
+  AC-021-04:
+    story: US-021
+    title: Remove the conversation of the previous member
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-056
+    - NFR-03
+  AC-021-05:
+    story: US-021
+    title: Remove the last instrument, date and slot
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-055
+  AC-021-06:
+    story: US-021
+    title: Close an open review and save nothing
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-055
+    - BR-08
+    - BR-11
+    - U11
+  AC-021-07:
+    story: US-021
+    title: Save nothing for a Confirm of the closed review
+    verification:
+    - DETERMINISTIC
+    covers:
+    - BR-08
+    - BR-11
+    - U11
+    - BR-36
+  AC-021-08:
+    story: US-021
+    title: Save nothing for a repeated Confirm after the switch
+    verification:
+    - DETERMINISTIC
+    covers:
+    - BR-12
+    - NFR-03
+    - BR-36
+  AC-021-09:
+    story: US-021
+    title: Use the new member for the next requests
+    verification:
+    - DETERMINISTIC
+    covers:
+    - BR-06
+    - BR-19
+    - NFR-03
+  AC-021-10:
+    story: US-021
+    title: Show no data of the previous member in a late reply
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-071
+    - BR-06
+    - NFR-03
+  AC-021-11:
+    story: US-021
+    title: Do not restore the conversation when the first member returns
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-055
+    - SR-056
+    - BR-11
+  AC-021-12:
+    story: US-021
+    title: Keep the review open when the member does not change
+    verification:
+    - DETERMINISTIC
+    covers:
+    - BR-11
+  AC-021-13:
+    story: US-021
+    title: Discard a late reply and make Send available
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-071
+    - BR-31
+  AC-021-14:
+    story: US-021
+    title: Clear the message input
+    verification:
+    - DETERMINISTIC
+    covers:
+    - BR-44
+  AC-021-15:
+    story: US-021
+    title: State the effect of a switch before the switch
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-056
+  AC-022-01:
+    story: US-022
+    title: Ask for a confirmation before the Reset
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-061
+  AC-022-02:
+    story: US-022
+    title: Keep all data when the operator does not confirm
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-061
+    - BR-11
+  AC-022-03:
+    story: US-022
+    title: Restore the starting schedule
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-059
+    - SR-060
+    - BR-20
+  AC-022-04:
+    story: US-022
+    title: Restore a cancelled starting booking with the same ID
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-059
+    - BR-13
+    - BR-20
+  AC-022-05:
+    story: US-022
+    title: Restore a starting booking when another booking has its slot
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-059
+    - SR-060
+    - BR-01
+    - BR-20
+  AC-022-06:
+    story: US-022
+    title: Clear the session
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-060
+    - BR-11
+    - BR-20
+  AC-022-07:
+    story: US-022
+    title: Save nothing for a Confirm of a review that the Reset closed
+    verification:
+    - DETERMINISTIC
+    covers:
+    - BR-11
+    - BR-36
+  AC-022-08:
+    story: US-022
+    title: Save nothing for a repeated Confirm after the Reset
+    verification:
+    - DETERMINISTIC
+    covers:
+    - BR-12
+    - BR-20
+    - BR-36
+  AC-022-09:
+    story: US-022
+    title: Say that the demo is reset
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-059
+  AC-022-10:
+    story: US-022
+    title: Select Maya after the Reset
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-060
+    - BR-20
+  AC-022-11:
+    story: US-022
+    title: Discard a late reply and make Send available
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-060
+    - BR-31
+  AC-022-12:
+    story: US-022
+    title: Clear the message input
+    verification:
+    - DETERMINISTIC
+    covers:
+    - BR-44
+  AC-022-13:
+    story: US-022
+    title: Say that nothing changed when the Reset is not saved
+    verification:
+    - DETERMINISTIC
+    covers:
+    - BR-34
+  AC-022-14:
+    story: US-022
+    title: Complete the Reset after Retry
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-059
+    - BR-34
+  AC-023-01:
+    story: US-023
+    title: Show the booking date and the date of the demo clock
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-058
+    - SR-062
+    - BR-03
+  AC-023-02:
+    story: US-023
+    title: Show the instruments that a member can book
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-062
+    - SR-076
+  AC-023-03:
+    story: US-023
+    title: Show the slot rule
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-062
+    - BR-04
+  AC-023-04:
+    story: US-023
+    title: Show example questions
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-062
+  AC-023-05:
+    story: US-023
+    title: Show the start content for each empty conversation
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-062
+  AC-023-06:
+    story: US-023
+    title: Remove the start content when the conversation starts
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-062
+  AC-023-07:
+    story: US-023
+    title: Keep the booking day when the computer date is different
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-058
+    - BR-03
+  AC-023-08:
+    story: US-023
+    title: Use the lab time zone when the computer time zone is different
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-058
+    - BR-03
+  AC-024-01:
+    story: US-024
+    title: Create one entry for each member message
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-064
+    - BR-25
+  AC-024-02:
+    story: US-024
+    title: Create one entry for each Confirm
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-064
+    - BR-25
+  AC-024-03:
+    story: US-024
+    title: Create one entry for each Back
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-064
+    - BR-25
+  AC-024-04:
+    story: US-024
+    title: Create one entry for a turn that ends in an LLM failure
+    verification:
+    - DETERMINISTIC
+    covers:
+    - BR-25
+  AC-024-05:
+    story: US-024
+    title: Create one entry for a repeated Confirm
+    verification:
+    - DETERMINISTIC
+    covers:
+    - BR-25
+  AC-024-06:
+    story: US-024
+    title: Create no entry for a member switch or a Reset
+    verification:
+    - DETERMINISTIC
+    covers:
+    - BR-25
+  AC-024-07:
+    story: US-024
+    title: Give each entry its own request ID
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-064
+    - NFR-07
+  AC-024-08:
+    story: US-024
+    title: Trace a rule answer to its sources
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-064
+    - BR-25
+    - NFR-07
+  AC-024-09:
+    story: US-024
+    title: Trace a request to the proposed operation and the decision
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-064
+    - NFR-07
+  AC-024-10:
+    story: US-024
+    title: Trace a confirmed change to the changed booking
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-064
+    - NFR-07
+    - BR-25
+  AC-024-11:
+    story: US-024
+    title: Trace a Confirm that saves nothing to its decision
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-064
+    - NFR-07
+    - BR-25
+  AC-024-12:
+    story: US-024
+    title: Create one entry for each Retry
+    verification:
+    - DETERMINISTIC
+    covers:
+    - BR-25
+  AC-024-13:
+    story: US-024
+    title: Use empty values for items that do not apply
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-064
+    - BR-25
+  AC-024-14:
+    story: US-024
+    title: Name no affected record when no booking changes
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-064
+    - BR-25
+  AC-024-15:
+    story: US-024
+    title: Keep the entries after a Reset
+    verification:
+    - DETERMINISTIC
+    covers:
+    - BR-20
+  AC-024-16:
+    story: US-024
+    title: Save a confirmed change when the log entry cannot be written
+    verification:
+    - DETERMINISTIC
+    covers:
+    - BR-43
+  AC-024-17:
+    story: US-024
+    title: Create no entry for a Retry of a Reset
+    verification:
+    - DETERMINISTIC
+    covers:
+    - BR-25
+  AC-024-18:
+    story: US-024
+    title: Create one entry for a Retry of a Confirm
+    verification:
+    - DETERMINISTIC
+    covers:
+    - BR-25
+  AC-024-19:
+    story: US-024
+    title: Name the document search after a failure of the second LLM call
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-064
+    - BR-25
+  AC-024-20:
+    story: US-024
+    title: Record a Confirm that cannot save its change
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-064
+    - BR-25
+  AC-024-21:
+    story: US-024
+    title: Answer a message when the log entry cannot be written
+    verification:
+    - DETERMINISTIC
+    covers:
+    - BR-43
+  AC-024-22:
+    story: US-024
+    title: Close a review with Back when the log entry cannot be written
+    verification:
+    - DETERMINISTIC
+    covers:
+    - BR-43
+  AC-025-01:
+    story: US-025
+    title: Give the log as JSON
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-065
+    - SR-066
+  AC-025-02:
+    story: US-025
+    title: Export each entry one time
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-065
+    - NFR-07
+  AC-025-03:
+    story: US-025
+    title: Export the five data items of each entry
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-065
+    - NFR-07
+  AC-025-04:
+    story: US-025
+    title: Change no booking and create no log entry
+    verification:
+    - DETERMINISTIC
+    covers:
+    - BR-08
+    - BR-25
+  AC-025-05:
+    story: US-025
+    title: Write a JSON file to the project folder
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-065
+    - SR-066
+    - BR-33
+  AC-025-06:
+    story: US-025
+    title: Export an empty log as an empty list
+    verification:
+    - DETERMINISTIC
+    covers:
+    - BR-33
+source_requirements:
+  SR-001:
+    text: One chat pane keeps the question, the evidence and the decision together.
+    source: SRC-01 "The member experience"
+    type: explicit
+    epic: EPIC-05
+    stories:
+    - US-015
+    acceptance_criteria:
+    - AC-015-11
+    coverage: covered
+  SR-002:
+    text: The conversation handles one operation per turn.
+    source: SRC-01 "Interaction requirements"
+    type: explicit
+    epic: EPIC-05
+    stories:
+    - US-020
+    acceptance_criteria:
+    - AC-020-02
+    coverage: covered
+  SR-003:
+    text: The conversation reuses only the last instrument, date and slot, when the reference is clear.
+    source: SRC-01 "Interaction requirements", changed by SRC-03 §3
+    type: explicit
+    epic: EPIC-05
+    stories:
+    - US-012
+    - US-015
+    acceptance_criteria:
+    - AC-012-18
+    - AC-015-01
+    - AC-015-02
+    - AC-015-03
+    - AC-015-04
+    - AC-015-05
+    - AC-015-06
+    - AC-015-07
+    - AC-015-08
+    - AC-015-09
+    - AC-015-15
+    coverage: covered
+  SR-004:
+    text: The application asks for a missing detail before it looks up the answer. BR-23 sets which details it asks for.
+    source: SRC-01 "Finding equipment and checking the rules", SRC-03 §5
+    type: explicit
+    epic: EPIC-05
+    stories:
+    - US-016
+    acceptance_criteria:
+    - AC-016-01
+    - AC-016-02
+    - AC-016-03
+    - AC-016-07
+    - AC-016-08
+    - AC-016-09
+    - AC-016-10
+    - AC-016-11
+    - AC-016-12
+    - AC-016-13
+    coverage: covered
+  SR-005:
+    text: A member can name an instrument by its name or its ID.
+    source: SRC-01 "Finding equipment and checking the rules"
+    type: explicit
+    epic: EPIC-05
+    stories:
+    - US-004
+    - US-007
+    acceptance_criteria:
+    - AC-004-01
+    - AC-007-01
+    coverage: covered
+  SR-006:
+    text: If the LLM API times out or is not available, the schedule stays the same and the member can retry.
+    source: SRC-01 "Interaction requirements"
+    type: explicit
+    epic: EPIC-05
+    stories:
+    - US-019
+    acceptance_criteria:
+    - AC-019-01
+    - AC-019-02
+    - AC-019-04
+    - AC-019-05
+    - AC-019-06
+    - AC-019-12
+    coverage: covered
+  SR-007:
+    text: If the LLM response is not valid, the member sees an error and can retry. The schedule stays the same.
+    source: SRC-03 §5, `13b-invalid-reply`
+    type: explicit
+    epic: EPIC-05
+    stories:
+    - US-019
+    acceptance_criteria:
+    - AC-019-03
+    - AC-019-05
+    - AC-019-06
+    - AC-019-11
+    - AC-019-15
+    - AC-019-16
+    coverage: covered
+  SR-008:
+    text: The LLM returns one of five operations or names the missing details. The application checks it before it acts.
+    source: SRC-01 "Simplified product architecture", SRC-03 §4
+    type: explicit
+    epic: EPIC-05
+    stories:
+    - US-020
+    acceptance_criteria:
+    - AC-020-01
+    - AC-020-03
+    - AC-020-04
+    - AC-020-05
+    coverage: covered
+  SR-009:
+    text: The application supplies the member identity and ignores one from the LLM.
+    source: SRC-03 §4
+    type: explicit
+    epic: EPIC-05
+    stories:
+    - US-020
+    acceptance_criteria:
+    - AC-020-07
+    - AC-020-08
+    coverage: covered
+  SR-010:
+    text: While a reply is pending, the pane shows a waiting state and Send is disabled. The member can continue to type.
+    source: SRC-05 defaults, `03-waiting`
+    type: explicit
+    epic: EPIC-05
+    stories:
+    - US-018
+    acceptance_criteria:
+    - AC-018-01
+    - AC-018-02
+    - AC-018-03
+    - AC-018-04
+    - AC-018-05
+    - AC-018-06
+    coverage: covered
+  SR-011:
+    text: The application searches the four approved documents by keyword.
+    source: SRC-01 "Lab documents"
+    type: explicit
+    epic: EPIC-01
+    stories:
+    - US-001
+    acceptance_criteria:
+    - AC-001-07
+    coverage: covered
+  SR-012:
+    text: The application ranks the matches and shows a maximum of two expandable citations below the answer.
+    source: SRC-01 "Lab documents"
+    type: explicit
+    epic: EPIC-01
+    stories:
+    - US-001
+    - US-002
+    acceptance_criteria:
+    - AC-001-08
+    - AC-001-11
+    - AC-001-14
+    - AC-001-15
+    - AC-002-01
+    - AC-002-03
+    - AC-002-04
+    coverage: covered
+  SR-013:
+    text: Each citation includes the source type, the source ID and the passage.
+    source: SRC-01 "Lab documents"
+    type: explicit
+    epic: EPIC-01
+    stories:
+    - US-001
+    - US-002
+    acceptance_criteria:
+    - AC-001-09
+    - AC-002-01
+    - AC-002-02
+    coverage: covered
+  SR-014:
+    text: If no approved passage answers the question, the answer is "I couldn’t find that in the lab documents."
+    source: SRC-01 "Lab documents"
+    type: explicit
+    epic: EPIC-01
+    stories:
+    - US-001
+    - US-003
+    - US-019
+    acceptance_criteria:
+    - AC-001-16
+    - AC-003-01
+    - AC-003-02
+    - AC-003-03
+    - AC-019-17
+    coverage: covered
+  SR-015:
+    text: Member note N1 is outside the approved set.
+    source: SRC-01 "Lab documents"
+    type: explicit
+    epic: EPIC-01
+    stories:
+    - US-003
+    acceptance_criteria:
+    - AC-003-04
+    coverage: covered
+  SR-016:
+    text: A cancellation answer explains the terms in P1.
+    source: SRC-01 "Lab documents", text in SRC-03 §6
+    type: explicit
+    epic: EPIC-01
+    stories:
+    - US-001
+    acceptance_criteria:
+    - AC-001-01
+    coverage: covered
+  SR-017:
+    text: An answer on the oscilloscope limit says two hours, and that the interface offers one hour only. It cites P2.
+    source: SRC-01 "Lab documents", U1
+    type: explicit
+    epic: EPIC-01
+    stories:
+    - US-001
+    acceptance_criteria:
+    - AC-001-02
+    coverage: covered
+  SR-018:
+    text: A camera collection answer names the front desk and the lab badge. It cites P3.
+    source: SRC-01 "Lab documents", U4
+    type: explicit
+    epic: EPIC-01
+    stories:
+    - US-001
+    acceptance_criteria:
+    - AC-001-03
+    - AC-001-05
+    coverage: covered
+  SR-019:
+    text: An accessory answer lists only the camera accessories that M1 identifies as supported.
+    source: SRC-01 "Lab documents", text in SRC-03 §6
+    type: explicit
+    epic: EPIC-01
+    stories:
+    - US-001
+    acceptance_criteria:
+    - AC-001-04
+    - AC-001-05
+    coverage: covered
+  SR-020:
+    text: A question does not change the schedule.
+    source: SRC-01 "Finding equipment and checking the rules"
+    type: explicit
+    epic: EPIC-01
+    stories:
+    - US-001
+    - US-004
+    - US-005
+    - US-006
+    acceptance_criteria:
+    - AC-001-10
+    - AC-004-08
+    - AC-005-07
+    - AC-006-07
+    coverage: covered
+  SR-021:
+    text: The application checks the schedule again for each request.
+    source: SRC-01 "Schedule answers"
+    type: explicit
+    epic: EPIC-02
+    stories:
+    - US-004
+    - US-005
+    - US-006
+    acceptance_criteria:
+    - AC-004-07
+    - AC-005-05
+    - AC-006-06
+    coverage: covered
+  SR-022:
+    text: An availability answer shows the instrument, the date, the time range and the lab time zone.
+    source: SRC-01 "Schedule answers"
+    type: explicit
+    epic: EPIC-02
+    stories:
+    - US-004
+    acceptance_criteria:
+    - AC-004-02
+    - AC-004-03
+    - AC-004-04
+    - AC-004-05
+    - AC-004-09
+    coverage: covered
+  SR-023:
+    text: An answer about an occupied slot omits the details of the other member.
+    source: SRC-01 "Schedule answers", U6
+    type: explicit
+    epic: EPIC-02
+    stories:
+    - US-004
+    acceptance_criteria:
+    - AC-004-03
+    coverage: covered
+  SR-024:
+    text: If the slot has the member's own booking, the answer shows that booking ID.
+    source: SRC-05 defaults, `06-availability`
+    type: explicit
+    epic: EPIC-02
+    stories:
+    - US-004
+    acceptance_criteria:
+    - AC-004-04
+    coverage: covered
+  SR-025:
+    text: The booking list shows only the active bookings of the selected member, with ID, instrument, date, start, end and status.
+    source: SRC-01 "Schedule answers"
+    type: explicit
+    epic: EPIC-02
+    stories:
+    - US-005
+    acceptance_criteria:
+    - AC-005-02
+    - AC-005-03
+    - AC-005-04
+    coverage: covered
+  SR-026:
+    text: A lookup by ID uses the same member filter.
+    source: SRC-01 "Schedule answers", U2
+    type: explicit
+    epic: EPIC-02
+    stories:
+    - US-006
+    acceptance_criteria:
+    - AC-006-02
+    - AC-006-04
+    - AC-006-05
+    coverage: covered
+  SR-027:
+    text: The application tells the member when no booking matches.
+    source: SRC-01 "Schedule answers"
+    type: explicit
+    epic: EPIC-02
+    stories:
+    - US-005
+    - US-006
+    acceptance_criteria:
+    - AC-005-06
+    - AC-006-03
+    - AC-006-04
+    coverage: covered
+  SR-028:
+    text: A member can reserve OSC-01, CAM-01 or LOG-01 for one hour tomorrow.
+    source: SRC-01 "What the first release covers"
+    type: explicit
+    epic: EPIC-03
+    stories:
+    - US-007
+    acceptance_criteria:
+    - AC-007-01
+    - AC-007-02
+    coverage: covered
+  SR-029:
+    text: A reservation obeys the start hours in BR-04.
+    source: SRC-03 §1, U12
+    type: explicit
+    epic: EPIC-03
+    stories:
+    - US-008
+    acceptance_criteria:
+    - AC-008-02
+    - AC-008-03
+    - AC-008-04
+    - AC-008-14
+    coverage: covered
+  SR-030:
+    text: For another date or duration, the application explains that only one-hour slots for tomorrow are available.
+    source: SRC-01 "Checks before review and at confirmation"
+    type: explicit
+    epic: EPIC-03
+    stories:
+    - US-008
+    acceptance_criteria:
+    - AC-008-05
+    - AC-008-06
+    - AC-008-13
+    coverage: covered
+  SR-031:
+    text: Before a reservation review, the application verifies the member and that the instrument is free for the full hour.
+    source: SRC-01 "Checks before review and at confirmation"
+    type: explicit
+    epic: EPIC-03
+    stories:
+    - US-007
+    - US-008
+    acceptance_criteria:
+    - AC-007-02
+    - AC-007-04
+    - AC-007-05
+    - AC-008-07
+    - AC-008-08
+    - AC-008-09
+    coverage: covered
+  SR-032:
+    text: A review card shows the action, member, instrument name and ID, date, time range and lab time zone.
+    source: SRC-01 "Interaction requirements"
+    type: explicit
+    epic: EPIC-03
+    stories:
+    - US-007
+    - US-012
+    acceptance_criteria:
+    - AC-007-03
+    - AC-007-04
+    - AC-012-06
+    coverage: covered
+  SR-033:
+    text: Other members can book the slot while the review is open.
+    source: SRC-01 "Reserving and cancelling a slot"
+    type: explicit
+    epic: EPIC-03
+    stories:
+    - US-007
+    acceptance_criteria:
+    - AC-007-06
+    - AC-007-09
+    coverage: covered
+  SR-034:
+    text: The schedule changes only after Confirm and a successful second check.
+    source: SRC-01 "Reserving and cancelling a slot"
+    type: explicit
+    epic: EPIC-03
+    stories:
+    - US-009
+    - US-010
+    acceptance_criteria:
+    - AC-009-01
+    - AC-010-02
+    - AC-010-06
+    coverage: covered
+  SR-035:
+    text: An instrument has one active booking for each start time.
+    source: SRC-01 "Checks before review and at confirmation"
+    type: explicit
+    epic: EPIC-03
+    stories:
+    - US-010
+    acceptance_criteria:
+    - AC-010-02
+    - AC-010-04
+    coverage: covered
+  SR-036:
+    text: A repeated Confirm does not create a duplicate.
+    source: SRC-01 "Checks before review and at confirmation"
+    type: explicit
+    epic: EPIC-03
+    stories:
+    - US-009
+    acceptance_criteria:
+    - AC-009-06
+    - AC-009-07
+    coverage: covered
+  SR-037:
+    text: A repeated Confirm of the same review shows the same booking ID.
+    source: SRC-03 §3, U8
+    type: explicit
+    epic: EPIC-03
+    stories:
+    - US-009
+    acceptance_criteria:
+    - AC-009-06
+    - AC-009-07
+    coverage: covered
+  SR-038:
+    text: A confirmed reservation creates one active booking, and the result shows the saved ID.
+    source: SRC-01 "Interaction requirements", U5
+    type: explicit
+    epic: EPIC-03
+    stories:
+    - US-009
+    acceptance_criteria:
+    - AC-009-01
+    - AC-009-02
+    coverage: covered
+  SR-039:
+    text: If the slot is taken, the application explains what changed and asks for another time.
+    source: SRC-01 "Checks before review and at confirmation"
+    type: explicit
+    epic: EPIC-03
+    stories:
+    - US-008
+    - US-010
+    acceptance_criteria:
+    - AC-008-07
+    - AC-008-08
+    - AC-008-09
+    - AC-010-01
+    coverage: covered
+  SR-040:
+    text: Back closes the review with no change.
+    source: SRC-01 "Reserving and cancelling a slot", SRC-03 U7
+    type: explicit
+    epic: EPIC-03
+    stories:
+    - US-011
+    - US-012
+    acceptance_criteria:
+    - AC-011-01
+    - AC-011-02
+    - AC-012-13
+    - AC-012-14
+    coverage: covered
+  SR-041:
+    text: Confirm applies only the action on the card.
+    source: SRC-01 "Reserving and cancelling a slot"
+    type: explicit
+    epic: EPIC-03
+    stories:
+    - US-009
+    - US-013
+    acceptance_criteria:
+    - AC-009-04
+    - AC-013-01
+    coverage: covered
+  SR-042:
+    text: Confirm and Back do not need the LLM.
+    source: SRC-03 §3
+    type: explicit
+    epic: EPIC-05
+    stories:
+    - US-019
+    acceptance_criteria:
+    - AC-019-08
+    - AC-019-09
+    - AC-019-10
+    coverage: covered
+  SR-043:
+    text: A new message closes an open review, and the old card can no longer be confirmed.
+    source: SRC-03 §5
+    type: explicit
+    epic: EPIC-05
+    stories:
+    - US-017
+    acceptance_criteria:
+    - AC-017-01
+    - AC-017-02
+    - AC-017-04
+    - AC-017-05
+    - AC-017-07
+    - AC-017-08
+    - AC-017-09
+    coverage: covered
+  SR-044:
+    text: A closed review stays in the conversation with a reason and without buttons.
+    source: SRC-05 defaults
+    type: explicit
+    epic: EPIC-05
+    stories:
+    - US-017
+    acceptance_criteria:
+    - AC-017-03
+    - AC-017-05
+    coverage: covered
+  SR-045:
+    text: A pending review is temporary, and a session has a maximum of one.
+    source: SRC-02 "Supporting information"
+    type: explicit
+    epic: EPIC-05
+    stories:
+    - US-017
+    acceptance_criteria:
+    - AC-017-06
+    coverage: covered
+  SR-046:
+    text: A new booking of a released slot gets a new ID. The old booking stays cancelled.
+    source: SRC-02 "How availability works", SRC-03 U15
+    type: explicit
+    epic: EPIC-03
+    stories:
+    - US-009
+    acceptance_criteria:
+    - AC-009-08
+    coverage: covered
+  SR-047:
+    text: A cancel request must match one active booking of the selected member.
+    source: SRC-01 "Checks before review and at confirmation"
+    type: explicit
+    epic: EPIC-04
+    stories:
+    - US-012
+    acceptance_criteria:
+    - AC-012-03
+    - AC-012-04
+    - AC-012-05
+    - AC-012-10
+    - AC-012-16
+    coverage: covered
+  SR-048:
+    text: If two bookings match, the application asks which one and waits for the answer.
+    source: SRC-01 "Interaction requirements"
+    type: explicit
+    epic: EPIC-04
+    stories:
+    - US-012
+    acceptance_criteria:
+    - AC-012-08
+    - AC-012-09
+    - AC-012-10
+    coverage: covered
+  SR-049:
+    text: A cancellation review also shows the booking ID.
+    source: SRC-01 "Interaction requirements"
+    type: explicit
+    epic: EPIC-04
+    stories:
+    - US-012
+    acceptance_criteria:
+    - AC-012-06
+    coverage: covered
+  SR-050:
+    text: At Confirm, the application checks the owner and the status again. It cancels only that ID and keeps all others.
+    source: SRC-01 "Checks before review and at confirmation", SRC-02 "What changes the schedule", U3
+    type: explicit
+    epic: EPIC-04
+    stories:
+    - US-013
+    - US-014
+    acceptance_criteria:
+    - AC-013-01
+    - AC-013-02
+    - AC-013-07
+    - AC-014-02
+    - AC-014-03
+    coverage: covered
+  SR-051:
+    text: A cancelled booking leaves the active list, and its slot is free immediately.
+    source: SRC-01 "Checks before review and at confirmation"
+    type: explicit
+    epic: EPIC-04
+    stories:
+    - US-013
+    acceptance_criteria:
+    - AC-013-03
+    - AC-013-04
+    - AC-013-05
+    coverage: covered
+  SR-052:
+    text: If the booking is no longer active, the application explains what changed. Nothing else changes.
+    source: SRC-01 "Checks before review and at confirmation", SRC-03 U10
+    type: explicit
+    epic: EPIC-04
+    stories:
+    - US-012
+    - US-014
+    acceptance_criteria:
+    - AC-012-12
+    - AC-014-01
+    - AC-014-02
+    coverage: covered
+  SR-053:
+    text: A cancelled booking keeps its ID and history.
+    source: SRC-02 "How availability works"
+    type: explicit
+    epic: EPIC-04
+    stories:
+    - US-013
+    acceptance_criteria:
+    - AC-013-06
+    coverage: covered
+  SR-054:
+    text: The pane shows the current member.
+    source: SRC-01 "Interaction requirements"
+    type: explicit
+    epic: EPIC-06
+    stories:
+    - US-021
+    acceptance_criteria:
+    - AC-021-01
+    - AC-021-02
+    coverage: covered
+  SR-055:
+    text: A member switch clears the last instrument, date, slot and pending action, with any review card.
+    source: SRC-01 "Interaction requirements", SRC-03 U11
+    type: explicit
+    epic: EPIC-06
+    stories:
+    - US-021
+    acceptance_criteria:
+    - AC-021-05
+    - AC-021-06
+    - AC-021-11
+    coverage: covered
+  SR-056:
+    text: A member switch clears the conversation.
+    source: SRC-05 defaults, `12b-member-switch`
+    type: explicit
+    epic: EPIC-06
+    stories:
+    - US-021
+    acceptance_criteria:
+    - AC-021-04
+    - AC-021-11
+    - AC-021-15
+    coverage: covered
+  SR-057:
+    text: Maya and Leo are fictional members with no real sign-in.
+    source: SRC-01 "Release scope and acceptance"
+    type: explicit
+    epic: EPIC-06
+    stories:
+    - US-021
+    acceptance_criteria:
+    - AC-021-03
+    coverage: covered
+  SR-058:
+    text: A fixed clock sets "tomorrow" in one lab time zone.
+    source: SRC-01 "Release scope and acceptance"
+    type: explicit
+    epic: EPIC-06
+    stories:
+    - US-023
+    acceptance_criteria:
+    - AC-023-01
+    - AC-023-07
+    - AC-023-08
+    coverage: covered
+  SR-059:
+    text: Reset restores B101, B102 and B201 as active bookings.
+    source: SRC-01 "Release scope and acceptance"
+    type: explicit
+    epic: EPIC-06
+    stories:
+    - US-022
+    acceptance_criteria:
+    - AC-022-03
+    - AC-022-04
+    - AC-022-05
+    - AC-022-09
+    - AC-022-14
+    coverage: covered
+  SR-060:
+    text: Reset removes all other bookings and clears the session.
+    source: SRC-03 §5
+    type: explicit
+    epic: EPIC-06
+    stories:
+    - US-022
+    acceptance_criteria:
+    - AC-022-03
+    - AC-022-05
+    - AC-022-06
+    - AC-022-10
+    - AC-022-11
+    coverage: covered
+  SR-061:
+    text: Reset asks for a confirmation first.
+    source: SRC-05 defaults, `12c-reset-confirm`
+    type: explicit
+    epic: EPIC-06
+    stories:
+    - US-022
+    acceptance_criteria:
+    - AC-022-01
+    - AC-022-02
+    coverage: covered
+  SR-062:
+    text: The start screen shows the booking date, the instruments, the slot rule and example questions. The pane says that the data is sample data.
+    source: SRC-05 `02-start`, SRC-07
+    type: explicit
+    epic: EPIC-06
+    stories:
+    - US-023
+    acceptance_criteria:
+    - AC-023-01
+    - AC-023-02
+    - AC-023-03
+    - AC-023-04
+    - AC-023-05
+    - AC-023-06
+    coverage: covered
+  SR-063:
+    text: A booking record has the booking ID, equipment ID, member ID, start, end and status.
+    source: SRC-01 "Records"
+    type: explicit
+    epic: EPIC-03
+    stories:
+    - US-009
+    acceptance_criteria:
+    - AC-009-03
+    coverage: covered
+  SR-064:
+    text: The request log has one entry per turn with request ID, source IDs, proposed operation, decision and affected record IDs.
+    source: SRC-01 "Records", SRC-02 "Supporting information", SRC-03 §5
+    type: explicit
+    epic: EPIC-07
+    stories:
+    - US-024
+    acceptance_criteria:
+    - AC-024-01
+    - AC-024-02
+    - AC-024-03
+    - AC-024-07
+    - AC-024-08
+    - AC-024-09
+    - AC-024-10
+    - AC-024-11
+    - AC-024-13
+    - AC-024-14
+    - AC-024-19
+    - AC-024-20
+    coverage: covered
+  SR-065:
+    text: The request log can be exported.
+    source: SRC-01 "Records"
+    type: explicit
+    epic: EPIC-07
+    stories:
+    - US-025
+    acceptance_criteria:
+    - AC-025-01
+    - AC-025-02
+    - AC-025-03
+    - AC-025-05
+    coverage: covered
+  SR-066:
+    text: The export format is JSON.
+    source: SRC-03 §5, D04
+    type: explicit
+    epic: EPIC-07
+    stories:
+    - US-025
+    acceptance_criteria:
+    - AC-025-01
+    - AC-025-05
+    coverage: covered
+  SR-067:
+    text: U1 to U6 pass, and one complete member journey passes without a reset. Each result is recorded.
+    source: SRC-01 "Acceptance criteria"
+    type: explicit
+    epic: null
+    stories: []
+    acceptance_criteria: []
+    coverage: verification_obligation
+  SR-068:
+    text: U7 to U15 are run in addition. They must pass before the release.
+    source: SRC-03 §7, Q-26
+    type: explicit_with_decision
+    epic: null
+    stories: []
+    acceptance_criteria: []
+    coverage: verification_obligation
+  SR-069:
+    text: The release delivers the application, the architecture diagram, six results and a two-minute recording. It reports model and schedule errors separately,
+      in the release results.
+    source: SRC-01 "Release checklist", Q-24
+    type: explicit_with_decision
+    epic: null
+    stories: []
+    acceptance_criteria: []
+    coverage: verification_obligation
+  SR-070:
+    text: The release can be replayed as NFR-08 describes.
+    source: SRC-01 "Release checklist"
+    type: explicit
+    epic: null
+    stories: []
+    acceptance_criteria: []
+    coverage: verification_obligation
+  SR-071:
+    text: A reply that arrives after a member switch does not show data of the previous member.
+    source: SR-055, BR-06
+    type: derived
+    epic: EPIC-06
+    stories:
+    - US-021
+    acceptance_criteria:
+    - AC-021-10
+    - AC-021-13
+    coverage: covered
+  SR-072:
+    text: A cancel request for the booking of another member reveals nothing about that booking.
+    source: BR-06, NFR-03
+    type: derived
+    epic: EPIC-04
+    stories:
+    - US-012
+    acceptance_criteria:
+    - AC-012-11
+    coverage: covered
+  SR-073:
+    text: A reservation request for a slot that the member already booked does not open a review.
+    source: SR-031, BR-01
+    type: derived
+    epic: EPIC-03
+    stories:
+    - US-008
+    acceptance_criteria:
+    - AC-008-08
+    coverage: covered
+  SR-074:
+    text: The LLM composes a rule answer only from the retrieved approved passages.
+    source: SRC-03 §4
+    type: explicit
+    epic: EPIC-01
+    stories:
+    - US-001
+    acceptance_criteria:
+    - AC-001-06
+    - AC-001-07
+    coverage: covered
+  SR-075:
+    text: The result of a confirmed cancellation shows the cancellation status.
+    source: SRC-01 "Interaction requirements" (Result)
+    type: explicit
+    epic: EPIC-04
+    stories:
+    - US-013
+    acceptance_criteria:
+    - AC-013-03
+    coverage: covered
+  SR-076:
+    text: An answer, a review and a result show the name and the ID of an instrument together.
+    source: SRC-05 defaults
+    type: explicit
+    epic: EPIC-02
+    stories:
+    - US-004
+    - US-005
+    - US-006
+    - US-007
+    - US-008
+    - US-009
+    - US-010
+    - US-011
+    - US-012
+    - US-013
+    - US-023
+    acceptance_criteria:
+    - AC-004-02
+    - AC-005-02
+    - AC-006-02
+    - AC-007-03
+    - AC-008-07
+    - AC-009-02
+    - AC-010-01
+    - AC-011-02
+    - AC-012-06
+    - AC-012-14
+    - AC-013-03
+    - AC-023-02
+    coverage: covered
+business_rules:
+  BR-01:
+    text: An instrument has a maximum of one active booking for each start time.
+    source: SRC-01 "Checks before review and at confirmation", SRC-02 "How availability works", SRC-03 §2
+    stories:
+    - US-008
+    - US-010
+    - US-022
+    acceptance_criteria:
+    - AC-008-07
+    - AC-008-08
+    - AC-010-02
+    - AC-010-04
+    - AC-022-05
+    coverage: covered
+  BR-02:
+    text: A booking connects exactly one member and exactly one instrument for one hour.
+    source: SRC-02 "Core entities and relationships"
+    stories:
+    - US-007
+    - US-009
+    acceptance_criteria:
+    - AC-007-02
+    - AC-007-03
+    - AC-009-01
+    - AC-009-03
+    coverage: covered
+  BR-03:
+    text: The booking day is tomorrow. The fixed demo clock and the lab time zone set the date. The demo clock date is January 14, 2027. The booking day is Friday,
+      January 15, 2027. The pane shows the date. It does not have to show the weekday.
+    source: SRC-01 "Release scope and acceptance", SRC-02 "How availability works", Q-09, Q-52
+    stories:
+    - US-008
+    - US-023
+    acceptance_criteria:
+    - AC-008-05
+    - AC-023-01
+    - AC-023-07
+    - AC-023-08
+    coverage: covered
+  BR-04:
+    text: A slot starts on the hour. The first start is 08:00 and the last start is 17:00, lab time.
+    source: SRC-03 §1, D02, D06
+    stories:
+    - US-004
+    - US-008
+    - US-023
+    acceptance_criteria:
+    - AC-004-05
+    - AC-008-02
+    - AC-008-03
+    - AC-008-04
+    - AC-008-14
+    - AC-023-03
+    coverage: covered
+  BR-05:
+    text: A slot is free when no active booking has that instrument and start time. The schedule gives the state at the time of each request.
+    source: SRC-02 "How availability works", SRC-01 "Schedule answers"
+    stories:
+    - US-004
+    acceptance_criteria:
+    - AC-004-02
+    - AC-004-06
+    - AC-004-07
+    coverage: covered
+  BR-06:
+    text: A member can view and cancel only the bookings of that member. The rule also applies to a lookup by ID.
+    source: SRC-01 "Schedule answers", SRC-02 "Member view" and "What changes the schedule"
+    stories:
+    - US-005
+    - US-006
+    - US-012
+    - US-013
+    - US-021
+    acceptance_criteria:
+    - AC-005-03
+    - AC-006-04
+    - AC-006-05
+    - AC-012-05
+    - AC-012-11
+    - AC-013-07
+    - AC-021-09
+    - AC-021-10
+    coverage: covered
+  BR-07:
+    text: An answer about a slot that another member booked shows only that the slot is occupied. It shows no name and no booking ID of the other member.
+    source: SRC-01 U6, SRC-02 "Member view"
+    stories:
+    - US-004
+    - US-008
+    - US-010
+    acceptance_criteria:
+    - AC-004-03
+    - AC-008-07
+    - AC-010-03
+    coverage: covered
+  BR-08:
+    text: The schedule changes only when the member selects Confirm and the application verifies the change again. Reset is the one exception.
+    source: SRC-01 "Reserving and cancelling a slot", SRC-03 §4 and §5
+    stories:
+    - US-007
+    - US-009
+    - US-010
+    - US-011
+    - US-012
+    - US-013
+    - US-014
+    - US-017
+    - US-020
+    - US-021
+    - US-025
+    acceptance_criteria:
+    - AC-007-06
+    - AC-007-07
+    - AC-009-01
+    - AC-010-02
+    - AC-010-06
+    - AC-011-01
+    - AC-011-03
+    - AC-012-07
+    - AC-012-13
+    - AC-012-15
+    - AC-013-01
+    - AC-014-02
+    - AC-014-05
+    - AC-017-01
+    - AC-017-02
+    - AC-017-04
+    - AC-017-08
+    - AC-017-09
+    - AC-020-03
+    - AC-020-05
+    - AC-020-06
+    - AC-021-06
+    - AC-021-07
+    - AC-025-04
+    coverage: covered
+  BR-09:
+    text: An open review does not hold the slot.
+    source: SRC-01 "Reserving and cancelling a slot", SRC-02 "Booking lifecycle and supporting records"
+    stories:
+    - US-007
+    acceptance_criteria:
+    - AC-007-08
+    - AC-007-09
+    coverage: covered
+  BR-10:
+    text: A session holds a maximum of one pending action.
+    source: SRC-02 "Supporting information", SRC-03 §3
+    stories:
+    - US-017
+    acceptance_criteria:
+    - AC-017-06
+    - AC-017-09
+    coverage: covered
+  BR-11:
+    text: A pending action ends after a confirmed change, a conflict at Confirm, Back, a member switch, a new message or a Reset. It does not expire. A message cannot
+      change or confirm it.
+    source: SRC-03 §3, D04, D05
+    stories:
+    - US-009
+    - US-010
+    - US-011
+    - US-012
+    - US-013
+    - US-014
+    - US-017
+    - US-019
+    - US-021
+    - US-022
+    acceptance_criteria:
+    - AC-009-05
+    - AC-010-05
+    - AC-010-06
+    - AC-011-02
+    - AC-011-03
+    - AC-012-14
+    - AC-012-15
+    - AC-013-08
+    - AC-014-04
+    - AC-014-05
+    - AC-017-01
+    - AC-017-02
+    - AC-017-04
+    - AC-017-05
+    - AC-017-07
+    - AC-017-08
+    - AC-017-10
+    - AC-019-07
+    - AC-021-06
+    - AC-021-07
+    - AC-021-11
+    - AC-021-12
+    - AC-022-02
+    - AC-022-06
+    - AC-022-07
+    coverage: covered
+  BR-12:
+    text: A repeated Confirm of one review changes the schedule a maximum of one time. A repeated Confirm of the last confirmed action shows the same result, also
+      for a cancellation. If another booking has the released slot at that time, the repeated result says only that the booking is cancelled. A saved block has no
+      buttons.
+    source: SRC-01 "Checks before review and at confirmation", SRC-02 "What changes the schedule", SRC-03 §3, Q-19, Q-07, Q-49
+    stories:
+    - US-009
+    - US-013
+    - US-021
+    - US-022
+    acceptance_criteria:
+    - AC-009-05
+    - AC-009-06
+    - AC-009-07
+    - AC-009-10
+    - AC-009-11
+    - AC-013-08
+    - AC-013-09
+    - AC-013-10
+    - AC-021-08
+    - AC-022-08
+    coverage: covered
+  BR-13:
+    text: A saved booking is Active or Cancelled. A cancelled booking keeps its ID and history, and it does not become active again. A later booking of the slot gets
+      a new ID. An ID is unique in the current schedule. After a Reset, a new booking can use the ID of a removed booking.
+    source: SRC-02 "How availability works" and "Booking lifecycle and supporting records", D05, Q-10
+    stories:
+    - US-009
+    - US-013
+    - US-022
+    acceptance_criteria:
+    - AC-009-08
+    - AC-013-06
+    - AC-013-10
+    - AC-022-04
+    coverage: covered
+  BR-14:
+    text: A confirmed cancellation changes only the booking on the review card. All other bookings stay the same. The slot becomes free immediately.
+    source: SRC-01 "Checks before review and at confirmation"
+    stories:
+    - US-013
+    acceptance_criteria:
+    - AC-013-01
+    - AC-013-02
+    - AC-013-04
+    coverage: covered
+  BR-15:
+    text: If two or more active bookings match a cancel request, the application asks which one. It does not open a review before the answer.
+    source: SRC-01 "Interaction requirements", SRC-03 §5
+    stories:
+    - US-012
+    acceptance_criteria:
+    - AC-012-08
+    - AC-012-09
+    - AC-012-10
+    coverage: covered
+  BR-16:
+    text: Only P1, P2, P3 and M1 are approved documents. The application stores member note N1 as not approved, and no answer uses it.
+    source: SRC-01 "Lab documents", SRC-02 "Supporting information", Q-12
+    stories:
+    - US-001
+    - US-003
+    acceptance_criteria:
+    - AC-001-07
+    - AC-003-04
+    coverage: covered
+  BR-17:
+    text: A rule answer cites a maximum of two passages, and only passages that support the answer. Each citation has the source type, the source ID and the passage.
+      The LLM names the passages that support its answer. The application adds the citations of these passages.
+    source: SRC-01 "Lab documents", SRC-02 "Supporting information", Q-29, Q-44
+    stories:
+    - US-001
+    - US-002
+    acceptance_criteria:
+    - AC-001-08
+    - AC-001-09
+    - AC-001-11
+    - AC-001-13
+    - AC-001-15
+    - AC-002-01
+    - AC-002-02
+    coverage: covered
+  BR-18:
+    text: Policy P2 permits two hours for an oscilloscope. BorrowBay still offers one-hour bookings only.
+    source: SRC-01 "Lab documents", SRC-02 "How availability works", SRC-03 §1
+    stories:
+    - US-001
+    - US-008
+    acceptance_criteria:
+    - AC-001-02
+    - AC-008-06
+    coverage: covered
+  BR-19:
+    text: The member selector sets the member. The application ignores a member ID from the LLM.
+    source: SRC-03 §4, D03, D07
+    stories:
+    - US-020
+    - US-021
+    acceptance_criteria:
+    - AC-020-07
+    - AC-020-08
+    - AC-021-09
+    coverage: covered
+  BR-20:
+    text: Reset makes B101, B102 and B201 active, removes all other bookings and clears the session. Maya is then the selected member. The request log keeps its entries.
+    source: SRC-01 "Release scope and acceptance", SRC-02 "Starting schedule", SRC-03 §5, Q-20
+    stories:
+    - US-022
+    - US-024
+    acceptance_criteria:
+    - AC-022-03
+    - AC-022-04
+    - AC-022-05
+    - AC-022-06
+    - AC-022-08
+    - AC-022-10
+    - AC-024-15
+    coverage: covered
+  BR-21:
+    text: A member can cancel at any time before the slot starts, with no penalty. This release needs no time check, because every booking is for tomorrow.
+    source: SRC-03 §6
+    stories:
+    - US-001
+    acceptance_criteria:
+    - AC-001-01
+    coverage: covered
+  BR-22:
+    text: A back action, a conflict, an invalid time, an API timeout or an unavailable API leaves the bookings unchanged.
+    source: SRC-01 "Interaction requirements", SRC-02 "What changes the schedule"
+    stories:
+    - US-008
+    - US-010
+    - US-011
+    - US-012
+    - US-014
+    - US-019
+    acceptance_criteria:
+    - AC-008-10
+    - AC-010-02
+    - AC-011-01
+    - AC-012-13
+    - AC-014-02
+    - AC-014-03
+    - AC-019-05
+    - AC-019-07
+    - AC-019-10
+    coverage: covered
+  BR-23:
+    text: Without a date or a duration, an availability or reserve request uses tomorrow and one hour. For a missing instrument or time, the application uses the
+      context only if the reference is clear. If the reference is not clear, the application asks for that detail, also when the context has a value for it.
+    source: SRC-03 §5, SRC-05 defaults
+    stories:
+    - US-015
+    - US-016
+    acceptance_criteria:
+    - AC-015-06
+    - AC-015-10
+    - AC-015-15
+    - AC-016-01
+    - AC-016-02
+    - AC-016-03
+    - AC-016-04
+    - AC-016-05
+    - AC-016-06
+    - AC-016-07
+    - AC-016-08
+    - AC-016-12
+    - AC-016-13
+    coverage: covered
+  BR-24:
+    text: The LLM composes a rule answer only from the retrieved approved passages. If they do not answer the question, the answer is the fixed sentence in SR-014,
+      also if more approved documents match. If they answer only a part, the answer gives that part, and BR-45 sets the text for the rest.
+    source: SRC-03 §4, SRC-01 "Lab documents", Q-30, Q-43, Q-56
+    stories:
+    - US-001
+    - US-003
+    acceptance_criteria:
+    - AC-001-06
+    - AC-001-12
+    - AC-001-13
+    - AC-001-16
+    - AC-003-01
+    - AC-003-02
+    coverage: covered
+  BR-25:
+    text: Each member message, each Confirm and each Back creates one request log entry. A turn that ends in an LLM failure also gets an entry. Each Retry creates
+      its own entry. An item without a value is empty. The entry contains only cited sources and changed bookings. A Retry of a Reset creates no entry. After an LLM
+      failure, the decision says that the turn failed and that the bookings did not change. The proposed operation is the document search if the second LLM call failed,
+      and it is empty if the first call failed. If a Confirm cannot save its change, the decision says that the change was not saved. The proposed operation of a
+      Confirm or a Back is empty.
+    source: SRC-03 §5, SRC-01 "Records", Q-22, Q-40, Q-48, Q-50, Q-58, Q-61
+    stories:
+    - US-024
+    - US-025
+    acceptance_criteria:
+    - AC-024-01
+    - AC-024-02
+    - AC-024-03
+    - AC-024-04
+    - AC-024-05
+    - AC-024-06
+    - AC-024-08
+    - AC-024-10
+    - AC-024-11
+    - AC-024-12
+    - AC-024-13
+    - AC-024-14
+    - AC-024-17
+    - AC-024-18
+    - AC-024-19
+    - AC-024-20
+    - AC-025-04
+    coverage: covered
+  BR-26:
+    text: An availability question for a slot outside BR-03 or BR-04, or for two hours, gets the slot rule as its answer. The answer never says that the slot is free.
+    source: Q-13
+    stories:
+    - US-004
+    acceptance_criteria:
+    - AC-004-09
+    - AC-004-13
+    coverage: covered
+  BR-27:
+    text: One availability question covers one slot. If a member asks for all free hours, the time is a missing detail.
+    source: Q-14
+    stories:
+    - US-004
+    acceptance_criteria:
+    - AC-004-10
+    coverage: covered
+  BR-28:
+    text: If one message requests two or more operations, the application runs none of them. It asks the member to send one request at a time.
+    source: Q-15
+    stories:
+    - US-020
+    acceptance_criteria:
+    - AC-020-02
+    - AC-020-09
+    coverage: covered
+  BR-29:
+    text: If a message fits no operation, the reply says what BorrowBay can do. If a request names an unknown instrument, the reply names the three instruments.
+    source: Q-16
+    stories:
+    - US-020
+    acceptance_criteria:
+    - AC-020-04
+    - AC-020-10
+    - AC-020-11
+    coverage: covered
+  BR-30:
+    text: A lookup by ID finds active bookings only. For an own cancelled booking, the answer says that no active booking has this ID. A cancel request that matches
+      no booking, or that names the booking of another member, gets the same answer as an unknown ID.
+    source: Q-17, Q-18
+    stories:
+    - US-006
+    - US-012
+    acceptance_criteria:
+    - AC-006-08
+    - AC-012-11
+    - AC-012-16
+    coverage: covered
+  BR-31:
+    text: The application discards a reply that arrives after a member switch, a Reset or a timeout error. Send is available immediately after a member switch or
+      a Reset.
+    source: Q-21
+    stories:
+    - US-019
+    - US-021
+    - US-022
+    acceptance_criteria:
+    - AC-019-14
+    - AC-021-13
+    - AC-022-11
+    coverage: covered
+  BR-32:
+    text: The application waits 30 seconds for each LLM call. Then the call times out. Retry has no limit.
+    source: Q-22
+    stories:
+    - US-019
+    acceptance_criteria:
+    - AC-019-02
+    - AC-019-12
+    coverage: covered
+  BR-33:
+    text: The demo operator exports the request log with a local command. The command writes a JSON file to the project folder. An empty log gives an empty JSON list.
+    source: Q-23
+    stories:
+    - US-025
+    acceptance_criteria:
+    - AC-025-05
+    - AC-025-06
+    coverage: covered
+  BR-34:
+    text: If the application cannot read the schedule, it says so. If it cannot save a change, it says that nothing changed. It offers Retry in the two cases. Retry
+      does the same message, Confirm or Reset again. After a failed Confirm, the review stays open.
+    source: Q-25, Q-48
+    stories:
+    - US-004
+    - US-005
+    - US-006
+    - US-008
+    - US-009
+    - US-012
+    - US-013
+    - US-022
+    acceptance_criteria:
+    - AC-004-11
+    - AC-004-14
+    - AC-005-10
+    - AC-006-09
+    - AC-008-12
+    - AC-009-09
+    - AC-009-10
+    - AC-012-17
+    - AC-013-11
+    - AC-013-12
+    - AC-022-13
+    - AC-022-14
+    coverage: covered
+  BR-35:
+    text: The booking list shows the bookings in the order of their start times. Bookings with the same start time are in the order of their instrument IDs. It is
+      always the full list of the active bookings of the member.
+    source: Q-32, Q-60
+    stories:
+    - US-005
+    acceptance_criteria:
+    - AC-005-08
+    - AC-005-09
+    - AC-005-11
+    coverage: covered
+  BR-36:
+    text: A Confirm or a Back of a review that is not open changes nothing. The application says that the review is closed, and another open review stays open. BR-12
+      is the exception for a Confirm of the last confirmed action.
+    source: Q-33, Q-45
+    stories:
+    - US-009
+    - US-010
+    - US-011
+    - US-012
+    - US-013
+    - US-014
+    - US-017
+    - US-021
+    - US-022
+    acceptance_criteria:
+    - AC-009-11
+    - AC-010-06
+    - AC-011-03
+    - AC-011-04
+    - AC-012-15
+    - AC-012-19
+    - AC-013-13
+    - AC-014-05
+    - AC-017-08
+    - AC-017-12
+    - AC-021-07
+    - AC-021-08
+    - AC-022-07
+    - AC-022-08
+    coverage: covered
+  BR-37:
+    text: If a reservation request breaks two or more slot rules, the answer gives each reason that applies.
+    source: Q-34
+    stories:
+    - US-008
+    acceptance_criteria:
+    - AC-008-11
+    coverage: covered
+  BR-38:
+    text: A request that names an instrument or a valid slot sets that value in the context. A cancellation review sets the instrument, date and slot of its booking
+      when it opens. A request that a slot rule refuses clears the last date and slot. An availability question that gets the slot rule as its answer (BR-26) also
+      clears them. Each other value stays until a new value replaces it.
+    source: Q-35, Q-47, Q-54, Q-59
+    stories:
+    - US-015
+    acceptance_criteria:
+    - AC-015-08
+    - AC-015-12
+    - AC-015-13
+    - AC-015-14
+    - AC-015-15
+    - AC-015-16
+    coverage: covered
+  BR-39:
+    text: If the instrument and the time are both missing, the application asks one question for the two details.
+    source: Q-36
+    stories:
+    - US-016
+    acceptance_criteria:
+    - AC-016-09
+    coverage: covered
+  BR-40:
+    text: When the member sends a new message after an error, the earlier error no longer offers Retry.
+    source: Q-37
+    stories:
+    - US-019
+    acceptance_criteria:
+    - AC-019-13
+    coverage: covered
+  BR-41:
+    text: An answer from the second LLM call is not valid if it is empty, if it names no passage, or if it names a passage that the search did not return. The fixed
+      sentence in SR-014 does not need a named passage.
+    source: Q-38, Q-57
+    stories:
+    - US-019
+    acceptance_criteria:
+    - AC-019-11
+    - AC-019-15
+    - AC-019-16
+    - AC-019-17
+    coverage: covered
+  BR-42:
+    text: Send with an empty input sends no message. An open review stays open.
+    source: Q-39
+    stories:
+    - US-017
+    acceptance_criteria:
+    - AC-017-11
+    coverage: covered
+  BR-43:
+    text: If the application cannot write the log entry, a turn still has its usual result. A Confirm saves its change, a message gets its answer and a Back closes
+      its review.
+    source: Q-41, Q-61
+    stories:
+    - US-024
+    acceptance_criteria:
+    - AC-024-16
+    - AC-024-21
+    - AC-024-22
+    coverage: covered
+  BR-44:
+    text: A member switch and a Reset clear the text in the message input.
+    source: Q-42
+    stories:
+    - US-021
+    - US-022
+    acceptance_criteria:
+    - AC-021-14
+    - AC-022-12
+    coverage: covered
+  BR-45:
+    text: A document search gives the LLM a maximum of two passages. If more approved documents match, the application tells the LLM. An answer to only a part of
+      the question then asks the member to send the rest as a new question. If no more documents match, it says that the rest is not in the lab documents.
+    source: Q-30, Q-43, Q-44, Q-56, D01
+    stories:
+    - US-001
+    acceptance_criteria:
+    - AC-001-12
+    - AC-001-13
+    - AC-001-14
+    coverage: covered
+  BR-46:
+    text: If an availability or reserve request breaks a slot rule and also has no instrument or no time, the application gives the reason for the slot rule. It does
+      not ask for the missing detail.
+    source: Q-46, `11-refusals`
+    stories:
+    - US-004
+    - US-008
+    acceptance_criteria:
+    - AC-004-13
+    - AC-008-13
+    - AC-008-14
+    coverage: covered
+non_functional_requirements:
+  NFR-01:
+    area: Data integrity
+    text: At Confirm, the check and the write succeed together or fail together.
+    source: SRC-03 §2, D01, D02
+    verification:
+    - DETERMINISTIC
+    stories:
+    - US-009
+    - US-010
+    - US-013
+    - US-014
+    acceptance_criteria:
+    - AC-010-04
+    coverage: covered
+  NFR-02:
+    area: Concurrency
+    text: If two members confirm the same slot, exactly one confirmation succeeds.
+    source: SRC-01 (one active booking), SRC-03 U9
+    verification:
+    - DETERMINISTIC
+    stories:
+    - US-010
+    acceptance_criteria:
+    - AC-010-04
+    coverage: covered
+  NFR-03:
+    area: Privacy
+    text: No answer, list, lookup, refusal or conflict message shows data about another member.
+    source: SRC-01 "Schedule answers" and U6, SRC-02 "Member view", SRC-08
+    verification:
+    - DETERMINISTIC
+    stories:
+    - US-004
+    - US-005
+    - US-006
+    - US-008
+    - US-010
+    - US-012
+    - US-013
+    - US-014
+    - US-020
+    - US-021
+    acceptance_criteria:
+    - AC-004-03
+    - AC-005-03
+    - AC-005-06
+    - AC-006-04
+    - AC-008-07
+    - AC-010-03
+    - AC-012-11
+    - AC-013-07
+    - AC-014-03
+    - AC-020-07
+    - AC-020-08
+    - AC-021-04
+    - AC-021-08
+    - AC-021-09
+    - AC-021-10
+    coverage: covered
+  NFR-04:
+    area: Resilience
+    text: Confirm and Back operate while the LLM is not available.
+    source: SRC-03 §3, D03
+    verification:
+    - DETERMINISTIC
+    stories:
+    - US-009
+    - US-011
+    - US-012
+    - US-013
+    - US-014
+    - US-019
+    acceptance_criteria:
+    - AC-019-08
+    - AC-019-09
+    - AC-019-10
+    coverage: covered
+  NFR-05:
+    area: Resilience
+    text: An LLM failure does not change the schedule. The member can retry.
+    source: SRC-01 "Interaction requirements", SRC-02 "What changes the schedule"
+    verification:
+    - DETERMINISTIC
+    stories:
+    - US-019
+    acceptance_criteria:
+    - AC-019-01
+    - AC-019-02
+    - AC-019-03
+    - AC-019-04
+    - AC-019-05
+    coverage: covered
+  NFR-06:
+    area: Input safety
+    text: The application checks each value from the LLM before it uses the value.
+    source: SRC-01 "Simplified product architecture", SRC-03 §4
+    verification:
+    - DETERMINISTIC
+    stories:
+    - US-004
+    - US-006
+    - US-007
+    - US-008
+    - US-012
+    - US-015
+    - US-016
+    - US-019
+    - US-020
+    acceptance_criteria:
+    - AC-019-03
+    - AC-019-15
+    - AC-019-16
+    - AC-020-03
+    - AC-020-04
+    coverage: covered
+  NFR-07:
+    area: Auditability
+    text: The request log lets a reader trace a turn to its sources, its proposed operation, its decision and its affected records.
+    source: SRC-01 "Records", SRC-02 "Supporting information"
+    verification:
+    - DETERMINISTIC
+    stories:
+    - US-024
+    - US-025
+    acceptance_criteria:
+    - AC-024-07
+    - AC-024-08
+    - AC-024-09
+    - AC-024-10
+    - AC-024-11
+    - AC-025-02
+    - AC-025-03
+    coverage: covered
+  NFR-08:
+    area: Repeatability
+    text: The release freezes the prompts, documents, clock, configuration and starting records. It records the API provider and the model ID, with the tag `v1.0-baseline`.
+    source: SRC-01 "Release checklist"
+    verification:
+    - HUMAN_REVIEW
+    stories:
+    - US-023
+    acceptance_criteria: []
+    coverage: story_link_only
+  NFR-09:
+    area: Accessibility
+    text: The interface conforms to WCAG 2.2 level AA. Each screen works at 200% text size and reflows at a width of 320 px. The keyboard focus stays in the open
+      Reset dialog. The focus order and the focus states are visible and logical. Shift+Tab from a full 8-line input shows the focused Confirm button.
+    source: SRC-06, SRC-06 "Requirements for the build", SRC-08
+    verification:
+    - DETERMINISTIC
+    - HUMAN_REVIEW
+    stories:
+    - US-001
+    - US-002
+    - US-003
+    - US-004
+    - US-005
+    - US-006
+    - US-007
+    - US-008
+    - US-009
+    - US-010
+    - US-011
+    - US-012
+    - US-013
+    - US-014
+    - US-015
+    - US-016
+    - US-017
+    - US-018
+    - US-019
+    - US-021
+    - US-022
+    - US-023
+    acceptance_criteria: []
+    coverage: story_link_only
+  NFR-10:
+    area: Visual consistency
+    text: The interface follows the visual system in SRC-07. The message input grows to 8 lines, and then it scrolls.
+    source: SRC-07, SRC-06 "Design defaults"
+    verification:
+    - DETERMINISTIC
+    - HUMAN_REVIEW
+    stories:
+    - US-001
+    - US-002
+    - US-003
+    - US-004
+    - US-005
+    - US-006
+    - US-007
+    - US-008
+    - US-009
+    - US-010
+    - US-011
+    - US-012
+    - US-013
+    - US-014
+    - US-015
+    - US-016
+    - US-017
+    - US-018
+    - US-019
+    - US-021
+    - US-022
+    - US-023
+    acceptance_criteria: []
+    coverage: story_link_only
+  NFR-11:
+    area: AI interpretation
+    text: The LLM proposes the correct operation and details for a member message. Each check runs five times, and all five runs must pass (Q-26).
+    source: SRC-01 "Acceptance criteria"
+    verification:
+    - PROBABILISTIC
+    stories:
+    - US-001
+    - US-004
+    - US-005
+    - US-006
+    - US-007
+    - US-008
+    - US-012
+    - US-015
+    - US-016
+    - US-020
+    acceptance_criteria:
+    - AC-004-01
+    - AC-004-12
+    - AC-005-01
+    - AC-006-01
+    - AC-007-01
+    - AC-008-01
+    - AC-012-01
+    - AC-012-02
+    - AC-012-18
+    - AC-015-01
+    - AC-015-02
+    - AC-015-03
+    - AC-015-04
+    - AC-015-05
+    - AC-015-06
+    - AC-016-01
+    - AC-016-02
+    - AC-016-03
+    - AC-016-04
+    - AC-016-10
+    - AC-020-01
+    - AC-020-09
+    - AC-020-10
+    - AC-020-11
+    coverage: covered
+  NFR-12:
+    area: AI answer support
+    text: A rule answer states only what the cited approved passages support. Each check runs five times, and all five runs must pass (Q-26).
+    source: SRC-01 "Lab documents"
+    verification:
+    - PROBABILISTIC
+    stories:
+    - US-001
+    - US-003
+    acceptance_criteria:
+    - AC-001-06
+    - AC-001-12
+    - AC-001-13
+    coverage: covered
+architectural_constraints:
+  ARC-01:
+    text: The LLM is an open-source model that a provider runs behind a hosted API. The provider is OpenRouter.
+    source: SRC-01 "Simplified product architecture", D01, Q-64
+    stories:
+    - US-019
+    acceptance_criteria: []
+    coverage: story_link_only
+  ARC-02:
+    text: 'All other parts are local: document search, booking functions, schedule and request log.'
+    source: SRC-01 "Simplified product architecture", D01
+    stories:
+    - US-001
+    - US-019
+    - US-024
+    - US-025
+    acceptance_criteria: []
+    coverage: story_link_only
+  ARC-03:
+    text: The LLM proposes an operation and composes rule answers. It never changes the schedule. The application checks each operation and decides.
+    source: SRC-01 "Simplified product architecture", D01, D07
+    stories:
+    - US-001
+    - US-003
+    - US-004
+    - US-005
+    - US-006
+    - US-007
+    - US-008
+    - US-009
+    - US-010
+    - US-011
+    - US-012
+    - US-013
+    - US-014
+    - US-015
+    - US-016
+    - US-017
+    - US-019
+    - US-020
+    acceptance_criteria:
+    - AC-020-05
+    coverage: covered
+  ARC-04:
+    text: The schedule is in SQLite. SRC-03 §2 applies in full, with foreign key enforcement and the second check of the member, the slot rules and the availability
+      at Confirm.
+    source: SRC-01 architecture image, D01, SRC-03 §2
+    stories:
+    - US-009
+    - US-010
+    - US-013
+    - US-014
+    - US-022
+    acceptance_criteria: []
+    coverage: story_link_only
+  ARC-05:
+    text: Document search uses keywords. The release does not need embeddings.
+    source: SRC-01 "Lab documents", SRC-03 §5
+    stories:
+    - US-001
+    acceptance_criteria:
+    - AC-001-07
+    coverage: covered
+  ARC-06:
+    text: The schedule stores the booking status. It does not store availability.
+    source: SRC-02 "How availability works", D01
+    stories:
+    - US-004
+    - US-013
+    acceptance_criteria: []
+    coverage: story_link_only
+acceptance_cases:
+  U1:
+    stories:
+    - US-001
+    acceptance_criteria:
+    - AC-001-02
+  U2:
+    stories:
+    - US-006
+    acceptance_criteria:
+    - AC-006-01
+    - AC-006-02
+  U3:
+    stories:
+    - US-012
+    - US-013
+    acceptance_criteria:
+    - AC-012-01
+    - AC-013-01
+  U4:
+    stories:
+    - US-001
+    acceptance_criteria:
+    - AC-001-03
+    - AC-001-10
+  U5:
+    stories:
+    - US-007
+    - US-009
+    acceptance_criteria:
+    - AC-007-01
+    - AC-009-01
+    - AC-009-02
+  U6:
+    stories:
+    - US-004
+    acceptance_criteria:
+    - AC-004-03
+    - AC-004-12
+  U7:
+    stories:
+    - US-011
+    acceptance_criteria:
+    - AC-011-01
+  U8:
+    stories:
+    - US-009
+    acceptance_criteria:
+    - AC-009-06
+    - AC-009-07
+  U9:
+    stories:
+    - US-010
+    acceptance_criteria:
+    - AC-010-04
+  U10:
+    stories:
+    - US-012
+    - US-014
+    acceptance_criteria:
+    - AC-012-01
+    - AC-012-12
+    - AC-014-01
+    - AC-014-02
+  U11:
+    stories:
+    - US-021
+    acceptance_criteria:
+    - AC-021-06
+    - AC-021-07
+  U12:
+    stories:
+    - US-008
+    acceptance_criteria:
+    - AC-008-01
+    - AC-008-02
+  U13:
+    stories:
+    - US-003
+    acceptance_criteria:
+    - AC-003-01
+  U14:
+    stories:
+    - US-019
+    acceptance_criteria:
+    - AC-019-01
+    - AC-019-05
+  U15:
+    stories:
+    - US-009
+    acceptance_criteria:
+    - AC-009-08
+domain_entities:
+  Booking:
+  - US-001
+  - US-004
+  - US-005
+  - US-006
+  - US-007
+  - US-008
+  - US-009
+  - US-010
+  - US-011
+  - US-012
+  - US-013
+  - US-014
+  - US-015
+  - US-017
+  - US-019
+  - US-020
+  - US-021
+  - US-022
+  - US-024
+  Instrument:
+  - US-004
+  - US-005
+  - US-006
+  - US-007
+  - US-008
+  - US-009
+  - US-010
+  - US-012
+  - US-013
+  - US-015
+  - US-016
+  - US-017
+  - US-020
+  - US-023
+  Lab document:
+  - US-001
+  - US-002
+  - US-003
+  - US-024
+  Member:
+  - US-004
+  - US-005
+  - US-006
+  - US-007
+  - US-008
+  - US-009
+  - US-010
+  - US-011
+  - US-012
+  - US-013
+  - US-014
+  - US-015
+  - US-016
+  - US-017
+  - US-019
+  - US-020
+  - US-021
+  - US-022
+  Pending action:
+  - US-007
+  - US-009
+  - US-010
+  - US-011
+  - US-012
+  - US-013
+  - US-014
+  - US-015
+  - US-017
+  - US-019
+  - US-020
+  - US-021
+  - US-022
+  - US-024
+  Request log entry:
+  - US-024
+  - US-025
+  Session:
+  - US-007
+  - US-009
+  - US-010
+  - US-011
+  - US-012
+  - US-013
+  - US-014
+  - US-015
+  - US-016
+  - US-017
+  - US-018
+  - US-019
+  - US-020
+  - US-021
+  - US-022
+  - US-023
+state_transitions:
+  Active booking -> Cancellation review:
+  - US-012
+  Any saved state -> Starting schedule:
+  - US-022
+  Cancellation review -> Active booking:
+  - US-012
+  - US-017
+  - US-021
+  Cancellation review -> Cancelled:
+  - US-013
+  Cancellation review -> Review ends:
+  - US-014
+  Free slot -> Reservation review:
+  - US-007
+  Reservation review -> Active booking:
+  - US-009
+  Reservation review -> Review ends:
+  - US-010
+  - US-011
+  - US-017
+  - US-021
+  - US-022
+screens:
+  01-reservation-review:
+  - US-001
+  - US-004
+  - US-007
+  - US-011
+  - US-015
+  - US-020
+  02-start:
+  - US-021
+  - US-023
+  03-waiting:
+  - US-018
+  04-citations:
+  - US-001
+  - US-002
+  05-rule-answers:
+  - US-001
+  - US-002
+  - US-003
+  - US-020
+  06-availability:
+  - US-004
+  - US-015
+  - US-016
+  07-saved:
+  - US-009
+  07b-confirm-again:
+  - US-009
+  07c-back:
+  - US-011
+  - US-015
+  08-my-bookings:
+  - US-005
+  - US-006
+  - US-020
+  09-cancel-review:
+  - US-012
+  09b-cancelled:
+  - US-013
+  - US-015
+  09c-cancel-back:
+  - US-012
+  10-occupied:
+  - US-008
+  - US-012
+  10b-taken-at-confirm:
+  - US-010
+  10c-no-longer-active:
+  - US-014
+  10d-rebooked:
+  - US-009
+  - US-015
+  11-refusals:
+  - US-008
+  12-replaced-review:
+  - US-015
+  - US-017
+  12b-member-switch:
+  - US-021
+  - US-023
+  12c-reset-confirm:
+  - US-022
+  12d-after-reset:
+  - US-022
+  - US-023
+  13-model-unavailable:
+  - US-018
+  - US-019
+  13b-invalid-reply:
+  - US-019
+  - US-020
+  13c-retrying:
+  - US-018
+  - US-019
+journeys:
+  UJ-01:
+    title: 'Main journey: collection rule, availability, reserve, list, cancel only the 10:00 slot, check again'
+    stories:
+    - US-001
+    - US-004
+    - US-005
+    - US-007
+    - US-009
+    - US-012
+    - US-013
+    - US-015
+    - US-018
+    - US-020
+  UJ-02:
+    title: Check a rule and open its source
+    stories:
+    - US-001
+    - US-002
+    - US-003
+  UJ-03:
+    title: Check one slot, with a missing time or an occupied slot
+    stories:
+    - US-004
+    - US-015
+    - US-016
+  UJ-04:
+    title: 'Leave a review: Back, new message or member switch'
+    stories:
+    - US-011
+    - US-012
+    - US-015
+    - US-017
+    - US-021
+  UJ-05:
+    title: Recover from a conflict or a refusal
+    stories:
+    - US-008
+    - US-010
+    - US-012
+    - US-014
+  UJ-06:
+    title: Book a released slot again
+    stories:
+    - US-009
+    - US-013
+    - US-015
+  UJ-07:
+    title: Retry after an LLM failure
+    stories:
+    - US-018
+    - US-019
+    - US-020
+  UJ-08:
+    title: Start or reset the demo
+    stories:
+    - US-022
+    - US-023
+ai_capabilities:
+  AI-01:
+    text: Select one of five operations for a message
+    stories:
+    - US-001
+    - US-004
+    - US-005
+    - US-006
+    - US-007
+    - US-008
+    - US-012
+    - US-015
+    - US-016
+    - US-020
+  AI-02:
+    text: Find the instrument, the date and the time, also from a reference such as "it"
+    stories:
+    - US-004
+    - US-007
+    - US-008
+    - US-012
+    - US-015
+    - US-016
+    - US-020
+  AI-03:
+    text: Name the missing details
+    stories:
+    - US-015
+    - US-016
+  AI-04:
+    text: Compose a rule answer from the passages, or find that they do not answer the question
+    stories:
+    - US-001
+    - US-003
+decisions:
+  Q-01:
+    question: Is the implementation decisions file (SRC-03) an approved source?
+    decision: Yes. It has precedence over SRC-01 on the points that it closes.
+    recorded_in: SRC-03 introduction
+    stories: []
+  Q-02:
+    question: Are the design defaults and the screen wording requirements?
+    decision: The behavior is approved. The wording is sample text, except the sentences that SRC-01 quotes.
+    recorded_in: SRC-06 "Design defaults", SRC-05
+    stories: []
+  Q-03:
+    question: Who writes the answer to a rule question?
+    decision: The LLM composes the answer from the retrieved passages only. This is a second LLM call in the same turn.
+    recorded_in: SRC-03 §4, SRC-08, D01, D02, D03, D04, D07
+    stories: []
+  Q-04:
+    question: Can a new message refer to the open review?
+    decision: No. Each new message closes the review. A typed "confirm" saves nothing. The last instrument, date and slot stay available.
+    recorded_in: SRC-03 §3 and §5
+    stories: []
+  Q-05:
+    question: Does an open review expire?
+    decision: No.
+    recorded_in: SRC-03 §3, SRC-07, D05
+    stories: []
+  Q-06:
+    question: Is the date a detail that the member must give?
+    decision: No. Without a date or a duration, an availability or reserve request uses tomorrow and one hour. The application asks only for a missing instrument
+      or time.
+    recorded_in: SRC-03 §5, SRC-06, D02, D07
+    stories: []
+  Q-07:
+    question: How does a member select Confirm a second time?
+    decision: The saved block has no buttons. A second press before the block changes, or a repeated request for the same review, shows the same booking ID.
+    recorded_in: SRC-03 §3, SRC-06
+    stories: []
+  Q-08:
+    question: Which events create a request log entry?
+    decision: Each member message, each Confirm and each Back creates one entry. A turn that ends in an LLM failure also gets an entry. A member switch and a Reset
+      are not in the approved list, so they create no entry.
+    recorded_in: SRC-03 §5
+    stories: []
+  Q-09:
+    question: What is the date of the fixed demo clock, with the year?
+    decision: January 14, 2027. The booking day is Friday, January 15, 2027.
+    recorded_in: BR-03
+    stories:
+    - US-008
+    - US-023
+  Q-10:
+    question: What is the format of a new booking ID? Can an ID return after a Reset?
+    decision: An ID is unique in the current schedule. The format is free. After a Reset, an ID can be used again.
+    recorded_in: BR-13
+    stories:
+    - US-009
+    - US-013
+    - US-022
+  Q-11:
+    question: What is the approved passage text of P2 and P3?
+    decision: The sample text on `04-citations` is approved.
+    recorded_in: '`business-rules.md`'
+    stories: []
+  Q-12:
+    question: What does N1 say, and does the document store hold it as not approved?
+    decision: '"I kept the thermal camera overnight and nobody minded." The application stores N1 as not approved.'
+    recorded_in: BR-16, `business-rules.md`
+    stories:
+    - US-001
+    - US-003
+  Q-13:
+    question: What is the answer to an availability question outside the slot rules, for example 10:30 or Saturday?
+    decision: The answer gives the slot rule. It never says "Free".
+    recorded_in: BR-26
+    stories:
+    - US-004
+  Q-14:
+    question: Can a member ask for all free hours of an instrument?
+    decision: No. One question covers one slot.
+    recorded_in: BR-27
+    stories:
+    - US-004
+  Q-15:
+    question: What happens if one message requests two operations?
+    decision: The application runs neither. It asks the member to send one request at a time.
+    recorded_in: BR-28
+    stories:
+    - US-020
+  Q-16:
+    question: What is the reply to a message that fits no operation, or that names an unknown instrument?
+    decision: 'No operation: the reply says what BorrowBay can do. Unknown instrument: the reply names the three instruments.'
+    recorded_in: BR-29
+    stories:
+    - US-020
+  Q-17:
+    question: What is the reply if a cancel request matches no booking, or names the ID of another member?
+    decision: The same answer as for an unknown ID. It reveals nothing about the other booking.
+    recorded_in: BR-30
+    stories:
+    - US-006
+    - US-012
+  Q-18:
+    question: What does an ID lookup show for the member's own cancelled booking?
+    decision: The answer says that no active booking has this ID.
+    recorded_in: BR-30
+    stories:
+    - US-006
+    - US-012
+  Q-19:
+    question: What does a second Confirm on a cancellation show?
+    decision: The same cancellation result.
+    recorded_in: BR-12
+    stories:
+    - US-009
+    - US-013
+    - US-021
+    - US-022
+  Q-20:
+    question: Does the request log keep its entries after a Reset?
+    decision: Yes. The log is release evidence.
+    recorded_in: BR-20
+    stories:
+    - US-022
+    - US-024
+  Q-21:
+    question: What happens to a late reply? It can arrive after a member switch, after a Reset or after a timeout error. Is Send available for the new session before
+      the late reply arrives?
+    decision: The application discards the late reply. Send is available after the switch or the Reset.
+    recorded_in: BR-31
+    stories:
+    - US-019
+    - US-021
+    - US-022
+  Q-22:
+    question: How long does the application wait for the LLM? Does Retry have a limit, and does each Retry create a log entry?
+    decision: 30 seconds for each LLM call, as a start value. Retry has no limit. Each Retry creates one log entry.
+    recorded_in: BR-32, BR-25
+    stories:
+    - US-019
+    - US-024
+    - US-025
+  Q-23:
+    question: How does the demo operator export the request log? Where does the export go, and what does an export of an empty log contain?
+    decision: A local command writes a JSON file to the project folder. The screens get no control. An empty log gives an empty JSON list.
+    recorded_in: BR-33
+    stories:
+    - US-025
+  Q-24:
+    question: Where must "model and schedule errors" be reported separately?
+    decision: In the release results. The log gets no error type.
+    recorded_in: SR-069
+    stories: []
+  Q-25:
+    question: What does the member see if the schedule cannot be read or saved?
+    decision: 'Read failure: the application says so. Save failure: it says that nothing changed. It offers Retry in the two cases.'
+    recorded_in: BR-34
+    stories:
+    - US-004
+    - US-005
+    - US-006
+    - US-008
+    - US-009
+    - US-012
+    - US-013
+    - US-022
+  Q-26:
+    question: How many runs must pass for a check that depends on the LLM? Do U7 to U15 gate the release?
+    decision: Each check runs five times, and all five runs must pass. U7 to U15 gate the release.
+    recorded_in: NFR-11, NFR-12, SR-068, `README.md`
+    stories: []
+  Q-27:
+    question: Must the application support two sessions at the same time?
+    decision: No. The booking rule applies, but the interface does not have to support two sessions.
+    recorded_in: NFR-02
+    stories: []
+  Q-28:
+    question: Which revision of SRC-01 and SRC-02 is approved, and who approved it?
+    decision: The user approved the current revisions on 2026-12-24.
+    recorded_in: '`source-register.md`'
+    stories: []
+  Q-29:
+    question: Does a citation show each retrieved passage or only the passages that support the answer?
+    decision: Only the passages that support the answer.
+    recorded_in: BR-17
+    stories:
+    - US-001
+    - US-002
+  Q-30:
+    question: What is the answer if the passages answer only a part of the question, or if a question needs three sources?
+    decision: The answer gives the supported part. It says that the rest is not in the lab documents. Q-43 covers a question that needs three sources.
+    recorded_in: BR-24
+    stories:
+    - US-001
+    - US-003
+  Q-31:
+    question: Which apostrophe character does the fixed not-found sentence use?
+    decision: The curved character in SRC-01.
+    recorded_in: SR-014
+    stories: []
+  Q-32:
+    question: In which order does the booking list show the bookings, and can a member request the bookings of one instrument?
+    decision: The order of the start times. The list is always the full list.
+    recorded_in: BR-35
+    stories:
+    - US-005
+  Q-33:
+    question: What does the member see after a Confirm of a review that is not open? Examples are an older review, a review that ended with a conflict, and a review
+      that Back, a new message or a member switch closed.
+    decision: The application saves nothing and says that the review is closed.
+    recorded_in: BR-36
+    stories:
+    - US-009
+    - US-010
+    - US-011
+    - US-012
+    - US-013
+    - US-014
+    - US-017
+    - US-021
+    - US-022
+  Q-34:
+    question: Which reason does the answer give if a reservation request breaks two or more slot rules?
+    decision: Each reason that applies.
+    recorded_in: BR-37
+    stories:
+    - US-008
+  Q-35:
+    question: Which requests change the context? Does a new instrument without a time remove the last date and slot? Does a refused request, a booking list or a lookup
+      change the context?
+    decision: A request that names an instrument or a valid slot sets that value. The other values stay until a new value replaces them. Q-54 changes this decision
+      for a refused request.
+    recorded_in: BR-38
+    stories:
+    - US-015
+  Q-36:
+    question: If the instrument and the time are both missing, does the application ask one question or two?
+    decision: One question for the two details.
+    recorded_in: BR-39
+    stories:
+    - US-016
+  Q-37:
+    question: After an error, the member can send a new message. Does the earlier error keep its Retry, and does Retry close an open review?
+    decision: The earlier error loses its Retry when the member sends a new message.
+    recorded_in: BR-40
+    stories:
+    - US-019
+  Q-38:
+    question: When is the answer text of the second LLM call not valid?
+    decision: An empty answer is not valid. No other condition is set. Q-57 changes this decision.
+    recorded_in: BR-41
+    stories:
+    - US-019
+  Q-39:
+    question: Does Send with an empty input send a message, and does it then close an open review?
+    decision: Nothing is sent. The review stays open.
+    recorded_in: BR-42
+    stories:
+    - US-017
+  Q-40:
+    question: What does a log entry contain if a turn has no proposed operation, no source or no affected record? Do the affected records include bookings that the
+      turn only shows? Do the sources include a passage that the answer does not cite?
+    decision: An empty value. The entry contains only changed bookings and cited sources.
+    recorded_in: BR-25
+    stories:
+    - US-024
+    - US-025
+  Q-41:
+    question: Does a Confirm save its change if the application cannot write the log entry?
+    decision: Yes. The log is evidence and does not stop a booking.
+    recorded_in: BR-43
+    stories:
+    - US-024
+  Q-42:
+    question: Does text that the member typed but did not send stay in the input after a member switch or a Reset?
+    decision: No. The application clears the input.
+    recorded_in: BR-44
+    stories:
+    - US-021
+    - US-022
+  Q-43:
+    question: What does the answer say if one question needs three sources?
+    decision: The answer gives the parts that the two cited passages support. It asks the member to send the rest as a new question.
+    recorded_in: BR-24
+    stories:
+    - US-001
+    - US-003
+  Q-44:
+    question: How does the LLM know that a third document has an answer, and who selects the citations? (F-02)
+    decision: The search gives a maximum of two passages. The application tells the LLM if more documents match. The LLM names the passages that support its answer,
+      and the application adds their citations.
+    recorded_in: BR-17, BR-45
+    stories:
+    - US-001
+    - US-002
+  Q-45:
+    question: What does a Back of a review that is not open do? (F-04)
+    decision: It changes nothing. Another open review stays open. The application says that the earlier review is closed.
+    recorded_in: BR-36
+    stories:
+    - US-009
+    - US-010
+    - US-011
+    - US-012
+    - US-013
+    - US-014
+    - US-017
+    - US-021
+    - US-022
+  Q-46:
+    question: Which answer comes first if a request breaks a slot rule and has a missing detail? (F-05)
+    decision: The reason for the slot rule.
+    recorded_in: BR-46
+    stories:
+    - US-004
+    - US-008
+  Q-47:
+    question: When does a cancellation set the context? (F-06)
+    decision: When the cancellation review opens.
+    recorded_in: BR-38
+    stories:
+    - US-015
+  Q-48:
+    question: What is the state after a storage failure? (F-07)
+    decision: The review stays open. Retry does the same action again. A Retry of a Reset creates no log entry.
+    recorded_in: BR-34, BR-25
+    stories:
+    - US-004
+    - US-005
+    - US-006
+    - US-008
+    - US-009
+    - US-012
+    - US-013
+    - US-022
+    - US-024
+    - US-025
+  Q-49:
+    question: What does a repeated Confirm of a cancellation show if another booking has the slot? (F-09)
+    decision: It says that the booking is cancelled. It does not give the state of the slot.
+    recorded_in: BR-12
+    stories:
+    - US-009
+    - US-013
+    - US-021
+    - US-022
+  Q-50:
+    question: Which log values apply to an LLM failure and to a Confirm? (F-13)
+    decision: 'LLM failure: the turn failed and no operation ran. Confirm: the proposed operation is empty. Q-58 changes this decision for an LLM failure.'
+    recorded_in: BR-25
+    stories:
+    - US-024
+    - US-025
+  Q-51:
+    question: Which period shows that a review does not expire? (F-14)
+    decision: One hour without activity.
+    recorded_in: AC-017-10
+    stories: []
+  Q-52:
+    question: Must the start screen show the weekday? (F-15)
+    decision: No. It shows the date only.
+    recorded_in: BR-03
+    stories:
+    - US-008
+    - US-023
+  Q-53:
+    question: Are the rules, the non-functional requirements and SRC-07 approved? (F-18)
+    decision: Yes. The user approved them on 2026-12-24.
+    recorded_in: '`business-rules.md`, `non-functional-requirements.md`, `source-register.md`'
+    stories: []
+  Q-54:
+    question: Which slot stays in the context after a refused request? (F-20)
+    decision: None. The refused request clears the last date and slot. This decision changes Q-35.
+    recorded_in: BR-38
+    stories:
+    - US-015
+  Q-55:
+    question: Do the sources get a correction for the older words "new request"? (F-22)
+    decision: No. The sources do not change. The table below lists the points.
+    recorded_in: This file
+    stories: []
+  Q-56:
+    question: Which answer applies if the two passages do not answer and more documents match? (R-01)
+    decision: The fixed not-found sentence. For an answer to a part of the question, the text "not in the lab documents" applies only if no more documents match.
+    recorded_in: BR-24, BR-45
+    stories:
+    - US-001
+    - US-003
+  Q-57:
+    question: What occurs if the LLM names no passage, or a passage that the search did not return? (R-02)
+    decision: The answer is not valid. The application shows the error with Retry. The fixed sentence needs no named passage. This decision changes Q-38.
+    recorded_in: BR-41
+    stories:
+    - US-019
+  Q-58:
+    question: Which log values apply if the second LLM call fails? (R-03)
+    decision: The turn failed and the bookings did not change. The proposed operation is the document search. It is empty if the first call failed. This decision
+      changes Q-50.
+    recorded_in: BR-25
+    stories:
+    - US-024
+    - US-025
+  Q-59:
+    question: Does an availability question that breaks a slot rule clear the last date and slot? (R-04)
+    decision: Yes.
+    recorded_in: BR-38
+    stories:
+    - US-015
+  Q-60:
+    question: Which order applies to bookings with the same start time? (R-06)
+    decision: The order of the instrument IDs.
+    recorded_in: BR-35
+    stories:
+    - US-005
+  Q-61:
+    question: Which log decision applies after a storage failure at Confirm? What occurs if the log entry of a message or a Back cannot be written? (R-07)
+    decision: The change was not saved. The message or the Back still has its usual result.
+    recorded_in: BR-25, BR-43
+    stories:
+    - US-024
+    - US-025
+  Q-62:
+    question: Do US-003, US-014 and US-020 stay approved after the changes to their rules and dependencies? (R-09)
+    decision: Yes. US-019 goes back to READY_FOR_REVIEW, because Q-57 adds criteria.
+    recorded_in: Front matter of the stories
+    stories: []
+  Q-63:
+    question: Are all stories approved after the corrections? (S-03)
+    decision: Yes. The user approved the 19 changed stories and confirmed the approval of US-002 and US-025. All 25 stories have the status APPROVED.
+    recorded_in: Front matter of the stories
+    stories: []
+  Q-64:
+    question: Which provider runs the LLM?
+    decision: OpenRouter. The backlog treats the model as a black box. The user has not selected a model.
+    recorded_in: ARC-01
+    stories: []
+criterion_dependencies:
+  AC-004-07:
+  - US-009
+  AC-004-10:
+  - US-016
+  AC-005-04:
+  - US-013
+  AC-005-06:
+  - US-013
+  AC-005-05:
+  - US-009
+  AC-005-08:
+  - US-009
+  AC-005-11:
+  - US-009
+  AC-006-06:
+  - US-009
+  AC-006-08:
+  - US-013
+  AC-007-08:
+  - US-004
+  AC-007-09:
+  - US-009
+  AC-008-09:
+  - US-004
+  - US-009
+  AC-009-08:
+  - US-013
+  AC-012-05:
+  - US-013
+  AC-012-12:
+  - US-013
+  AC-012-18:
+  - US-009
+  AC-013-04:
+  - US-004
+  AC-013-05:
+  - US-005
+  AC-013-10:
+  - US-009
+  AC-014-03:
+  - US-009
+  AC-015-04:
+  - US-013
+  AC-015-01:
+  - US-001
+  AC-015-05:
+  - US-001
+  AC-015-11:
+  - US-001
+  AC-015-08:
+  - US-012
+  AC-015-09:
+  - US-009
+  - US-011
+  - US-017
+  AC-015-13:
+  - US-008
+  AC-015-15:
+  - US-008
+  AC-015-14:
+  - US-005
+  - US-006
+  AC-017-01:
+  - US-001
+  AC-017-02:
+  - US-005
+  AC-017-07:
+  - US-008
+  AC-018-04:
+  - US-001
+  AC-018-06:
+  - US-019
+  AC-019-04:
+  - US-001
+  AC-019-11:
+  - US-001
+  AC-019-15:
+  - US-001
+  AC-019-16:
+  - US-001
+  AC-019-17:
+  - US-003
+  AC-019-07:
+  - US-017
+  AC-019-08:
+  - US-009
+  AC-019-09:
+  - US-013
+  AC-019-10:
+  - US-011
+  - US-012
+  AC-021-04:
+  - US-005
+  AC-021-09:
+  - US-005
+  AC-021-10:
+  - US-005
+  AC-021-08:
+  - US-009
+  AC-023-05:
+  - US-021
+  - US-022
+  AC-023-07:
+  - US-007
+  AC-023-08:
+  - US-006
+  AC-024-01:
+  - US-008
+  - US-016
+  AC-024-04:
+  - US-019
+  AC-024-12:
+  - US-019
+  AC-024-19:
+  - US-019
+  AC-024-06:
+  - US-021
+  - US-022
+  AC-024-09:
+  - US-008
+  AC-024-11:
+  - US-010
+  AC-024-14:
+  - US-022
+  AC-024-15:
+  - US-022
+  AC-024-17:
+  - US-022
+open_questions: {}

@@ -1,0 +1,265 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "From request to saved change",
+    "locale": "en",
+    "output": "02-workflow.html",
+    "quality_profile": "showcase",
+    "legend": {
+      "mode": "hidden"
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "lanes": [
+    {
+      "id": "member",
+      "label": "Lab member"
+    },
+    {
+      "id": "app",
+      "label": "BorrowBay application"
+    },
+    {
+      "id": "stop",
+      "label": "No change to the schedule",
+      "variant": "exception"
+    }
+  ],
+  "mainPath": [
+    "ask",
+    "propose",
+    "rules",
+    "lookup",
+    "review",
+    "commit",
+    "result"
+  ],
+  "nodes": [
+    {
+      "id": "ask",
+      "type": "external",
+      "label": "Ask in chat",
+      "sublabel": "one operation per turn",
+      "detail": "A new message closes an open review. The app then handles the new request.",
+      "lane": "member",
+      "icon": "person"
+    },
+    {
+      "id": "propose",
+      "type": "backend",
+      "label": "Propose operation",
+      "sublabel": "hosted LLM",
+      "detail": "The model returns one of five operations. The app adds the member identity. The model never supplies it.",
+      "lane": "app",
+      "icon": "ai"
+    },
+    {
+      "id": "answer",
+      "type": "frontend",
+      "label": "Read the answer",
+      "sublabel": "citation or schedule",
+      "detail": "The model composes a rule answer from the approved passages, with up to two citations. Schedule questions get a fresh lookup.",
+      "lane": "member"
+    },
+    {
+      "id": "rules",
+      "type": "backend",
+      "label": "Check rules",
+      "sublabel": "slot and details",
+      "detail": "Reserve: one hour, tomorrow, on the hour, with a start from 08:00 to 17:00. Without a date or a duration, the app uses tomorrow and one hour.",
+      "lane": "app",
+      "icon": "decision"
+    },
+    {
+      "id": "lookup",
+      "type": "backend",
+      "label": "Check schedule",
+      "sublabel": "live bookings",
+      "detail": "Reserve: no active booking has the slot. Cancel: exactly one active booking of this member matches.",
+      "lane": "app",
+      "icon": "search"
+    },
+    {
+      "id": "review",
+      "type": "frontend",
+      "label": "Review card",
+      "sublabel": "has its own ID",
+      "detail": "The slot is not held. The card shows action, member, instrument, date, time range and zone. A cancellation also shows the booking ID.",
+      "lane": "member"
+    },
+    {
+      "id": "commit",
+      "type": "database",
+      "label": "Recheck and save",
+      "sublabel": "one transaction",
+      "detail": "The recheck and the write succeed or fail together. A unique index allows one active booking per slot.",
+      "lane": "app"
+    },
+    {
+      "id": "result",
+      "type": "frontend",
+      "label": "See the result",
+      "sublabel": "new ID or cancelled",
+      "detail": "The chat shows the saved booking ID or the cancellation status.",
+      "lane": "member",
+      "icon": "success"
+    },
+    {
+      "id": "failed",
+      "type": "security",
+      "label": "Model failed",
+      "sublabel": "offer a retry",
+      "detail": "The API timed out, is unavailable or returned an invalid operation.",
+      "lane": "stop"
+    },
+    {
+      "id": "invalid",
+      "type": "security",
+      "label": "Not valid",
+      "sublabel": "10:30, or detail missing",
+      "detail": "The app explains the slot rules or asks for the missing instrument or time. Other examples are two hours or another day.",
+      "lane": "stop"
+    },
+    {
+      "id": "occupied",
+      "type": "security",
+      "label": "Occupied",
+      "sublabel": "or no single match",
+      "detail": "The app says “Occupied” and hides the owner. If two bookings match a cancellation, it asks “10:00 or 15:00?”.",
+      "lane": "stop"
+    },
+    {
+      "id": "closed",
+      "type": "external",
+      "label": "Review closed",
+      "sublabel": "nothing saved",
+      "detail": "Back, a member switch or a new message closes the review.",
+      "lane": "stop",
+      "icon": "stop"
+    },
+    {
+      "id": "conflict",
+      "type": "security",
+      "label": "Conflict",
+      "sublabel": "nothing saved",
+      "detail": "Another member took the slot during the review, or the booking is no longer active.",
+      "lane": "stop"
+    }
+  ],
+  "edges": [
+    {
+      "id": "ask-propose",
+      "from": "ask",
+      "to": "propose",
+      "label": "send",
+      "variant": "emphasis"
+    },
+    {
+      "id": "propose-rules",
+      "from": "propose",
+      "to": "rules",
+      "label": "reserve or cancel",
+      "variant": "emphasis"
+    },
+    {
+      "id": "propose-answer",
+      "from": "propose",
+      "to": "answer",
+      "label": "question only"
+    },
+    {
+      "id": "rules-lookup",
+      "from": "rules",
+      "to": "lookup",
+      "label": "valid",
+      "variant": "emphasis"
+    },
+    {
+      "id": "lookup-review",
+      "from": "lookup",
+      "to": "review",
+      "label": "free or matched",
+      "variant": "emphasis"
+    },
+    {
+      "id": "review-commit",
+      "from": "review",
+      "to": "commit",
+      "label": "Confirm this ID",
+      "variant": "emphasis"
+    },
+    {
+      "id": "commit-result",
+      "from": "commit",
+      "to": "result",
+      "label": "saved",
+      "variant": "emphasis"
+    },
+    {
+      "id": "propose-failed",
+      "from": "propose",
+      "to": "failed",
+      "label": "timeout or bad reply",
+      "variant": "security",
+      "role": "error"
+    },
+    {
+      "id": "failed-ask",
+      "from": "failed",
+      "to": "ask",
+      "label": "retry",
+      "variant": "dashed"
+    },
+    {
+      "id": "rules-invalid",
+      "from": "rules",
+      "to": "invalid",
+      "label": "rules fail",
+      "variant": "security",
+      "role": "error"
+    },
+    {
+      "id": "lookup-occupied",
+      "from": "lookup",
+      "to": "occupied",
+      "label": "taken or unclear",
+      "variant": "security",
+      "role": "error"
+    },
+    {
+      "id": "review-closed",
+      "from": "review",
+      "to": "closed",
+      "label": "Back"
+    },
+    {
+      "id": "commit-conflict",
+      "from": "commit",
+      "to": "conflict",
+      "label": "no longer valid",
+      "variant": "security",
+      "role": "error"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "amber",
+      "title": "Why recheck and save are one step",
+      "items": [
+        "Two members can pass a separate recheck at the same time. Both would then save.",
+        "One transaction and a unique index let exactly one succeed."
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "After a stop",
+      "items": [
+        "The app explains the problem or asks a question. The next message starts again at “Ask in chat”.",
+        "A second Confirm on the same review shows the saved result. It does not create a second booking."
+      ]
+    }
+  ]
+}

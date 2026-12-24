@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "diagram_type": "timeline",
+  "meta": {
+    "title": "Maya’s camera booking, day by day",
+    "locale": "en",
+    "output": "09-timeline.html",
+    "quality_profile": "showcase",
+    "evidence": "illustrative",
+    "timezone": "America/New_York"
+  },
+  "lanes": [
+    {
+      "id": "chat",
+      "label": "Maya in chat"
+    },
+    {
+      "id": "sched",
+      "label": "Schedule changes"
+    },
+    {
+      "id": "day",
+      "label": "Booking day"
+    }
+  ],
+  "events": [
+    {
+      "id": "reset",
+      "at": "2027-01-14T09:00:00-05:00",
+      "title": "Reset",
+      "lane": "sched",
+      "kind": "default",
+      "detail": "B101, B102 and B201 are active."
+    },
+    {
+      "id": "pickup",
+      "at": "2027-01-14T09:05:00-05:00",
+      "title": "Asks where to collect",
+      "lane": "chat",
+      "kind": "default",
+      "detail": "Front desk, bring your lab badge [P3]."
+    },
+    {
+      "id": "free",
+      "at": "2027-01-14T09:10:00-05:00",
+      "title": "Asks if 10:00 is free",
+      "lane": "chat",
+      "kind": "default",
+      "detail": "CAM-01 is free from 10:00 to 11:00."
+    },
+    {
+      "id": "confirm",
+      "at": "2027-01-14T09:15:00-05:00",
+      "title": "Confirms CAM-01 at 10:00",
+      "lane": "chat",
+      "kind": "action",
+      "detail": "The app rechecks the slot first."
+    },
+    {
+      "id": "created",
+      "at": "2027-01-14T09:15:00-05:00",
+      "title": "New booking is active",
+      "lane": "sched",
+      "kind": "change",
+      "detail": "The schedule returns a new ID."
+    },
+    {
+      "id": "cancel",
+      "at": "2027-01-14T09:30:00-05:00",
+      "title": "Confirms the cancellation",
+      "lane": "chat",
+      "kind": "action",
+      "detail": "Her morning experiment moved."
+    },
+    {
+      "id": "released",
+      "at": "2027-01-14T09:30:00-05:00",
+      "title": "10:00 slot is free again",
+      "lane": "sched",
+      "kind": "recovery",
+      "detail": "Only the new ID is cancelled. B102 stays active."
+    },
+    {
+      "id": "b101",
+      "at": "2027-01-15T14:00:00-05:00",
+      "title": "B101 starts",
+      "lane": "day",
+      "kind": "default",
+      "detail": "Maya, OSC-01, until 15:00."
+    },
+    {
+      "id": "b102",
+      "at": "2027-01-15T15:00:00-05:00",
+      "title": "B102 starts",
+      "lane": "day",
+      "kind": "default",
+      "detail": "Maya, CAM-01, until 16:00."
+    },
+    {
+      "id": "b201",
+      "at": "2027-01-15T16:00:00-05:00",
+      "title": "B201 starts",
+      "lane": "day",
+      "kind": "default",
+      "detail": "Leo, LOG-01, until 17:00."
+    }
+  ],
+  "cards": [
+    {
+      "dot": "amber",
+      "title": "Which times are real",
+      "items": [
+        "The booking-day times come from the starting schedule.",
+        "The chat times on January 14 are illustrative. The PRD gives their order only.",
+        "The lab time zone is America/New_York. January 15 is the PRD example date. The year is a placeholder."
+      ]
+    }
+  ]
+}

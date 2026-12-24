@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "diagram_type": "waterfall",
+  "meta": {
+    "title": "Reserve and confirm: illustrative timing",
+    "locale": "en",
+    "output": "10-waterfall.html",
+    "quality_profile": "showcase",
+    "evidence": "illustrative",
+    "unit": "ms"
+  },
+  "spans": [
+    {
+      "id": "all",
+      "name": "Reserve CAM-01 at 10:00",
+      "service": "local app",
+      "start": 0,
+      "end": 4000,
+      "detail": "From the member message to the saved ID."
+    },
+    {
+      "id": "turn",
+      "name": "Turn: “Reserve it”",
+      "service": "local app",
+      "start": 0,
+      "end": 1700,
+      "parent": "all"
+    },
+    {
+      "id": "ctx",
+      "name": "Resolve “it” to CAM-01",
+      "service": "local app",
+      "start": 0,
+      "end": 60,
+      "parent": "turn"
+    },
+    {
+      "id": "llm",
+      "name": "Propose one operation",
+      "service": "hosted LLM API",
+      "start": 60,
+      "end": 1440,
+      "parent": "turn",
+      "detail": "The only call that leaves the local application."
+    },
+    {
+      "id": "check",
+      "name": "Check member and slot",
+      "service": "booking functions",
+      "start": 1440,
+      "end": 1580,
+      "parent": "turn"
+    },
+    {
+      "id": "read",
+      "name": "Read the schedule",
+      "service": "SQLite",
+      "start": 1470,
+      "end": 1550,
+      "parent": "check"
+    },
+    {
+      "id": "log1",
+      "name": "Write log entry",
+      "service": "local app",
+      "start": 1580,
+      "end": 1630,
+      "parent": "turn"
+    },
+    {
+      "id": "card",
+      "name": "Show review card",
+      "service": "local app",
+      "start": 1630,
+      "end": 1700,
+      "parent": "turn"
+    },
+    {
+      "id": "human",
+      "name": "Member reads the review",
+      "service": "Maya",
+      "start": 1700,
+      "end": 3500,
+      "parent": "all",
+      "detail": "The slot is not held. Another member can book it."
+    },
+    {
+      "id": "conf",
+      "name": "Confirm",
+      "service": "local app",
+      "start": 3500,
+      "end": 4000,
+      "parent": "all"
+    },
+    {
+      "id": "txn",
+      "name": "Recheck and save",
+      "service": "booking functions",
+      "start": 3520,
+      "end": 3800,
+      "parent": "conf",
+      "detail": "One transaction. A failed recheck saves nothing."
+    },
+    {
+      "id": "recheck",
+      "name": "Recheck the slot",
+      "service": "SQLite",
+      "start": 3530,
+      "end": 3620,
+      "parent": "txn"
+    },
+    {
+      "id": "save",
+      "name": "Save booking, get ID",
+      "service": "SQLite",
+      "start": 3620,
+      "end": 3790,
+      "parent": "txn"
+    },
+    {
+      "id": "log2",
+      "name": "Write log entry",
+      "service": "local app",
+      "start": 3800,
+      "end": 3860,
+      "parent": "conf"
+    },
+    {
+      "id": "show",
+      "name": "Show the saved ID",
+      "service": "local app",
+      "start": 3860,
+      "end": 4000,
+      "parent": "conf"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "amber",
+      "title": "No measured data exists",
+      "items": [
+        "Every duration here is an example. The PRD sets no latency target.",
+        "Replace these numbers with a recorded trace after the app runs."
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Where the risk is",
+      "items": [
+        "The slot stays open to other members while the review is open. This is why Confirm runs a recheck."
+      ]
+    }
+  ]
+}

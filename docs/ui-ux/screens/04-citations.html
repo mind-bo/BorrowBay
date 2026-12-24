@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sources · BorrowBay</title>
+  <link rel="stylesheet" href="../borrowbay.css">
+</head>
+<body>
+  <a class="skip" href="#message">Skip to message</a>
+
+  <header class="masthead">
+    <h1 class="wordmark">BorrowBay</h1>
+    <div class="member">
+      <label for="member">Demo member</label>
+      <select id="member" aria-describedby="member-help">
+        <option selected>Maya</option>
+        <option>Leo</option>
+      </select>
+      <span class="member-help" id="member-help">Switching clears the chat</span>
+    </div>
+    <button class="reset" type="button">Reset</button>
+  </header>
+
+  <main>
+    <div role="log" aria-label="Conversation">
+      <ol class="turns">
+        <li class="from-member"><span class="visually-hidden">You: </span>Which accessories work with the thermal camera, and where do I collect it?</li>
+        <li class="from-app">
+          <p><span class="visually-hidden">BorrowBay: </span>The thermal camera <span class="nowrap">(CAM-01)</span> supports a tripod mount, a <span class="nowrap">USB-C</span> cable and a close-up lens. Collect it at the front desk and bring your lab badge.</p>
+          <details class="source" open>
+            <summary>
+              <span class="source-id">M1</span>
+              <span class="source-title">Equipment manual</span>
+              <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            </summary>
+            <blockquote class="passage">
+              <p>The thermal camera <span class="nowrap">CAM-01</span> supports three accessories: a tripod mount, a <span class="nowrap">USB-C</span> cable and a close-up lens.</p>
+              <cite>Manual M1</cite>
+            </blockquote>
+          </details>
+          <details class="source">
+            <summary>
+              <span class="source-id">P3</span>
+              <span class="source-title">Camera collection policy</span>
+              <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            </summary>
+            <blockquote class="passage">
+              <p>Collect the thermal camera at the front desk. Bring your lab badge.</p>
+              <cite>Policy P3</cite>
+            </blockquote>
+          </details>
+        </li>
+        <li class="from-member"><span class="visually-hidden">You: </span>What are the booking and cancellation rules?</li>
+        <li class="from-app">
+          <p><span class="visually-hidden">BorrowBay: </span>You can cancel at any time before the slot starts, with no penalty. The oscilloscope <span class="nowrap">(OSC-01)</span> limit is two hours, but BorrowBay books one-hour slots only.</p>
+          <details class="source" open>
+            <summary>
+              <span class="source-id">P1</span>
+              <span class="source-title">Cancellation policy</span>
+              <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            </summary>
+            <blockquote class="passage">
+              <p>A member can cancel a booking at any time before the slot starts. There is no penalty. The slot becomes available immediately. Only the member who made the booking can cancel it.</p>
+              <cite>Policy P1</cite>
+            </blockquote>
+          </details>
+          <details class="source">
+            <summary>
+              <span class="source-id">P2</span>
+              <span class="source-title">Booking policy</span>
+              <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            </summary>
+            <blockquote class="passage">
+              <p>An oscilloscope booking can last up to two hours. The booking interface offers one-hour reservations only.</p>
+              <cite>Policy P2</cite>
+            </blockquote>
+          </details>
+        </li>
+      </ol>
+    </div>
+
+    <form class="composer">
+      <label class="visually-hidden" for="message">Message</label>
+      <div class="composer-field">
+        <textarea id="message" rows="1" autocomplete="off" placeholder="Ask about equipment or manage a booking"></textarea>
+        <button class="send" type="button">Send</button>
+      </div>
+      <p class="demo-note">Sample data. Today is January 14 on the demo clock.</p>
+    </form>
+  </main>
+</body>
+</html>

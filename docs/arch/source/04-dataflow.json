@@ -1,0 +1,298 @@
+{
+  "schema_version": 1,
+  "diagram_type": "dataflow",
+  "meta": {
+    "title": "Where each request and record goes",
+    "locale": "en",
+    "output": "04-dataflow.html",
+    "quality_profile": "showcase",
+    "legend": {
+      "entries": {
+        "dashed": {
+          "label": "log record"
+        },
+        "security": {
+          "label": "member filter"
+        }
+      }
+    }
+  },
+  "stages": [
+    {
+      "label": "Input"
+    },
+    {
+      "label": "Interpret"
+    },
+    {
+      "label": "Check and act"
+    },
+    {
+      "label": "Store"
+    },
+    {
+      "label": "Output"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "chat",
+      "type": "frontend",
+      "label": "Chat pane",
+      "sublabel": "turn, Confirm, Back",
+      "stage": 0,
+      "row": 1
+    },
+    {
+      "id": "prompt",
+      "type": "backend",
+      "label": "System prompt",
+      "sublabel": "frozen text",
+      "icon": "doc",
+      "stage": 0,
+      "row": 2
+    },
+    {
+      "id": "session",
+      "type": "database",
+      "label": "Session state",
+      "sublabel": "context, pending ID",
+      "detail": "Holds the member, last instrument, date, slot and at most one pending action. It is temporary. A member switch or Reset clears it.",
+      "stage": 1,
+      "row": 0
+    },
+    {
+      "id": "orch",
+      "type": "backend",
+      "label": "Orchestrator",
+      "sublabel": "one operation a turn",
+      "detail": "Adds the member identity and checks the proposed operation before it acts.",
+      "stage": 1,
+      "row": 1
+    },
+    {
+      "id": "llm",
+      "type": "cloud",
+      "label": "Hosted LLM",
+      "sublabel": "proposes, composes",
+      "icon": "ai",
+      "stage": 1,
+      "row": 2
+    },
+    {
+      "id": "search",
+      "type": "backend",
+      "label": "Document search",
+      "sublabel": "keyword ranking",
+      "icon": "search",
+      "stage": 2,
+      "row": 0
+    },
+    {
+      "id": "booking",
+      "type": "backend",
+      "label": "Booking functions",
+      "sublabel": "check and save",
+      "detail": "Includes the booking tools that the orchestrator calls. The recheck and the write share one transaction.",
+      "stage": 2,
+      "row": 1
+    },
+    {
+      "id": "index",
+      "type": "database",
+      "label": "Document index",
+      "sublabel": "P1–P3, M1, not N1",
+      "detail": "Built from the approved manuals and policies.",
+      "stage": 3,
+      "row": 0
+    },
+    {
+      "id": "schedule",
+      "type": "database",
+      "label": "SQLite schedule",
+      "sublabel": "one active per slot",
+      "detail": "A unique index covers equipment ID and start time for active bookings.",
+      "stage": 3,
+      "row": 1
+    },
+    {
+      "id": "log",
+      "type": "database",
+      "label": "Request log",
+      "sublabel": "one entry per turn",
+      "stage": 3,
+      "row": 2
+    },
+    {
+      "id": "cited",
+      "type": "frontend",
+      "label": "Cited answer",
+      "sublabel": "up to two passages",
+      "detail": "The model composes the answer from the passages. The answer is “I couldn’t find that in the lab documents” when no approved passage answers.",
+      "stage": 4,
+      "row": 0
+    },
+    {
+      "id": "result",
+      "type": "frontend",
+      "label": "Schedule answer",
+      "sublabel": "slot, list or ID",
+      "detail": "An occupied slot shows no details about the other member.",
+      "stage": 4,
+      "row": 1
+    },
+    {
+      "id": "export",
+      "type": "external",
+      "label": "JSON export",
+      "sublabel": "release evidence",
+      "icon": "download",
+      "stage": 4,
+      "row": 2
+    }
+  ],
+  "flows": [
+    {
+      "id": "chat-orch",
+      "from": "chat",
+      "to": "orch",
+      "label": "turn, member",
+      "variant": "emphasis"
+    },
+    {
+      "id": "prompt-orch",
+      "from": "prompt",
+      "to": "orch",
+      "label": "instructions"
+    },
+    {
+      "id": "orch-session",
+      "from": "orch",
+      "to": "session",
+      "label": "new proposal",
+      "detail": "A new proposal replaces the earlier one."
+    },
+    {
+      "id": "session-orch",
+      "from": "session",
+      "to": "orch",
+      "label": "context",
+      "detail": "Confirm must name the pending action ID that the session holds."
+    },
+    {
+      "id": "orch-llm",
+      "from": "orch",
+      "to": "llm",
+      "label": "prompt, turn",
+      "detail": "For a rule question, a second call sends the approved passages."
+    },
+    {
+      "id": "llm-orch",
+      "from": "llm",
+      "to": "orch",
+      "label": "one operation",
+      "detail": "For a rule question, the second reply is the answer text."
+    },
+    {
+      "id": "orch-search",
+      "from": "orch",
+      "to": "search",
+      "label": "rule question"
+    },
+    {
+      "id": "orch-booking",
+      "from": "orch",
+      "to": "booking",
+      "label": "operation",
+      "variant": "emphasis"
+    },
+    {
+      "id": "index-search",
+      "from": "index",
+      "to": "search",
+      "label": "passages, IDs"
+    },
+    {
+      "id": "search-orch",
+      "from": "search",
+      "to": "orch",
+      "label": "ranked passages"
+    },
+    {
+      "id": "orch-cited",
+      "from": "orch",
+      "to": "cited",
+      "label": "answer, sources",
+      "detail": "The answer text comes from the model. The citations are the ranked passages."
+    },
+    {
+      "id": "booking-schedule",
+      "from": "booking",
+      "to": "schedule",
+      "label": "confirmed change",
+      "variant": "emphasis",
+      "detail": "Written only after Confirm and a passing recheck."
+    },
+    {
+      "id": "schedule-booking",
+      "from": "schedule",
+      "to": "booking",
+      "label": "live bookings"
+    },
+    {
+      "id": "booking-result",
+      "from": "booking",
+      "to": "result",
+      "label": "own data only",
+      "variant": "security",
+      "detail": "The member filter applies to lists and to ID lookups."
+    },
+    {
+      "id": "orch-log",
+      "from": "orch",
+      "to": "log",
+      "label": "decision",
+      "variant": "dashed"
+    },
+    {
+      "id": "booking-log",
+      "from": "booking",
+      "to": "log",
+      "label": "record IDs",
+      "variant": "dashed"
+    },
+    {
+      "id": "log-export",
+      "from": "log",
+      "to": "export",
+      "label": "turn entries",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "What persists",
+      "items": [
+        "The schedule keeps every booking, also the cancelled ones.",
+        "The log keeps request ID, source IDs, proposed operation, decision and affected record IDs."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "What is temporary",
+      "items": [
+        "Session state holds context and at most one pending action.",
+        "The app clears the pending action after a confirmed change, Back, a member switch, Reset or a new request."
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "What the member never sees",
+      "items": [
+        "Leo’s name and booking ID stay hidden from Maya. She sees only “Occupied”.",
+        "Member note N1 never enters the approved search set."
+      ]
+    }
+  ]
+}

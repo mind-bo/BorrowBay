@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Start · BorrowBay</title>
+  <link rel="stylesheet" href="../borrowbay.css">
+</head>
+<body>
+  <a class="skip" href="#message">Skip to message</a>
+
+  <header class="masthead">
+    <h1 class="wordmark">BorrowBay</h1>
+    <div class="member">
+      <label for="member">Demo member</label>
+      <select id="member" aria-describedby="member-help">
+        <option selected>Maya</option>
+        <option>Leo</option>
+      </select>
+      <span class="member-help" id="member-help">Switching clears the chat</span>
+    </div>
+    <button class="reset" type="button">Reset</button>
+  </header>
+
+  <main>
+    <section class="start" aria-labelledby="start-title">
+      <h2 class="start-title" id="start-title"><time datetime="2027-01-15">January 15</time></h2>
+      <p class="start-lead">Book lab equipment for tomorrow.</p>
+      <ul class="instruments" aria-label="Equipment you can book">
+        <li>Oscilloscope <span class="nowrap">(OSC-01)</span></li>
+        <li>Thermal camera <span class="nowrap">(CAM-01)</span></li>
+        <li>Logic analyzer <span class="nowrap">(LOG-01)</span></li>
+      </ul>
+      <p>Each slot is one hour and starts on the hour, from 08:00 to 17:00 Eastern time. Nothing changes until you select Confirm.</p>
+      <h3 class="examples-title">You can ask</h3>
+      <ul class="examples">
+        <li>“Where do I collect the thermal camera?”</li>
+        <li>“Is the oscilloscope free tomorrow at 9?”</li>
+        <li>“What have I booked?”</li>
+      </ul>
+    </section>
+    <div role="log" aria-label="Conversation">
+      <ol class="turns">
+
+      </ol>
+    </div>
+
+    <form class="composer">
+      <label class="visually-hidden" for="message">Message</label>
+      <div class="composer-field">
+        <textarea id="message" rows="1" autocomplete="off" placeholder="Ask about equipment or manage a booking"></textarea>
+        <button class="send" type="button">Send</button>
+      </div>
+      <p class="demo-note">Sample data. Today is January 14 on the demo clock.</p>
+    </form>
+  </main>
+</body>
+</html>

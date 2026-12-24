@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My bookings · BorrowBay</title>
+  <link rel="stylesheet" href="../borrowbay.css">
+</head>
+<body>
+  <a class="skip" href="#message">Skip to message</a>
+
+  <header class="masthead">
+    <h1 class="wordmark">BorrowBay</h1>
+    <div class="member">
+      <label for="member">Demo member</label>
+      <select id="member" aria-describedby="member-help">
+        <option selected>Maya</option>
+        <option>Leo</option>
+      </select>
+      <span class="member-help" id="member-help">Switching clears the chat</span>
+    </div>
+    <button class="reset" type="button">Reset</button>
+  </header>
+
+  <main>
+    <div role="log" aria-label="Conversation">
+      <ol class="turns">
+        <li class="from-member"><span class="visually-hidden">You: </span>What have I booked?</li>
+        <li class="from-table">
+          <table class="bookings" role="table">
+            <caption><span class="visually-hidden">BorrowBay: </span>Your active bookings, Eastern time</caption>
+            <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Booking</th><th scope="col" role="columnheader">Instrument</th><th scope="col" role="columnheader">Date</th><th scope="col" role="columnheader">Start</th><th scope="col" role="columnheader">End</th><th scope="col" role="columnheader">Status</th></tr></thead>
+            <tbody role="rowgroup">
+              <tr role="row"><th scope="row" role="rowheader" data-label="Booking"><span class="nowrap">B103</span></th><td role="cell" data-label="Instrument">Thermal camera <span class="nowrap">(CAM-01)</span></td><td role="cell" data-label="Date">January&nbsp;15</td><td role="cell" data-label="Start">10:00</td><td role="cell" data-label="End">11:00</td><td role="cell" data-label="Status">Active</td></tr>
+              <tr role="row"><th scope="row" role="rowheader" data-label="Booking"><span class="nowrap">B101</span></th><td role="cell" data-label="Instrument">Oscilloscope <span class="nowrap">(OSC-01)</span></td><td role="cell" data-label="Date">January&nbsp;15</td><td role="cell" data-label="Start">14:00</td><td role="cell" data-label="End">15:00</td><td role="cell" data-label="Status">Active</td></tr>
+              <tr role="row"><th scope="row" role="rowheader" data-label="Booking"><span class="nowrap">B102</span></th><td role="cell" data-label="Instrument">Thermal camera <span class="nowrap">(CAM-01)</span></td><td role="cell" data-label="Date">January&nbsp;15</td><td role="cell" data-label="Start">15:00</td><td role="cell" data-label="End">16:00</td><td role="cell" data-label="Status">Active</td></tr>
+            </tbody>
+          </table>
+        </li>
+        <li class="from-member"><span class="visually-hidden">You: </span>Look up B101.</li>
+        <li class="from-table">
+          <table class="bookings" role="table">
+            <caption><span class="visually-hidden">BorrowBay: </span>Booking B101, Eastern time</caption>
+            <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Booking</th><th scope="col" role="columnheader">Instrument</th><th scope="col" role="columnheader">Date</th><th scope="col" role="columnheader">Start</th><th scope="col" role="columnheader">End</th><th scope="col" role="columnheader">Status</th></tr></thead>
+            <tbody role="rowgroup">
+              <tr role="row"><th scope="row" role="rowheader" data-label="Booking"><span class="nowrap">B101</span></th><td role="cell" data-label="Instrument">Oscilloscope <span class="nowrap">(OSC-01)</span></td><td role="cell" data-label="Date">January&nbsp;15</td><td role="cell" data-label="Start">14:00</td><td role="cell" data-label="End">15:00</td><td role="cell" data-label="Status">Active</td></tr>
+            </tbody>
+          </table>
+        </li>
+        <li class="from-member"><span class="visually-hidden">You: </span>Look up B201.</li>
+        <li class="from-app">
+          <p><span class="visually-hidden">BorrowBay: </span>You have no booking with ID B201.</p>
+        </li>
+      </ol>
+    </div>
+
+    <form class="composer">
+      <label class="visually-hidden" for="message">Message</label>
+      <div class="composer-field">
+        <textarea id="message" rows="1" autocomplete="off" placeholder="Ask about equipment or manage a booking"></textarea>
+        <button class="send" type="button">Send</button>
+      </div>
+      <p class="demo-note">Sample data. Today is January 14 on the demo clock.</p>
+    </form>
+  </main>
+</body>
+</html>

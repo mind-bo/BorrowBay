@@ -1,0 +1,313 @@
+{
+  "schema_version": 1,
+  "diagram_type": "erd",
+  "meta": {
+    "title": "BorrowBay domain entities",
+    "locale": "en",
+    "output": "06-erd.html",
+    "quality_profile": "showcase",
+    "legend": {
+      "entries": {
+        "pk": {
+          "label": "Primary"
+        },
+        "fk": {
+          "label": "Foreign"
+        },
+        "uk": {
+          "label": "Unique pair"
+        }
+      }
+    }
+  },
+  "layout": {
+    "mode": "grid"
+  },
+  "entities": [
+    {
+      "id": "document",
+      "label": "Lab document",
+      "tag": "evidence",
+      "row": 0,
+      "col": 0,
+      "detail": "P1, P2, P3 and M1 are approved. Member note N1 is excluded.",
+      "attributes": [
+        {
+          "name": "Document ID",
+          "key": "pk"
+        },
+        {
+          "name": "Type"
+        },
+        {
+          "name": "Text"
+        },
+        {
+          "name": "Approval status"
+        }
+      ]
+    },
+    {
+      "id": "log",
+      "label": "Request log",
+      "tag": "evidence",
+      "row": 0,
+      "col": 1,
+      "detail": "One entry per turn.",
+      "attributes": [
+        {
+          "name": "Request ID",
+          "key": "pk"
+        },
+        {
+          "name": "Source IDs"
+        },
+        {
+          "name": "Proposed operation"
+        },
+        {
+          "name": "Decision"
+        },
+        {
+          "name": "Affected record IDs"
+        }
+      ]
+    },
+    {
+      "id": "member",
+      "label": "Member",
+      "tag": "schedule",
+      "row": 1,
+      "col": 0,
+      "attributes": [
+        {
+          "name": "Member ID",
+          "key": "pk"
+        },
+        {
+          "name": "Display name"
+        }
+      ]
+    },
+    {
+      "id": "booking",
+      "label": "Booking",
+      "tag": "schedule",
+      "row": 1,
+      "col": 1,
+      "emphasis": true,
+      "detail": "One member, one instrument, one hour. Equipment ID and start time are unique together while the status is Active.",
+      "attributes": [
+        {
+          "name": "Booking ID",
+          "key": "pk"
+        },
+        {
+          "name": "Member ID",
+          "key": "fk",
+          "references": "member.Member ID"
+        },
+        {
+          "name": "Equipment ID",
+          "key": [
+            "fk",
+            "uk"
+          ],
+          "references": "instrument.Equipment ID"
+        },
+        {
+          "name": "Start date and time",
+          "key": "uk"
+        },
+        {
+          "name": "End date and time"
+        },
+        {
+          "name": "Status"
+        }
+      ]
+    },
+    {
+      "id": "instrument",
+      "label": "Instrument",
+      "tag": "schedule",
+      "row": 1,
+      "col": 2,
+      "attributes": [
+        {
+          "name": "Equipment ID",
+          "key": "pk"
+        },
+        {
+          "name": "Name"
+        }
+      ]
+    },
+    {
+      "id": "session",
+      "label": "Session",
+      "tag": "temporary",
+      "row": 2,
+      "col": 0,
+      "detail": "A member switch clears the last instrument, date, slot and pending action.",
+      "attributes": [
+        {
+          "name": "Selected member"
+        },
+        {
+          "name": "Last instrument"
+        },
+        {
+          "name": "Date"
+        },
+        {
+          "name": "Slot"
+        },
+        {
+          "name": "Pending action ID"
+        }
+      ]
+    },
+    {
+      "id": "pending",
+      "label": "Pending action",
+      "tag": "temporary",
+      "row": 2,
+      "col": 1,
+      "detail": "Reserve uses equipment ID and slot. Cancel uses booking ID. The ID ties Confirm to one review card.",
+      "attributes": [
+        {
+          "name": "Pending action ID",
+          "key": "pk"
+        },
+        {
+          "name": "Action type"
+        },
+        {
+          "name": "Member ID"
+        },
+        {
+          "name": "Equipment ID"
+        },
+        {
+          "name": "Slot"
+        },
+        {
+          "name": "Booking ID"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "owns",
+      "from": "member",
+      "to": "booking",
+      "label": "owns",
+      "fromCardinality": "one",
+      "toCardinality": "many",
+      "toOptional": true
+    },
+    {
+      "id": "uses",
+      "from": "booking",
+      "to": "instrument",
+      "label": "uses",
+      "fromCardinality": "many",
+      "fromOptional": true,
+      "toCardinality": "one"
+    },
+    {
+      "id": "cites",
+      "from": "log",
+      "to": "document",
+      "label": "cites",
+      "fromCardinality": "many",
+      "fromOptional": true,
+      "toCardinality": "many",
+      "toOptional": true,
+      "identifying": false,
+      "variant": "dashed",
+      "detail": "Logical reference through Source IDs."
+    },
+    {
+      "id": "affects",
+      "from": "log",
+      "to": "booking",
+      "label": "affects",
+      "fromCardinality": "many",
+      "fromOptional": true,
+      "toCardinality": "many",
+      "toOptional": true,
+      "identifying": false,
+      "variant": "dashed",
+      "detail": "Logical reference through Affected record IDs."
+    },
+    {
+      "id": "selects",
+      "from": "session",
+      "to": "member",
+      "label": "selects",
+      "fromCardinality": "many",
+      "fromOptional": true,
+      "toCardinality": "one",
+      "identifying": false,
+      "variant": "dashed"
+    },
+    {
+      "id": "holds",
+      "from": "session",
+      "to": "pending",
+      "label": "holds",
+      "fromCardinality": "one",
+      "toCardinality": "one",
+      "toOptional": true,
+      "identifying": false,
+      "variant": "dashed",
+      "detail": "At most one pending action per session."
+    },
+    {
+      "id": "cancels",
+      "from": "pending",
+      "to": "booking",
+      "label": "cancel target",
+      "fromCardinality": "many",
+      "fromOptional": true,
+      "toCardinality": "one",
+      "toOptional": true,
+      "identifying": false,
+      "variant": "dashed"
+    },
+    {
+      "id": "reserves",
+      "from": "pending",
+      "to": "instrument",
+      "label": "reserve target",
+      "fromCardinality": "many",
+      "fromOptional": true,
+      "toCardinality": "one",
+      "toOptional": true,
+      "identifying": false,
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Solid and dashed links",
+      "items": [
+        "Solid links connect the three core entities from the domain model. Dashed links are logical references.",
+        "The cardinality of the dashed links is inferred from the text.",
+        "The implementation decisions file gives the SQL types and constraints."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "One active booking per slot",
+      "items": [
+        "Equipment ID and start time together are unique while the booking is Active. Cancelled bookings do not block the slot.",
+        "Every start is on the hour, from 08:00 to 17:00. Without this rule, 10:00 and 10:30 bookings could overlap."
+      ]
+    }
+  ]
+}

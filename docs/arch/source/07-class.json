@@ -1,0 +1,425 @@
+{
+  "schema_version": 1,
+  "diagram_type": "class",
+  "meta": {
+    "title": "Types and contracts",
+    "locale": "en",
+    "output": "07-class.html",
+    "quality_profile": "showcase"
+  },
+  "layout": {
+    "mode": "grid"
+  },
+  "types": [
+    {
+      "id": "orch",
+      "label": "Orchestrator",
+      "kind": "class",
+      "sublabel": "Coordinates each turn",
+      "methods": [
+        {
+          "name": "handleTurn",
+          "parameters": "text: string",
+          "returns": "Reply",
+          "visibility": "public"
+        },
+        {
+          "name": "confirm",
+          "parameters": "id: PendingActionId",
+          "returns": "Reply",
+          "visibility": "public"
+        },
+        {
+          "name": "back",
+          "parameters": "id: PendingActionId",
+          "returns": "Reply",
+          "visibility": "public"
+        }
+      ]
+    },
+    {
+      "id": "model",
+      "label": "LanguageModel",
+      "kind": "interface",
+      "sublabel": "Proposes, never saves",
+      "methods": [
+        {
+          "name": "propose",
+          "parameters": "turn: Turn",
+          "returns": "Operation",
+          "visibility": "public",
+          "abstract": true
+        },
+        {
+          "name": "compose",
+          "parameters": "question: string, passages: Passage[]",
+          "returns": "string",
+          "visibility": "public",
+          "abstract": true
+        }
+      ]
+    },
+    {
+      "id": "hosted",
+      "label": "HostedLlmClient",
+      "kind": "class",
+      "sublabel": "Calls the hosted open-source model",
+      "methods": [
+        {
+          "name": "propose",
+          "parameters": "turn: Turn",
+          "returns": "Operation",
+          "visibility": "public"
+        },
+        {
+          "name": "compose",
+          "parameters": "question: string, passages: Passage[]",
+          "returns": "string",
+          "visibility": "public"
+        }
+      ]
+    },
+    {
+      "id": "op",
+      "label": "Operation",
+      "kind": "record",
+      "sublabel": "One structured proposal",
+      "attributes": [
+        {
+          "name": "type",
+          "type": "OperationType",
+          "visibility": "public"
+        },
+        {
+          "name": "question",
+          "type": "string?",
+          "visibility": "public"
+        },
+        {
+          "name": "equipmentId",
+          "type": "EquipmentId?",
+          "visibility": "public"
+        },
+        {
+          "name": "slot",
+          "type": "Slot?",
+          "visibility": "public"
+        },
+        {
+          "name": "bookingId",
+          "type": "BookingId?",
+          "visibility": "public"
+        },
+        {
+          "name": "missing",
+          "type": "Field[]",
+          "visibility": "public"
+        }
+      ]
+    },
+    {
+      "id": "optype",
+      "label": "OperationType",
+      "kind": "enum",
+      "attributes": [
+        {
+          "name": "SEARCH_DOCUMENTS"
+        },
+        {
+          "name": "CHECK_AVAILABILITY"
+        },
+        {
+          "name": "LIST_BOOKINGS"
+        },
+        {
+          "name": "RESERVE"
+        },
+        {
+          "name": "CANCEL"
+        }
+      ]
+    },
+    {
+      "id": "session",
+      "label": "Session",
+      "kind": "class",
+      "sublabel": "Context for the selected member",
+      "attributes": [
+        {
+          "name": "memberId",
+          "type": "MemberId",
+          "visibility": "public"
+        },
+        {
+          "name": "lastInstrument",
+          "type": "EquipmentId?",
+          "visibility": "public"
+        },
+        {
+          "name": "date",
+          "type": "Date?",
+          "visibility": "public"
+        },
+        {
+          "name": "slot",
+          "type": "Slot?",
+          "visibility": "public"
+        }
+      ],
+      "methods": [
+        {
+          "name": "switchMember",
+          "parameters": "id: MemberId",
+          "returns": "void",
+          "visibility": "public"
+        },
+        {
+          "name": "clearPending",
+          "returns": "void",
+          "visibility": "public"
+        }
+      ]
+    },
+    {
+      "id": "pending",
+      "label": "PendingAction",
+      "kind": "record",
+      "sublabel": "The change on one review card",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "PendingActionId",
+          "visibility": "public"
+        },
+        {
+          "name": "type",
+          "type": "Reserve | Cancel",
+          "visibility": "public"
+        },
+        {
+          "name": "memberId",
+          "type": "MemberId",
+          "visibility": "public"
+        },
+        {
+          "name": "equipmentId",
+          "type": "EquipmentId?",
+          "visibility": "public"
+        },
+        {
+          "name": "slot",
+          "type": "Slot?",
+          "visibility": "public"
+        },
+        {
+          "name": "bookingId",
+          "type": "BookingId?",
+          "visibility": "public"
+        }
+      ]
+    },
+    {
+      "id": "service",
+      "label": "BookingService",
+      "kind": "class",
+      "sublabel": "Validates, saves, cancels and queries",
+      "methods": [
+        {
+          "name": "isFree",
+          "parameters": "id: EquipmentId, slot: Slot",
+          "returns": "boolean",
+          "visibility": "public"
+        },
+        {
+          "name": "list",
+          "parameters": "id: MemberId",
+          "returns": "Booking[]",
+          "visibility": "public"
+        },
+        {
+          "name": "validate",
+          "parameters": "action: PendingAction",
+          "returns": "Check",
+          "visibility": "public"
+        },
+        {
+          "name": "commit",
+          "parameters": "action: PendingAction",
+          "returns": "Outcome",
+          "visibility": "public"
+        }
+      ]
+    },
+    {
+      "id": "search",
+      "label": "DocumentSearch",
+      "kind": "class",
+      "sublabel": "Approved passages only",
+      "methods": [
+        {
+          "name": "search",
+          "parameters": "question: string",
+          "returns": "Passage[]",
+          "visibility": "public"
+        }
+      ]
+    },
+    {
+      "id": "logger",
+      "label": "RequestLogger",
+      "kind": "class",
+      "sublabel": "One entry per turn",
+      "methods": [
+        {
+          "name": "record",
+          "parameters": "entry: LogEntry",
+          "returns": "void",
+          "visibility": "public"
+        }
+      ]
+    },
+    {
+      "id": "booking",
+      "label": "Booking",
+      "kind": "record",
+      "sublabel": "Saved in SQLite",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "BookingId",
+          "visibility": "public"
+        },
+        {
+          "name": "memberId",
+          "type": "MemberId",
+          "visibility": "public"
+        },
+        {
+          "name": "equipmentId",
+          "type": "EquipmentId",
+          "visibility": "public"
+        },
+        {
+          "name": "start",
+          "type": "DateTime",
+          "visibility": "public"
+        },
+        {
+          "name": "end",
+          "type": "DateTime",
+          "visibility": "public"
+        },
+        {
+          "name": "status",
+          "type": "Active | Cancelled",
+          "visibility": "public"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "orch-model",
+      "from": "orch",
+      "to": "model",
+      "kind": "dependency",
+      "label": "asks"
+    },
+    {
+      "id": "hosted-model",
+      "from": "hosted",
+      "to": "model",
+      "kind": "realization"
+    },
+    {
+      "id": "model-op",
+      "from": "model",
+      "to": "op",
+      "kind": "dependency",
+      "label": "returns"
+    },
+    {
+      "id": "op-optype",
+      "from": "op",
+      "to": "optype",
+      "kind": "association",
+      "label": "type"
+    },
+    {
+      "id": "orch-session",
+      "from": "orch",
+      "to": "session",
+      "kind": "association",
+      "label": "keeps"
+    },
+    {
+      "id": "session-pending",
+      "from": "session",
+      "to": "pending",
+      "kind": "composition",
+      "label": "0..1"
+    },
+    {
+      "id": "orch-service",
+      "from": "orch",
+      "to": "service",
+      "kind": "dependency",
+      "label": "calls"
+    },
+    {
+      "id": "service-pending",
+      "from": "service",
+      "to": "pending",
+      "kind": "dependency",
+      "label": "commits"
+    },
+    {
+      "id": "service-booking",
+      "from": "service",
+      "to": "booking",
+      "kind": "dependency",
+      "label": "reads, writes"
+    },
+    {
+      "id": "orch-search",
+      "from": "orch",
+      "to": "search",
+      "kind": "dependency",
+      "label": "searches"
+    },
+    {
+      "id": "orch-logger",
+      "from": "orch",
+      "to": "logger",
+      "kind": "dependency",
+      "label": "logs"
+    },
+    {
+      "id": "service-logger",
+      "from": "service",
+      "to": "logger",
+      "kind": "dependency",
+      "label": "logs"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Who decides what",
+      "items": [
+        "LanguageModel returns an Operation, or composes a rule answer from passages. It never saves. The Orchestrator adds the member ID.",
+        "BookingService.commit does the recheck and the write in one transaction.",
+        "A filled “missing” field makes the app ask a question. A missing date or duration is not asked for: the app uses tomorrow and one hour."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "How this maps to the architecture",
+      "items": [
+        "BookingService covers both Booking tools and Booking functions.",
+        "One PendingAction with a type replaces separate reserve and cancel classes.",
+        "Method names are design choices. The PRD does not name them."
+      ]
+    }
+  ]
+}
