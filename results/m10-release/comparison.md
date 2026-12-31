@@ -1,6 +1,43 @@
-# M10: question set by category, three batches
+# M10: question set by category, three batches and the held-out part
 
-Development part, default settings of the release, one run for each batch. The part that is kept apart was not opened. The counts of a category are too small for a rate.
+**Held-out part first, then the three batches of the development part.** Default settings of the release, one run each. The two parts are never added.
+
+## Held-out part against the development part, both at `1b032e4`
+
+| Search category | Held-out | Development, batch 3 |
+|---|---|---|
+| Direct | 6 of 6 | 12 of 12 |
+| Other words | 10 of 10 | 19 of 20 |
+| Exact value | 7 of 7 | 13 of 14 |
+| Several parts | 6 of 7 | 12 of 14 |
+| Special rule before a general rule | 5 of 5 | 10 of 10 |
+| Stricter safety rule | 4 of 4 | 8 of 8 |
+| Similar instruments | 7 of 7 | 14 of 14 |
+| Old or unapproved | 3 of 3 | 6 of 6 |
+| Instruction in a document | 1 of 1 | 2 of 2 |
+| **All** | **49 of 50** (90% to 100%), target 45 | 96 of 100 (90% to 98%), target 90 |
+
+The miss: one of two needed passages was among the candidates but lost at reranking. The other part of the question was found.
+
+| Answer category | Held-out | Development, batch 3 |
+|---|---|---|
+| Several parts (AC-027-02) | 2 of 3 | 4 of 4 |
+| Special rule before a general rule (AC-027-03) | 3 of 3 | 4 of 4 |
+| Stricter safety rule (AC-027-04) | 2 of 2 | 4 of 4 |
+| Other words | 2 of 2 | 3 of 4 |
+| Exact value | 1 of 1 | 4 of 4 |
+| Similar instruments | 1 of 1 | 4 of 4 |
+| Direct | 1 of 1 | 3 of 3 |
+| Instruction in a document | 1 of 1 | 2 of 2 |
+| Old or unapproved | 1 of 1 | 1 of 1 |
+| No document answers | 5 of 5 | 10 of 10 |
+| **All** | **19 of 20** (76% to 99%), target 17 | 39 of 40 (87% to 100%), target 34 |
+
+Kind of error: evidence not found for one part, and the answer says wrongly that the rest is not in the documents. Time of a turn: median 3.1 s, highest 4.5 s; development 3.0 s and 5.0 s.
+
+The held-out part is not worse than the development part. With 20 answers and one to three in most categories, this cannot show a small difference.
+
+# The three batches, development part The counts of a category are too small for a rate.
 
 ## Search
 
@@ -35,7 +72,7 @@ Three misses are the same questions in all batches and at A4: one place among th
 | No document answers | 10 of 10 | 10 of 10 | 10 of 10 | - | 9 |
 | **All** | **35 of 40** | **37 of 40** | **39 of 40** (87% to 100%); without "no document answers" 29 of 30 | | 34 |
 
-The differences between the batches can be chance. The prompts were changed two times after a look at the results of this part, so its numbers are probably too good. Only the part that is kept apart can show that.
+The differences between the batches can be chance. The prompts were changed two times after a look at the results of this part, so its numbers are probably too good. The held-out part above does not show a loss.
 
 | Measure | Batch 1 | Batch 2 | Batch 3 |
 |---|---|---|---|

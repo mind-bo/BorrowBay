@@ -1,6 +1,6 @@
 # Status of all milestones
 
-Index of the proof. The coordinator updates a line in the same commit as the results of the milestone. M0, A1, M1a, M1b, M2, M3, M4, M5, M6, M7, A2, A3, A4, A5, M8 and M9 are accepted.
+Index of the proof. The coordinator updates a line in the same commit as the results of the milestone. M0, A1, M1a, M1b, M2, M3, M4, M5, M6, M7, A2, A3, A4, A5, M8, M9 and M10 are accepted. The release is `v1.0-baseline` at `1b032e4`.
 
 | Milestone | Branch | State | Commit checked | Accepted on, tag | Verdicts: reviewer, evaluator | Criteria passed | Summary |
 |---|---|---|---|---|---|---|---|
@@ -20,7 +20,7 @@ Index of the proof. The coordinator updates a line in the same commit as the res
 | [A5](../docs/roadmap/A5.md) | `a5-answer-evidence` | accepted | `27a104a` | `a5-accepted` | PASS, PASS | 6 of 6 | [summary](a5-answer-evidence/summary.md), [report](a5-answer-evidence/report.md) |
 | [M8](../docs/roadmap/M8.md) | `m8-conversation` | accepted | `77d20a5` | `m8-accepted` | PASS, PASS | 76 of 76 | [summary](m8-conversation/summary.md) |
 | [M9](../docs/roadmap/M9.md) | `m9-demo-control-and-log` | accepted | `50ffb42` | `m9-accepted` | PASS, PASS | 59 of 59 | [summary](m9-demo-control-and-log/summary.md) |
-| [M10](../docs/roadmap/M10.md) | `m10-release` | building | - | - | - | none close here | - |
+| [M10](../docs/roadmap/M10.md) | `m10-release` | accepted | `1b032e4` | `m10-accepted`, `v1.0-baseline` | PASS, PASS | 306 of 306 | [summary](m10-release/summary.md) |
 
 **States:** not started, building, in review, waiting for the user, accepted.
 

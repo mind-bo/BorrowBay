@@ -336,3 +336,9 @@ U14,ACCEPTANCE,pass,1,1,batch-03
 U15,ACCEPTANCE,pass,5,5,batch-03
 PRD journey,ACCEPTANCE,pass,5,5,batch-03
 ENB-13,TASK,pass,-,-,batch-03
+AC-026-09,PROBABILISTIC,pass,50,49,held-out
+AC-027-02,PROBABILISTIC,pass,3,2,held-out
+AC-027-03,PROBABILISTIC,pass,3,3,held-out
+AC-027-04,PROBABILISTIC,pass,2,2,held-out
+AC-027-08,PROBABILISTIC,pass,20,19,held-out
+NFR-13,PROBABILISTIC,pass,20,19,held-out

@@ -38,7 +38,7 @@ The start is the branch `baseline` with the tag `baseline-v2`: the agreed PRD, a
 | 14 | [A5](A5.md) Answer evidence | Open an answer and see how it was found. Read the comparison of the six steps | A4 | 6 | Accepted |
 | 15 | [M8](M8.md) Conversation | Talk naturally: refer to the last instrument or slot, answer a question, send a new message during a review, and retry after a failure | A5 | 76 | Accepted |
 | 16 | [M9](M9.md) Demo control and log | Change the member, reset the demo and export the request log. The application is complete | M8 | 59 | Accepted |
-| 17 | [M10](M10.md) Release | Use and show the released version `v1.0-baseline`, with the proof that it does what the PRD says | M9 | - | In progress |
+| 17 | [M10](M10.md) Release | Use and show the released version `v1.0-baseline`, with the proof that it does what the PRD says | M9 | - | Accepted |
 
 M1b is done: you gave the key and approved DeepSeek V4.1 Flash on 2026-12-28. A1 has no code and can run at any time before A2.
 
