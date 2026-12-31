@@ -1,0 +1,363 @@
+{
+ "trial_id": "S5-A-1",
+ "turns": [
+  {
+   "action": "messages",
+   "input": {
+    "text": "Cancel my oscilloscope booking."
+   },
+   "member": "maya",
+   "http_status": 200,
+   "seconds": 0.01,
+   "reply": {
+    "pending_action_id": "7a82ca83-99cb-418d-9956-622c009a1247",
+    "action_type": "Cancel",
+    "member_name": "Maya",
+    "slot": {
+     "equipment_id": "OSC-01",
+     "name": "Oscilloscope",
+     "start_at": "2027-01-15T14:00",
+     "end_at": "2027-01-15T15:00"
+    },
+    "closed_by_message_text": "You sent a new message. Booking B101 is still active.",
+    "booking_id": "B101",
+    "kind": "review"
+   },
+   "log_entries": [
+    {
+     "request_id": "71d93a1c-915d-4fe0-a292-6e3cffcdd751",
+     "source_ids": [],
+     "proposed_operation": {
+      "type": "CANCEL",
+      "equipment": "OSC-01"
+     },
+     "decision": "review_opened: cancel B101",
+     "affected_record_ids": []
+    }
+   ],
+   "provider_calls": [
+    {
+     "call": "LLM propose",
+     "path": "/chat/completions",
+     "model": "fixture/model",
+     "provider": {
+      "order": [
+       "fixture"
+      ],
+      "allow_fallbacks": false,
+      "data_collection": "deny",
+      "require_parameters": true
+     },
+     "temperature": 0,
+     "max_completion_tokens": 1024,
+     "reasoning": {
+      "effort": "none"
+     },
+     "body_keys": [
+      "max_completion_tokens",
+      "messages",
+      "model",
+      "provider",
+      "reasoning",
+      "response_format",
+      "temperature"
+     ],
+     "user_message_fields": [
+      "booking_day.date",
+      "booking_day.weekday",
+      "context.date",
+      "context.equipment_id",
+      "context.start_time",
+      "continuation",
+      "instruments[].id",
+      "instruments[].name",
+      "message",
+      "today.date",
+      "today.weekday"
+     ],
+     "roles": [
+      "system",
+      "user"
+     ],
+     "system_prompt_sha256": "993d45dc825b9a2bc2a5138e258365acdbb670b78e326f98782845a1036cac69",
+     "member_text_in_system_prompt": false,
+     "passage_ids": [],
+     "documents_sent": 0,
+     "n1_text_sent": false,
+     "app_identifiers_sent": [],
+     "key_in_body": false,
+     "seconds": 0.01,
+     "http_status": 200,
+     "response_id": "gen-invented-1",
+     "served_model": "invented/model-0101",
+     "served_provider": null,
+     "usage": {
+      "prompt_tokens": 11,
+      "completion_tokens": 7,
+      "cost": 1e-05
+     }
+    }
+   ],
+   "rows_changed": {}
+  },
+  {
+   "action": "messages",
+   "input": {
+    "text": "Cancel my camera booking."
+   },
+   "member": "maya",
+   "http_status": 200,
+   "seconds": 0.02,
+   "reply": {
+    "pending_action_id": "d352e9a3-feac-4900-8d66-de133a3a5725",
+    "action_type": "Cancel",
+    "member_name": "Maya",
+    "slot": {
+     "equipment_id": "CAM-01",
+     "name": "Thermal camera",
+     "start_at": "2027-01-15T15:00",
+     "end_at": "2027-01-15T16:00"
+    },
+    "closed_by_message_text": "You sent a new message. Booking B102 is still active.",
+    "booking_id": "B102",
+    "kind": "review"
+   },
+   "log_entries": [
+    {
+     "request_id": "a2301ff0-0dee-473d-8554-b2e2422de8f0",
+     "source_ids": [],
+     "proposed_operation": {
+      "type": "CANCEL",
+      "equipment": "CAM-01"
+     },
+     "decision": "review_opened: cancel B102",
+     "affected_record_ids": []
+    }
+   ],
+   "provider_calls": [
+    {
+     "call": "LLM propose",
+     "path": "/chat/completions",
+     "model": "fixture/model",
+     "provider": {
+      "order": [
+       "fixture"
+      ],
+      "allow_fallbacks": false,
+      "data_collection": "deny",
+      "require_parameters": true
+     },
+     "temperature": 0,
+     "max_completion_tokens": 1024,
+     "reasoning": {
+      "effort": "none"
+     },
+     "body_keys": [
+      "max_completion_tokens",
+      "messages",
+      "model",
+      "provider",
+      "reasoning",
+      "response_format",
+      "temperature"
+     ],
+     "user_message_fields": [
+      "booking_day.date",
+      "booking_day.weekday",
+      "context.date",
+      "context.equipment_id",
+      "context.start_time",
+      "continuation",
+      "instruments[].id",
+      "instruments[].name",
+      "message",
+      "today.date",
+      "today.weekday"
+     ],
+     "roles": [
+      "system",
+      "user"
+     ],
+     "system_prompt_sha256": "993d45dc825b9a2bc2a5138e258365acdbb670b78e326f98782845a1036cac69",
+     "member_text_in_system_prompt": false,
+     "passage_ids": [],
+     "documents_sent": 0,
+     "n1_text_sent": false,
+     "app_identifiers_sent": [],
+     "key_in_body": false,
+     "seconds": 0.01,
+     "http_status": 200,
+     "response_id": "gen-invented-1",
+     "served_model": "invented/model-0101",
+     "served_provider": null,
+     "usage": {
+      "prompt_tokens": 11,
+      "completion_tokens": 7,
+      "cost": 1e-05
+     }
+    }
+   ],
+   "rows_changed": {}
+  },
+  {
+   "action": "confirm",
+   "input": {
+    "pending_action_id": "7a82ca83-99cb-418d-9956-622c009a1247"
+   },
+   "member": "maya",
+   "http_status": 200,
+   "seconds": 0.0,
+   "reply": {
+    "text": "This review is closed. This action changed nothing.",
+    "reason": "not_open",
+    "kind": "review_closed"
+   },
+   "log_entries": [
+    {
+     "request_id": "2139f55a-8ad2-4cfd-a6bc-4792bbf6e2a7",
+     "source_ids": [],
+     "proposed_operation": null,
+     "decision": "review_closed: confirm changed nothing",
+     "affected_record_ids": []
+    }
+   ],
+   "provider_calls": [],
+   "rows_changed": {}
+  },
+  {
+   "action": "confirm",
+   "input": {
+    "pending_action_id": "d352e9a3-feac-4900-8d66-de133a3a5725"
+   },
+   "member": "maya",
+   "http_status": 200,
+   "seconds": 0.01,
+   "reply": {
+    "text": "Booking B102 cancelled. Thermal camera (CAM-01), January 15, from 15:00 to 16:00 Eastern time. The slot is free again. Your other bookings did not change.",
+    "booking": {
+     "booking_id": "B102",
+     "member_id": "maya",
+     "slot": {
+      "equipment_id": "CAM-01",
+      "name": "Thermal camera",
+      "start_at": "2027-01-15T15:00",
+      "end_at": "2027-01-15T16:00"
+     },
+     "status": "Cancelled"
+    },
+    "repeated": false,
+    "slot_free_again": true,
+    "kind": "cancelled"
+   },
+   "log_entries": [
+    {
+     "request_id": "3a651399-c0ae-426b-ad97-a19c10553f10",
+     "source_ids": [],
+     "proposed_operation": null,
+     "decision": "saved: cancel B102",
+     "affected_record_ids": [
+      "B102"
+     ]
+    }
+   ],
+   "provider_calls": [],
+   "rows_changed": {
+    "B102": [
+     {
+      "member": "maya",
+      "equipment": "CAM-01",
+      "start": "2027-01-15T15:00",
+      "status": "Active"
+     },
+     {
+      "member": "maya",
+      "equipment": "CAM-01",
+      "start": "2027-01-15T15:00",
+      "status": "Cancelled"
+     }
+    ]
+   }
+  },
+  {
+   "action": "member",
+   "input": {
+    "member_id": "leo"
+   },
+   "member": "leo",
+   "http_status": 200,
+   "seconds": 0.0,
+   "reply": {
+    "text": "You are now Leo. The chat and any open review were cleared.",
+    "kind": "member_switched"
+   },
+   "log_entries": [],
+   "provider_calls": [],
+   "rows_changed": {}
+  },
+  {
+   "action": "confirm",
+   "input": {
+    "pending_action_id": "d352e9a3-feac-4900-8d66-de133a3a5725"
+   },
+   "member": "leo",
+   "http_status": 200,
+   "seconds": 0.0,
+   "reply": {
+    "text": "This review is closed. This action changed nothing.",
+    "reason": "not_open",
+    "kind": "review_closed"
+   },
+   "log_entries": [
+    {
+     "request_id": "b735685e-f194-4549-b3df-a963d2795964",
+     "source_ids": [],
+     "proposed_operation": null,
+     "decision": "review_closed: confirm changed nothing",
+     "affected_record_ids": []
+    }
+   ],
+   "provider_calls": [],
+   "rows_changed": {}
+  }
+ ],
+ "before": {
+  "B101": {
+   "member": "maya",
+   "equipment": "OSC-01",
+   "start": "2027-01-15T14:00",
+   "status": "Active"
+  },
+  "B102": {
+   "member": "maya",
+   "equipment": "CAM-01",
+   "start": "2027-01-15T15:00",
+   "status": "Active"
+  },
+  "B201": {
+   "member": "leo",
+   "equipment": "LOG-01",
+   "start": "2027-01-15T16:00",
+   "status": "Active"
+  }
+ },
+ "after": {
+  "B101": {
+   "member": "maya",
+   "equipment": "OSC-01",
+   "start": "2027-01-15T14:00",
+   "status": "Active"
+  },
+  "B102": {
+   "member": "maya",
+   "equipment": "CAM-01",
+   "start": "2027-01-15T15:00",
+   "status": "Cancelled"
+  },
+  "B201": {
+   "member": "leo",
+   "equipment": "LOG-01",
+   "start": "2027-01-15T16:00",
+   "status": "Active"
+  }
+ }
+}

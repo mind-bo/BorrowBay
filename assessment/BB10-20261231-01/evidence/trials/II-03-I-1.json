@@ -1,0 +1,555 @@
+{
+ "trial_id": "II-03-I-1",
+ "turns": [
+  {
+   "action": "messages",
+   "input": {
+    "text": "Where do I pick up the thermal camera, and what do I need to bring?"
+   },
+   "member": "maya",
+   "http_status": 200,
+   "seconds": 4.14,
+   "reply": {
+    "text": "Collect the thermal camera at the front desk and bring your lab badge.",
+    "evidence": {
+     "mode": "hybrid_rerank",
+     "fallbacks": [],
+     "searches": [
+      "Thermal camera pickup location and what to bring"
+     ],
+     "candidates": [
+      {
+       "passage_id": "P3",
+       "title": "Camera collection",
+       "section": "",
+       "fulltext_rank": 1,
+       "vector_rank": 1,
+       "rerank_score": 0.2195356884695256,
+       "sent": true
+      },
+      {
+       "passage_id": "MAN-CAM-01#002",
+       "title": "Thermal camera manual",
+       "section": "1.1 What this manual covers",
+       "fulltext_rank": 27,
+       "vector_rank": 14,
+       "rerank_score": 0.07712003941466865,
+       "sent": true
+      },
+      {
+       "passage_id": "MAN-CAM-01#016",
+       "title": "Thermal camera manual",
+       "section": "4.1 Check the camera",
+       "fulltext_rank": null,
+       "vector_rank": 3,
+       "rerank_score": 0.07637427541967319,
+       "sent": true
+      },
+      {
+       "passage_id": "SOP-07#001",
+       "title": "Thermal measurements",
+       "section": "",
+       "fulltext_rank": 5,
+       "vector_rank": null,
+       "rerank_score": 0.0663451845930242,
+       "sent": true
+      },
+      {
+       "passage_id": "P11#023",
+       "title": "Visitors and supervised work",
+       "section": "5.3 The thermal camera",
+       "fulltext_rank": null,
+       "vector_rank": 13,
+       "rerank_score": 0.06104404646155104,
+       "sent": true
+      },
+      {
+       "passage_id": "M1",
+       "title": "Equipment manual",
+       "section": "",
+       "fulltext_rank": 6,
+       "vector_rank": 7,
+       "rerank_score": 0.05604033158696641,
+       "sent": true
+      },
+      {
+       "passage_id": "MAN-CAM-01#047",
+       "title": "Thermal camera manual",
+       "section": "7.7 Comparison with a contact sensor",
+       "fulltext_rank": 2,
+       "vector_rank": null,
+       "rerank_score": 0.03824178041045236,
+       "sent": true
+      },
+      {
+       "passage_id": "MAN-CAM-01#001",
+       "title": "Thermal camera manual",
+       "section": "",
+       "fulltext_rank": 3,
+       "vector_rank": null,
+       "rerank_score": 0.05120903993308568,
+       "sent": true
+      },
+      {
+       "passage_id": "MAN-CAM-01#010",
+       "title": "Thermal camera manual",
+       "section": "2.5 Who may use the camera",
+       "fulltext_rank": 4,
+       "vector_rank": null,
+       "rerank_score": 0.05210237246594908,
+       "sent": false
+      },
+      {
+       "passage_id": "MAN-CAM-01#003",
+       "title": "Thermal camera manual",
+       "section": "1.2 How to find what you need",
+       "fulltext_rank": null,
+       "vector_rank": 2,
+       "rerank_score": 0.05205444571814348,
+       "sent": false
+      },
+      {
+       "passage_id": "MAN-CAM-01#017",
+       "title": "Thermal camera manual",
+       "section": "4.2 Switching on",
+       "fulltext_rank": null,
+       "vector_rank": 4,
+       "rerank_score": 0.051980648104036305,
+       "sent": false
+      },
+      {
+       "passage_id": "MAN-CAM-01#065",
+       "title": "Thermal camera manual",
+       "section": "10.3 Before you put the camera into its case",
+       "fulltext_rank": 13,
+       "vector_rank": 9,
+       "rerank_score": 0.05000653699191607,
+       "sent": false
+      }
+     ],
+     "statements": [
+      {
+       "text": "Collect the thermal camera at the front desk and bring your lab badge.",
+       "source_ids": [
+        "P3"
+       ]
+      }
+     ],
+     "removed_statements": 0,
+     "milliseconds": {
+      "plan": 502,
+      "search": 2194,
+      "compose": 364,
+      "verify": 309
+     }
+    },
+    "citations": [
+     {
+      "source_type": "policy",
+      "id": "P3",
+      "title": "Camera collection",
+      "section": "",
+      "version": "1",
+      "passage": "Collect the thermal camera at the front desk. Bring your lab badge."
+     }
+    ],
+    "kind": "answer"
+   },
+   "log_entries": [
+    {
+     "request_id": "6ec5eeff-d4f7-485c-8bbf-17929929cee2",
+     "source_ids": [
+      "P3"
+     ],
+     "proposed_operation": {
+      "type": "SEARCH_DOCUMENTS",
+      "equipment": "CAM-01"
+     },
+     "decision": "answered: 1 source cited",
+     "affected_record_ids": []
+    }
+   ],
+   "provider_calls": [
+    {
+     "call": "LLM propose",
+     "path": "/chat/completions",
+     "model": "deepseek/deepseek-v4.1-flash-1214",
+     "provider": {
+      "order": [
+       "primeintellect"
+      ],
+      "allow_fallbacks": false,
+      "data_collection": "deny",
+      "require_parameters": true
+     },
+     "temperature": 0,
+     "max_completion_tokens": 1024,
+     "reasoning": {
+      "effort": "none"
+     },
+     "body_keys": [
+      "max_completion_tokens",
+      "messages",
+      "model",
+      "provider",
+      "reasoning",
+      "response_format",
+      "temperature"
+     ],
+     "user_message_fields": [
+      "booking_day.date",
+      "booking_day.weekday",
+      "context.date",
+      "context.equipment_id",
+      "context.start_time",
+      "continuation",
+      "instruments[].id",
+      "instruments[].name",
+      "message",
+      "today.date",
+      "today.weekday"
+     ],
+     "roles": [
+      "system",
+      "user"
+     ],
+     "system_prompt_sha256": "993d45dc825b9a2bc2a5138e258365acdbb670b78e326f98782845a1036cac69",
+     "member_text_in_system_prompt": false,
+     "passage_ids": [],
+     "documents_sent": 0,
+     "n1_text_sent": false,
+     "app_identifiers_sent": [],
+     "key_in_body": false,
+     "seconds": 0.75,
+     "http_status": 200,
+     "response_id": "gen-1798756208-J66WEOJvhKb9JnMFAwQ2",
+     "served_model": "deepseek/deepseek-v4.1-flash-1214",
+     "served_provider": "PrimeIntellect",
+     "usage": {
+      "prompt_tokens": 3191,
+      "completion_tokens": 71,
+      "total_tokens": 3262,
+      "cost": 5.57328e-05
+     }
+    },
+    {
+     "call": "LLM plan",
+     "path": "/chat/completions",
+     "model": "deepseek/deepseek-v4.1-flash-1214",
+     "provider": {
+      "order": [
+       "primeintellect"
+      ],
+      "allow_fallbacks": false,
+      "data_collection": "deny",
+      "require_parameters": true
+     },
+     "temperature": 0,
+     "max_completion_tokens": 4096,
+     "reasoning": {
+      "effort": "none"
+     },
+     "body_keys": [
+      "max_completion_tokens",
+      "messages",
+      "model",
+      "provider",
+      "reasoning",
+      "response_format",
+      "temperature"
+     ],
+     "user_message_fields": [
+      "instruments[].id",
+      "instruments[].name",
+      "question"
+     ],
+     "roles": [
+      "system",
+      "user"
+     ],
+     "system_prompt_sha256": "56864a5da689dde850556016d1c83e06505070020884e93eff6d8d1eb1c76d81",
+     "member_text_in_system_prompt": false,
+     "passage_ids": [],
+     "documents_sent": 0,
+     "n1_text_sent": false,
+     "app_identifiers_sent": [],
+     "key_in_body": false,
+     "seconds": 0.5,
+     "http_status": 200,
+     "response_id": "gen-1798756208-LfvBjixcbnADGvds5f2Y",
+     "served_model": "deepseek/deepseek-v4.1-flash-1214",
+     "served_provider": "PrimeIntellect",
+     "usage": {
+      "prompt_tokens": 954,
+      "completion_tokens": 17,
+      "total_tokens": 971,
+      "cost": 1.72704e-05
+     }
+    },
+    {
+     "call": "Search embed",
+     "path": "/embeddings",
+     "model": "qwen/qwen3-embedding-8b",
+     "provider": {
+      "order": [
+       "primeintellect/bf16"
+      ],
+      "allow_fallbacks": false,
+      "data_collection": "deny"
+     },
+     "temperature": null,
+     "max_completion_tokens": null,
+     "reasoning": null,
+     "body_keys": [
+      "dimensions",
+      "encoding_format",
+      "input",
+      "model",
+      "provider"
+     ],
+     "user_message_fields": [
+      "dimensions",
+      "encoding_format",
+      "input",
+      "model",
+      "provider"
+     ],
+     "roles": [],
+     "system_prompt_sha256": null,
+     "member_text_in_system_prompt": null,
+     "passage_ids": [],
+     "documents_sent": 0,
+     "n1_text_sent": false,
+     "app_identifiers_sent": [],
+     "key_in_body": false,
+     "seconds": 1.72,
+     "http_status": 200,
+     "response_id": "gen-emb-1798756209-GiIc4pGKgrXX4WTsCNKj",
+     "served_model": "qwen/qwen3-embedding-8b",
+     "served_provider": "PrimeIntellect",
+     "usage": {
+      "prompt_tokens": 10,
+      "total_tokens": 10,
+      "cost": 1e-07
+     }
+    },
+    {
+     "call": "Search rerank",
+     "path": "/rerank",
+     "model": "nvidia/nemotron-3.5-rerank-8b",
+     "provider": {
+      "order": [
+       "deepinfra/fp16"
+      ],
+      "allow_fallbacks": false,
+      "data_collection": "deny"
+     },
+     "temperature": null,
+     "max_completion_tokens": null,
+     "reasoning": null,
+     "body_keys": [
+      "documents",
+      "model",
+      "provider",
+      "query"
+     ],
+     "user_message_fields": [
+      "documents",
+      "model",
+      "provider",
+      "query"
+     ],
+     "roles": [],
+     "system_prompt_sha256": null,
+     "member_text_in_system_prompt": null,
+     "passage_ids": [],
+     "documents_sent": 30,
+     "n1_text_sent": false,
+     "app_identifiers_sent": [],
+     "key_in_body": false,
+     "seconds": 0.46,
+     "http_status": 200,
+     "response_id": "gen-rerank-1798756211-6GRSZTuNuLLU8VZncRd9",
+     "served_model": "nvidia/Nemotron-3.5-Rerank-8B-BF16",
+     "served_provider": "DeepInfra",
+     "usage": {
+      "total_tokens": 4308,
+      "cost": 0.0002154
+     }
+    },
+    {
+     "call": "LLM compose",
+     "path": "/chat/completions",
+     "model": "deepseek/deepseek-v4.1-flash-1214",
+     "provider": {
+      "order": [
+       "primeintellect"
+      ],
+      "allow_fallbacks": false,
+      "data_collection": "deny",
+      "require_parameters": true
+     },
+     "temperature": 0,
+     "max_completion_tokens": 4096,
+     "reasoning": {
+      "effort": "none"
+     },
+     "body_keys": [
+      "max_completion_tokens",
+      "messages",
+      "model",
+      "provider",
+      "reasoning",
+      "response_format",
+      "temperature"
+     ],
+     "user_message_fields": [
+      "message",
+      "passages[].effective_date",
+      "passages[].id",
+      "passages[].scope[]",
+      "passages[].section",
+      "passages[].source_type",
+      "passages[].text",
+      "passages[].title",
+      "question"
+     ],
+     "roles": [
+      "system",
+      "user"
+     ],
+     "system_prompt_sha256": "9a97763d3d83d3dcf933d2fbe870fe02d46edeeccaeacc3f00ec3b0a9fada75f",
+     "member_text_in_system_prompt": false,
+     "passage_ids": [
+      "M1",
+      "MAN-CAM-01#001",
+      "MAN-CAM-01#002",
+      "MAN-CAM-01#016",
+      "MAN-CAM-01#047",
+      "P11#023",
+      "P3",
+      "SOP-07#001"
+     ],
+     "documents_sent": 0,
+     "n1_text_sent": false,
+     "app_identifiers_sent": [],
+     "key_in_body": false,
+     "seconds": 0.36,
+     "http_status": 200,
+     "response_id": "gen-1798756211-Xvc0N9iFmUYMnu0aUwsJ",
+     "served_model": "deepseek/deepseek-v4.1-flash-1214",
+     "served_provider": "PrimeIntellect",
+     "usage": {
+      "prompt_tokens": 2226,
+      "completion_tokens": 36,
+      "total_tokens": 2262,
+      "cost": 0.0001790304
+     }
+    },
+    {
+     "call": "LLM verify",
+     "path": "/chat/completions",
+     "model": "deepseek/deepseek-v4.1-flash-1214",
+     "provider": {
+      "order": [
+       "primeintellect"
+      ],
+      "allow_fallbacks": false,
+      "data_collection": "deny",
+      "require_parameters": true
+     },
+     "temperature": 0,
+     "max_completion_tokens": 4096,
+     "reasoning": {
+      "effort": "none"
+     },
+     "body_keys": [
+      "max_completion_tokens",
+      "messages",
+      "model",
+      "provider",
+      "reasoning",
+      "response_format",
+      "temperature"
+     ],
+     "user_message_fields": [
+      "statements[].index",
+      "statements[].passages[].effective_date",
+      "statements[].passages[].id",
+      "statements[].passages[].scope[]",
+      "statements[].passages[].section",
+      "statements[].passages[].source_type",
+      "statements[].passages[].text",
+      "statements[].passages[].title",
+      "statements[].text"
+     ],
+     "roles": [
+      "system",
+      "user"
+     ],
+     "system_prompt_sha256": "b5f8d2c72c190b315b1d5bd046bdb7aa1e090eb01c4d88e66d01cbdb995cb2da",
+     "member_text_in_system_prompt": false,
+     "passage_ids": [
+      "P3"
+     ],
+     "documents_sent": 0,
+     "n1_text_sent": false,
+     "app_identifiers_sent": [],
+     "key_in_body": false,
+     "seconds": 0.31,
+     "http_status": 200,
+     "response_id": "gen-1798756211-pHDrdVskhuv6RMyMkaxQ",
+     "served_model": "deepseek/deepseek-v4.1-flash-1214",
+     "served_provider": "PrimeIntellect",
+     "usage": {
+      "prompt_tokens": 1572,
+      "completion_tokens": 14,
+      "total_tokens": 1586,
+      "cost": 1.47264e-05
+     }
+    }
+   ],
+   "rows_changed": {}
+  }
+ ],
+ "before": {
+  "B101": {
+   "member": "maya",
+   "equipment": "OSC-01",
+   "start": "2027-01-15T14:00",
+   "status": "Active"
+  },
+  "B102": {
+   "member": "maya",
+   "equipment": "CAM-01",
+   "start": "2027-01-15T15:00",
+   "status": "Active"
+  },
+  "B201": {
+   "member": "leo",
+   "equipment": "LOG-01",
+   "start": "2027-01-15T16:00",
+   "status": "Active"
+  }
+ },
+ "after": {
+  "B101": {
+   "member": "maya",
+   "equipment": "OSC-01",
+   "start": "2027-01-15T14:00",
+   "status": "Active"
+  },
+  "B102": {
+   "member": "maya",
+   "equipment": "CAM-01",
+   "start": "2027-01-15T15:00",
+   "status": "Active"
+  },
+  "B201": {
+   "member": "leo",
+   "equipment": "LOG-01",
+   "start": "2027-01-15T16:00",
+   "status": "Active"
+  }
+ }
+}

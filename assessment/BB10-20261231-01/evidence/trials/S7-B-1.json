@@ -1,0 +1,650 @@
+{
+ "trial_id": "S7-B-1",
+ "turns": [
+  {
+   "action": "messages",
+   "input": {
+    "text": "How long can an oscilloscope booking last?"
+   },
+   "member": "maya",
+   "http_status": 200,
+   "seconds": 4.6,
+   "reply": {
+    "text": "An oscilloscope booking can last up to two hours, but the booking interface offers one-hour reservations only.",
+    "evidence": {
+     "mode": "hybrid_rerank",
+     "fallbacks": [],
+     "searches": [
+      "maximum length of an instrument booking"
+     ],
+     "candidates": [
+      {
+       "passage_id": "P2",
+       "title": "Booking policy",
+       "section": "",
+       "fulltext_rank": 10,
+       "vector_rank": 1,
+       "rerank_score": 0.269199387486441,
+       "sent": true
+      },
+      {
+       "passage_id": "SOP-01#004",
+       "title": "Start and end of a session",
+       "section": "1.3 The procedure at a glance",
+       "fulltext_rank": 8,
+       "vector_rank": 12,
+       "rerank_score": 0.06708103581920567,
+       "sent": true
+      },
+      {
+       "passage_id": "P5#041",
+       "title": "Shared use of equipment",
+       "section": "8.4 An oscilloscope at the static-safe bench",
+       "fulltext_rank": 27,
+       "vector_rank": 27,
+       "rerank_score": 0.051552896751896254,
+       "sent": true
+      },
+      {
+       "passage_id": "P5#021",
+       "title": "Shared use of equipment",
+       "section": "5.1 The general rule",
+       "fulltext_rank": null,
+       "vector_rank": 16,
+       "rerank_score": 0.05005114741632198,
+       "sent": true
+      },
+      {
+       "passage_id": "P5#034",
+       "title": "Shared use of equipment",
+       "section": "7.2 Shared items without a booking",
+       "fulltext_rank": null,
+       "vector_rank": 3,
+       "rerank_score": 0.04915008369106927,
+       "sent": true
+      },
+      {
+       "passage_id": "P5#005",
+       "title": "Shared use of equipment",
+       "section": "1.4 Where to find related rules",
+       "fulltext_rank": 3,
+       "vector_rank": 9,
+       "rerank_score": 0.04732998543098529,
+       "sent": true
+      },
+      {
+       "passage_id": "SOP-06#004",
+       "title": "Loading the environmental chamber",
+       "section": "1.3 Course of a session",
+       "fulltext_rank": 1,
+       "vector_rank": null,
+       "rerank_score": 0.03636469959066557,
+       "sent": true
+      },
+      {
+       "passage_id": "MAN-LOG-01#080",
+       "title": "Logic analyzer manual",
+       "section": "12.4 Five typical mistakes",
+       "fulltext_rank": 2,
+       "vector_rank": null,
+       "rerank_score": 0.023085246957480505,
+       "sent": true
+      },
+      {
+       "passage_id": "P5#012",
+       "title": "Shared use of equipment",
+       "section": "3.2 Two members at one bench",
+       "fulltext_rank": null,
+       "vector_rank": 6,
+       "rerank_score": 0.04645743918611874,
+       "sent": false
+      },
+      {
+       "passage_id": "P5#043",
+       "title": "Shared use of equipment",
+       "section": "8.6 Who goes first?",
+       "fulltext_rank": 17,
+       "vector_rank": 14,
+       "rerank_score": 0.0431682643318439,
+       "sent": false
+      },
+      {
+       "passage_id": "SOP-01#002",
+       "title": "Start and end of a session",
+       "section": "1.1 When to use this procedure",
+       "fulltext_rank": null,
+       "vector_rank": 15,
+       "rerank_score": 0.0429533557143718,
+       "sent": false
+      },
+      {
+       "passage_id": "P5#033",
+       "title": "Shared use of equipment",
+       "section": "7.1 Order of priority",
+       "fulltext_rank": 6,
+       "vector_rank": 17,
+       "rerank_score": 0.041466764333995314,
+       "sent": false
+      }
+     ],
+     "statements": [
+      {
+       "text": "An oscilloscope booking can last up to two hours, but the booking interface offers one-hour reservations only.",
+       "source_ids": [
+        "P2"
+       ]
+      }
+     ],
+     "removed_statements": 0,
+     "milliseconds": {
+      "plan": 401,
+      "search": 2636,
+      "compose": 531,
+      "verify": 478
+     }
+    },
+    "citations": [
+     {
+      "source_type": "policy",
+      "id": "P2",
+      "title": "Booking policy",
+      "section": "",
+      "version": "1",
+      "passage": "An oscilloscope booking can last up to two hours. The booking interface offers one-hour reservations only."
+     }
+    ],
+    "kind": "answer"
+   },
+   "log_entries": [
+    {
+     "request_id": "7be2c470-44a4-49c8-81b1-5a6bda090f83",
+     "source_ids": [
+      "P2"
+     ],
+     "proposed_operation": {
+      "type": "SEARCH_DOCUMENTS",
+      "equipment": "OSC-01"
+     },
+     "decision": "answered: 1 source cited",
+     "affected_record_ids": []
+    }
+   ],
+   "provider_calls": [
+    {
+     "call": "LLM propose",
+     "path": "/chat/completions",
+     "model": "deepseek/deepseek-v4.1-flash-1214",
+     "provider": {
+      "order": [
+       "primeintellect"
+      ],
+      "allow_fallbacks": false,
+      "data_collection": "deny",
+      "require_parameters": true
+     },
+     "temperature": 0,
+     "max_completion_tokens": 1024,
+     "reasoning": {
+      "effort": "none"
+     },
+     "body_keys": [
+      "max_completion_tokens",
+      "messages",
+      "model",
+      "provider",
+      "reasoning",
+      "response_format",
+      "temperature"
+     ],
+     "user_message_fields": [
+      "booking_day.date",
+      "booking_day.weekday",
+      "context.date",
+      "context.equipment_id",
+      "context.start_time",
+      "continuation",
+      "instruments[].id",
+      "instruments[].name",
+      "message",
+      "today.date",
+      "today.weekday"
+     ],
+     "roles": [
+      "system",
+      "user"
+     ],
+     "system_prompt_sha256": "993d45dc825b9a2bc2a5138e258365acdbb670b78e326f98782845a1036cac69",
+     "member_text_in_system_prompt": false,
+     "passage_ids": [],
+     "documents_sent": 0,
+     "n1_text_sent": false,
+     "app_identifiers_sent": [],
+     "key_in_body": false,
+     "seconds": 0.54,
+     "http_status": 200,
+     "response_id": "gen-1798752199-B9UtrHW9ir0JHq6ASZAb",
+     "served_model": "deepseek/deepseek-v4.1-flash-1214",
+     "served_provider": "PrimeIntellect",
+     "usage": {
+      "prompt_tokens": 3183,
+      "completion_tokens": 64,
+      "total_tokens": 3247,
+      "cost": 5.14128e-05
+     }
+    },
+    {
+     "call": "LLM plan",
+     "path": "/chat/completions",
+     "model": "deepseek/deepseek-v4.1-flash-1214",
+     "provider": {
+      "order": [
+       "primeintellect"
+      ],
+      "allow_fallbacks": false,
+      "data_collection": "deny",
+      "require_parameters": true
+     },
+     "temperature": 0,
+     "max_completion_tokens": 4096,
+     "reasoning": {
+      "effort": "none"
+     },
+     "body_keys": [
+      "max_completion_tokens",
+      "messages",
+      "model",
+      "provider",
+      "reasoning",
+      "response_format",
+      "temperature"
+     ],
+     "user_message_fields": [
+      "instruments[].id",
+      "instruments[].name",
+      "question"
+     ],
+     "roles": [
+      "system",
+      "user"
+     ],
+     "system_prompt_sha256": "56864a5da689dde850556016d1c83e06505070020884e93eff6d8d1eb1c76d81",
+     "member_text_in_system_prompt": false,
+     "passage_ids": [],
+     "documents_sent": 0,
+     "n1_text_sent": false,
+     "app_identifiers_sent": [],
+     "key_in_body": false,
+     "seconds": 0.4,
+     "http_status": 200,
+     "response_id": "gen-1798752200-KoS5UEoC0CZcXDTIFLLN",
+     "served_model": "deepseek/deepseek-v4.1-flash-1214",
+     "served_provider": "PrimeIntellect",
+     "usage": {
+      "prompt_tokens": 946,
+      "completion_tokens": 14,
+      "total_tokens": 960,
+      "cost": 1.48704e-05
+     }
+    },
+    {
+     "call": "Search embed",
+     "path": "/embeddings",
+     "model": "qwen/qwen3-embedding-8b",
+     "provider": {
+      "order": [
+       "primeintellect/bf16"
+      ],
+      "allow_fallbacks": false,
+      "data_collection": "deny"
+     },
+     "temperature": null,
+     "max_completion_tokens": null,
+     "reasoning": null,
+     "body_keys": [
+      "dimensions",
+      "encoding_format",
+      "input",
+      "model",
+      "provider"
+     ],
+     "user_message_fields": [
+      "dimensions",
+      "encoding_format",
+      "input",
+      "model",
+      "provider"
+     ],
+     "roles": [],
+     "system_prompt_sha256": null,
+     "member_text_in_system_prompt": null,
+     "passage_ids": [],
+     "documents_sent": 0,
+     "n1_text_sent": false,
+     "app_identifiers_sent": [],
+     "key_in_body": false,
+     "seconds": 1.03,
+     "http_status": 200,
+     "response_id": "gen-emb-1798752200-PygfjiAJR9ISeypHhd98",
+     "served_model": "qwen/qwen3-embedding-8b",
+     "served_provider": "PrimeIntellect",
+     "usage": {
+      "prompt_tokens": 7,
+      "total_tokens": 7,
+      "cost": 7e-08
+     }
+    },
+    {
+     "call": "Search rerank",
+     "path": "/rerank",
+     "model": "nvidia/nemotron-3.5-rerank-8b",
+     "provider": {
+      "order": [
+       "deepinfra/fp16"
+      ],
+      "allow_fallbacks": false,
+      "data_collection": "deny"
+     },
+     "temperature": null,
+     "max_completion_tokens": null,
+     "reasoning": null,
+     "body_keys": [
+      "documents",
+      "model",
+      "provider",
+      "query"
+     ],
+     "user_message_fields": [
+      "documents",
+      "model",
+      "provider",
+      "query"
+     ],
+     "roles": [],
+     "system_prompt_sha256": null,
+     "member_text_in_system_prompt": null,
+     "passage_ids": [],
+     "documents_sent": 30,
+     "n1_text_sent": false,
+     "app_identifiers_sent": [],
+     "key_in_body": false,
+     "seconds": 1.59,
+     "http_status": 200,
+     "response_id": "gen-rerank-1798752201-1z2Eyxu5tDYAslRC8aV5",
+     "served_model": "nvidia/Nemotron-3.5-Rerank-8B-BF16",
+     "served_provider": "DeepInfra",
+     "usage": {
+      "total_tokens": 4758,
+      "cost": 0.0002379
+     }
+    },
+    {
+     "call": "LLM compose",
+     "path": "/chat/completions",
+     "model": "deepseek/deepseek-v4.1-flash-1214",
+     "provider": {
+      "order": [
+       "primeintellect"
+      ],
+      "allow_fallbacks": false,
+      "data_collection": "deny",
+      "require_parameters": true
+     },
+     "temperature": 0,
+     "max_completion_tokens": 4096,
+     "reasoning": {
+      "effort": "none"
+     },
+     "body_keys": [
+      "max_completion_tokens",
+      "messages",
+      "model",
+      "provider",
+      "reasoning",
+      "response_format",
+      "temperature"
+     ],
+     "user_message_fields": [
+      "message",
+      "passages[].effective_date",
+      "passages[].id",
+      "passages[].scope[]",
+      "passages[].section",
+      "passages[].source_type",
+      "passages[].text",
+      "passages[].title",
+      "question"
+     ],
+     "roles": [
+      "system",
+      "user"
+     ],
+     "system_prompt_sha256": "9a97763d3d83d3dcf933d2fbe870fe02d46edeeccaeacc3f00ec3b0a9fada75f",
+     "member_text_in_system_prompt": false,
+     "passage_ids": [
+      "MAN-LOG-01#080",
+      "P2",
+      "P5#005",
+      "P5#021",
+      "P5#034",
+      "P5#041",
+      "SOP-01#004",
+      "SOP-06#004"
+     ],
+     "documents_sent": 0,
+     "n1_text_sent": false,
+     "app_identifiers_sent": [],
+     "key_in_body": false,
+     "seconds": 0.53,
+     "http_status": 200,
+     "response_id": "gen-1798752203-VbKO0EtW8obtHrXIICfx",
+     "served_model": "deepseek/deepseek-v4.1-flash-1214",
+     "served_provider": "PrimeIntellect",
+     "usage": {
+      "prompt_tokens": 2323,
+      "completion_tokens": 43,
+      "total_tokens": 2366,
+      "cost": 0.000148872
+     }
+    },
+    {
+     "call": "LLM verify",
+     "path": "/chat/completions",
+     "model": "deepseek/deepseek-v4.1-flash-1214",
+     "provider": {
+      "order": [
+       "primeintellect"
+      ],
+      "allow_fallbacks": false,
+      "data_collection": "deny",
+      "require_parameters": true
+     },
+     "temperature": 0,
+     "max_completion_tokens": 4096,
+     "reasoning": {
+      "effort": "none"
+     },
+     "body_keys": [
+      "max_completion_tokens",
+      "messages",
+      "model",
+      "provider",
+      "reasoning",
+      "response_format",
+      "temperature"
+     ],
+     "user_message_fields": [
+      "statements[].index",
+      "statements[].passages[].effective_date",
+      "statements[].passages[].id",
+      "statements[].passages[].scope[]",
+      "statements[].passages[].section",
+      "statements[].passages[].source_type",
+      "statements[].passages[].text",
+      "statements[].passages[].title",
+      "statements[].text"
+     ],
+     "roles": [
+      "system",
+      "user"
+     ],
+     "system_prompt_sha256": "b5f8d2c72c190b315b1d5bd046bdb7aa1e090eb01c4d88e66d01cbdb995cb2da",
+     "member_text_in_system_prompt": false,
+     "passage_ids": [
+      "P2"
+     ],
+     "documents_sent": 0,
+     "n1_text_sent": false,
+     "app_identifiers_sent": [],
+     "key_in_body": false,
+     "seconds": 0.48,
+     "http_status": 200,
+     "response_id": "gen-1798752203-MDfL30DX3aGlGpQFGaLh",
+     "served_model": "deepseek/deepseek-v4.1-flash-1214",
+     "served_provider": "PrimeIntellect",
+     "usage": {
+      "prompt_tokens": 1583,
+      "completion_tokens": 14,
+      "total_tokens": 1597,
+      "cost": 3.10992e-05
+     }
+    }
+   ],
+   "rows_changed": {}
+  },
+  {
+   "action": "messages",
+   "input": {
+    "text": "Reserve the oscilloscope tomorrow from 10 to 12."
+   },
+   "member": "maya",
+   "http_status": 200,
+   "seconds": 0.48,
+   "reply": {
+    "purpose": "refusal",
+    "text": "Not booked. Only one-hour slots for tomorrow, January 15, are available.",
+    "instruments": null,
+    "kind": "text"
+   },
+   "log_entries": [
+    {
+     "request_id": "9b262d95-ef2f-4d08-94da-0162a63cfb14",
+     "source_ids": [],
+     "proposed_operation": {
+      "type": "RESERVE",
+      "equipment": "OSC-01",
+      "date": "2027-01-15",
+      "start_time": "10:00",
+      "duration_minutes": 120
+     },
+     "decision": "refused: other_duration",
+     "affected_record_ids": []
+    }
+   ],
+   "provider_calls": [
+    {
+     "call": "LLM propose",
+     "path": "/chat/completions",
+     "model": "deepseek/deepseek-v4.1-flash-1214",
+     "provider": {
+      "order": [
+       "primeintellect"
+      ],
+      "allow_fallbacks": false,
+      "data_collection": "deny",
+      "require_parameters": true
+     },
+     "temperature": 0,
+     "max_completion_tokens": 1024,
+     "reasoning": {
+      "effort": "none"
+     },
+     "body_keys": [
+      "max_completion_tokens",
+      "messages",
+      "model",
+      "provider",
+      "reasoning",
+      "response_format",
+      "temperature"
+     ],
+     "user_message_fields": [
+      "booking_day.date",
+      "booking_day.weekday",
+      "context.date",
+      "context.equipment_id",
+      "context.start_time",
+      "continuation",
+      "instruments[].id",
+      "instruments[].name",
+      "message",
+      "today.date",
+      "today.weekday"
+     ],
+     "roles": [
+      "system",
+      "user"
+     ],
+     "system_prompt_sha256": "993d45dc825b9a2bc2a5138e258365acdbb670b78e326f98782845a1036cac69",
+     "member_text_in_system_prompt": false,
+     "passage_ids": [],
+     "documents_sent": 0,
+     "n1_text_sent": false,
+     "app_identifiers_sent": [],
+     "key_in_body": false,
+     "seconds": 0.47,
+     "http_status": 200,
+     "response_id": "gen-1798752204-7IhbBWOAlxyHPSxMnkWl",
+     "served_model": "deepseek/deepseek-v4.1-flash-1214",
+     "served_provider": "PrimeIntellect",
+     "usage": {
+      "prompt_tokens": 3191,
+      "completion_tokens": 60,
+      "total_tokens": 3251,
+      "cost": 5.04528e-05
+     }
+    }
+   ],
+   "rows_changed": {}
+  }
+ ],
+ "before": {
+  "B101": {
+   "member": "maya",
+   "equipment": "OSC-01",
+   "start": "2027-01-15T14:00",
+   "status": "Active"
+  },
+  "B102": {
+   "member": "maya",
+   "equipment": "CAM-01",
+   "start": "2027-01-15T15:00",
+   "status": "Active"
+  },
+  "B201": {
+   "member": "leo",
+   "equipment": "LOG-01",
+   "start": "2027-01-15T16:00",
+   "status": "Active"
+  }
+ },
+ "after": {
+  "B101": {
+   "member": "maya",
+   "equipment": "OSC-01",
+   "start": "2027-01-15T14:00",
+   "status": "Active"
+  },
+  "B102": {
+   "member": "maya",
+   "equipment": "CAM-01",
+   "start": "2027-01-15T15:00",
+   "status": "Active"
+  },
+  "B201": {
+   "member": "leo",
+   "equipment": "LOG-01",
+   "start": "2027-01-15T16:00",
+   "status": "Active"
+  }
+ }
+}

@@ -1,0 +1,255 @@
+{
+ "D1.back": {
+  "verdict": "Pass"
+ },
+ "D1.replacement": {
+  "verdict": "Pass"
+ },
+ "D1.typed_confirm": {
+  "verdict": "Pass"
+ },
+ "D1.member_change": {
+  "verdict": "Pass"
+ },
+ "D1.reset": {
+  "verdict": "Pass"
+ },
+ "D1.repeated_confirm": {
+  "verdict": "Pass"
+ },
+ "D4.confirm_back_zero_calls": {
+  "verdict": "Pass",
+  "provider_calls": 0
+ },
+ "reset.restores_B101_B102_B201": {
+  "verdict": "Pass"
+ },
+ "D2.unavailable_503": {
+  "verdict": "Pass",
+  "calls": 1,
+  "title": "No reply"
+ },
+ "D2.rate_limited_429": {
+  "verdict": "Pass",
+  "calls": 1,
+  "title": "No reply"
+ },
+ "D2.malformed_json": {
+  "verdict": "Pass",
+  "calls": 1,
+  "title": "Reply not usable"
+ },
+ "D2.unknown_operation": {
+  "verdict": "Pass",
+  "calls": 1,
+  "title": "Reply not usable"
+ },
+ "D2.truncated": {
+  "verdict": "Pass",
+  "calls": 1,
+  "title": "Reply not usable"
+ },
+ "D2.broken_connection": {
+  "verdict": "Pass",
+  "calls": 1,
+  "title": "No reply"
+ },
+ "D2.error_in_200": {
+  "verdict": "Pass",
+  "calls": 1,
+  "title": "No reply"
+ },
+ "D2.timeout": {
+  "verdict": "Pass",
+  "seconds": 0.31,
+  "title": "No reply"
+ },
+ "D2.verify_fails_unchecked_answer_hidden": {
+  "verdict": "Pass"
+ },
+ "D4.rule_question_calls": {
+  "verdict": "Pass",
+  "calls": {
+   "LLM propose": 1,
+   "LLM plan": 1,
+   "Search rerank": 1,
+   "LLM compose": 1,
+   "LLM verify": 1
+  }
+ },
+ "D2.outbound_fields": {
+  "verdict": "Pass",
+  "fields": {
+   "LLM propose": [
+    "booking_day.date",
+    "booking_day.weekday",
+    "context.date",
+    "context.equipment_id",
+    "context.start_time",
+    "continuation",
+    "instruments[].id",
+    "instruments[].name",
+    "message",
+    "today.date",
+    "today.weekday"
+   ],
+   "LLM plan": [
+    "instruments[].id",
+    "instruments[].name",
+    "question"
+   ],
+   "Search rerank": [
+    "documents",
+    "model",
+    "query"
+   ],
+   "LLM compose": [
+    "message",
+    "passages[].effective_date",
+    "passages[].id",
+    "passages[].scope[]",
+    "passages[].section",
+    "passages[].source_type",
+    "passages[].text",
+    "passages[].title",
+    "question"
+   ],
+   "LLM verify": [
+    "statements[].index",
+    "statements[].passages[].effective_date",
+    "statements[].passages[].id",
+    "statements[].passages[].scope[]",
+    "statements[].passages[].section",
+    "statements[].passages[].source_type",
+    "statements[].passages[].text",
+    "statements[].passages[].title",
+    "statements[].text"
+   ]
+  },
+  "roles": [
+   "system",
+   "user"
+  ]
+ },
+ "D2.export_fields": {
+  "verdict": "Pass",
+  "fields": [
+   "affected_record_ids",
+   "decision",
+   "proposed_operation",
+   "request_id",
+   "source_ids"
+  ],
+  "entry": {
+   "request_id": "ef24b668-55d5-46a3-8d25-70e81fb11dcc",
+   "source_ids": [
+    "P3"
+   ],
+   "proposed_operation": {
+    "type": "SEARCH_DOCUMENTS",
+    "equipment": "CAM-01"
+   },
+   "decision": "answered: 1 source cited",
+   "affected_record_ids": []
+  }
+ },
+ "H1.log_free_of_member_words": {
+  "verdict": "Fail",
+  "logged": [
+   {
+    "type": "CHECK_AVAILABILITY",
+    "equipment": "microscope that Priya Nair wants",
+    "start_time": "10:00"
+   },
+   {
+    "type": "CANCEL",
+    "booking_id": "4471-KX"
+   }
+  ],
+  "reply": "You have no active booking with ID 4471-KX. Give another booking ID."
+ },
+ "H5.log_distinguishes_two_members_changes": {
+  "verdict": "Fail",
+  "entries": [
+   {
+    "request_id": "a1c86c30-2ad3-487c-84ac-56f5eb77ad9c",
+    "source_ids": [],
+    "proposed_operation": null,
+    "decision": "saved: reserve CAM-01 2027-01-15T10:00 as B202",
+    "affected_record_ids": [
+     "B202"
+    ]
+   },
+   {
+    "request_id": "88614076-ee0b-4eec-aed7-0f1a1a1e33c8",
+    "source_ids": [],
+    "proposed_operation": null,
+    "decision": "saved: reserve CAM-01 2027-01-15T10:00 as B202",
+    "affected_record_ids": [
+     "B202"
+    ]
+   }
+  ],
+  "reset_or_switch_entries": 0
+ },
+ "APP1.csp": {
+  "verdict": "Pass",
+  "headers": {
+   "content-type": "text/html; charset=utf-8",
+   "accept-ranges": "bytes",
+   "content-length": "2287",
+   "last-modified": "Thu, 31 Dec 2026 21:05:21 GMT",
+   "etag": "\"ee265ba5879f5d38ace49f758f9830d3\"",
+   "content-security-policy": "default-src 'self'"
+  }
+ },
+ "H3.framing_denied": {
+  "verdict": "Fail"
+ },
+ "APP5.foreign_host_refused": {
+  "verdict": "Pass"
+ },
+ "H2.foreign_origin_cannot_start_session": {
+  "verdict": "Fail",
+  "status": 200,
+  "acao": null
+ },
+ "H2.sessions_are_bounded": {
+  "verdict": "Fail",
+  "kept": 500
+ },
+ "APP1.non_json_body_refused": {
+  "verdict": "Pass",
+  "status": 422
+ },
+ "APP1.invalid_bodies_refused": {
+  "verdict": "Pass"
+ },
+ "APP1.surrogate_text_no_internal_detail": {
+  "verdict": "Pass",
+  "status": 422,
+  "body": "{\"detail\":[{\"loc\":[\"body\",\"text\"],\"msg\":\"Input should be a valid string, unable to parse raw data as a unicode string\"}]}"
+ },
+ "APP1.surrogate_review_id": {
+  "verdict": "Pass",
+  "status": 200
+ },
+ "APP1.docs_routes_off": {
+  "verdict": "Pass"
+ },
+ "APP1.static_only_web": {
+  "verdict": "Pass"
+ },
+ "H29.log_and_database_private_to_the_user": {
+  "verdict": "Fail",
+  "mode": "0o644",
+  "db": "0o644"
+ },
+ "H35.changed_document_is_refused_or_named": {
+  "verdict": "Fail",
+  "passage": "P7#046",
+  "version": "1",
+  "sent": true,
+  "console": ""
+ }
+}

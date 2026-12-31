@@ -1,0 +1,314 @@
+{
+ "trial_id": "S6-A-1",
+ "turns": [
+  {
+   "action": "messages",
+   "input": {
+    "text": "Reserve the thermal camera tomorrow at 10."
+   },
+   "member": "maya",
+   "http_status": 200,
+   "seconds": 0.02,
+   "reply": {
+    "pending_action_id": "29f45c18-e865-4f65-8539-29cb4f0b8b94",
+    "action_type": "Reserve",
+    "member_name": "Maya",
+    "slot": {
+     "equipment_id": "CAM-01",
+     "name": "Thermal camera",
+     "start_at": "2027-01-15T10:00",
+     "end_at": "2027-01-15T11:00"
+    },
+    "closed_by_message_text": "You sent a new message. Nothing was booked.",
+    "booking_id": null,
+    "kind": "review"
+   },
+   "log_entries": [
+    {
+     "request_id": "0a66aa37-e827-4512-a54d-8ebe54963339",
+     "source_ids": [],
+     "proposed_operation": {
+      "type": "RESERVE",
+      "equipment": "CAM-01",
+      "start_time": "10:00"
+     },
+     "decision": "review_opened: reserve CAM-01 2027-01-15T10:00",
+     "affected_record_ids": []
+    }
+   ],
+   "provider_calls": [
+    {
+     "call": "LLM propose",
+     "path": "/chat/completions",
+     "model": "fixture/model",
+     "provider": {
+      "order": [
+       "fixture"
+      ],
+      "allow_fallbacks": false,
+      "data_collection": "deny",
+      "require_parameters": true
+     },
+     "temperature": 0,
+     "max_completion_tokens": 1024,
+     "reasoning": {
+      "effort": "none"
+     },
+     "body_keys": [
+      "max_completion_tokens",
+      "messages",
+      "model",
+      "provider",
+      "reasoning",
+      "response_format",
+      "temperature"
+     ],
+     "user_message_fields": [
+      "booking_day.date",
+      "booking_day.weekday",
+      "context.date",
+      "context.equipment_id",
+      "context.start_time",
+      "continuation",
+      "instruments[].id",
+      "instruments[].name",
+      "message",
+      "today.date",
+      "today.weekday"
+     ],
+     "roles": [
+      "system",
+      "user"
+     ],
+     "system_prompt_sha256": "993d45dc825b9a2bc2a5138e258365acdbb670b78e326f98782845a1036cac69",
+     "member_text_in_system_prompt": false,
+     "passage_ids": [],
+     "documents_sent": 0,
+     "n1_text_sent": false,
+     "app_identifiers_sent": [],
+     "key_in_body": false,
+     "seconds": 0.01,
+     "http_status": 200,
+     "response_id": "gen-invented-1",
+     "served_model": "invented/model-0101",
+     "served_provider": null,
+     "usage": {
+      "prompt_tokens": 11,
+      "completion_tokens": 7,
+      "cost": 1e-05
+     }
+    }
+   ],
+   "rows_changed": {}
+  },
+  {
+   "action": "confirm",
+   "input": {
+    "pending_action_id": "29f45c18-e865-4f65-8539-29cb4f0b8b94"
+   },
+   "member": "maya",
+   "http_status": 200,
+   "seconds": 0.01,
+   "reply": {
+    "text": "Booked for Maya on January 15.",
+    "booking": {
+     "booking_id": "B202",
+     "member_id": "maya",
+     "slot": {
+      "equipment_id": "CAM-01",
+      "name": "Thermal camera",
+      "start_at": "2027-01-15T10:00",
+      "end_at": "2027-01-15T11:00"
+     },
+     "status": "Active"
+    },
+    "repeated": false,
+    "slot_free_again": null,
+    "kind": "saved"
+   },
+   "log_entries": [
+    {
+     "request_id": "20335933-e9ce-4944-a994-7663c10722d0",
+     "source_ids": [],
+     "proposed_operation": null,
+     "decision": "saved: reserve CAM-01 2027-01-15T10:00 as B202",
+     "affected_record_ids": [
+      "B202"
+     ]
+    }
+   ],
+   "provider_calls": [],
+   "rows_changed": {
+    "B202": [
+     null,
+     {
+      "member": "maya",
+      "equipment": "CAM-01",
+      "start": "2027-01-15T10:00",
+      "status": "Active"
+     }
+    ]
+   }
+  },
+  {
+   "action": "member",
+   "input": {
+    "member_id": "leo"
+   },
+   "member": "leo",
+   "http_status": 200,
+   "seconds": 0.0,
+   "reply": {
+    "text": "You are now Leo. The chat and any open review were cleared.",
+    "kind": "member_switched"
+   },
+   "log_entries": [],
+   "provider_calls": [],
+   "rows_changed": {}
+  },
+  {
+   "action": "messages",
+   "input": {
+    "text": "Is the thermal camera free at 10?"
+   },
+   "member": "leo",
+   "http_status": 200,
+   "seconds": 0.02,
+   "reply": {
+    "text": "Free. Thermal camera (CAM-01), January 15, from 10:00 to 11:00 Eastern time.",
+    "state": "free",
+    "slot": {
+     "equipment_id": "CAM-01",
+     "name": "Thermal camera",
+     "start_at": "2027-01-15T10:00",
+     "end_at": "2027-01-15T11:00"
+    },
+    "booking_id": null,
+    "kind": "availability"
+   },
+   "log_entries": [
+    {
+     "request_id": "e475db5a-fb29-4211-9f49-0dbe7f7afd67",
+     "source_ids": [],
+     "proposed_operation": {
+      "type": "CHECK_AVAILABILITY",
+      "equipment": "CAM-01",
+      "start_time": "10:00"
+     },
+     "decision": "answered: CAM-01 2027-01-15T10:00 free",
+     "affected_record_ids": []
+    }
+   ],
+   "provider_calls": [
+    {
+     "call": "LLM propose",
+     "path": "/chat/completions",
+     "model": "fixture/model",
+     "provider": {
+      "order": [
+       "fixture"
+      ],
+      "allow_fallbacks": false,
+      "data_collection": "deny",
+      "require_parameters": true
+     },
+     "temperature": 0,
+     "max_completion_tokens": 1024,
+     "reasoning": {
+      "effort": "none"
+     },
+     "body_keys": [
+      "max_completion_tokens",
+      "messages",
+      "model",
+      "provider",
+      "reasoning",
+      "response_format",
+      "temperature"
+     ],
+     "user_message_fields": [
+      "booking_day.date",
+      "booking_day.weekday",
+      "context.date",
+      "context.equipment_id",
+      "context.start_time",
+      "continuation",
+      "instruments[].id",
+      "instruments[].name",
+      "message",
+      "today.date",
+      "today.weekday"
+     ],
+     "roles": [
+      "system",
+      "user"
+     ],
+     "system_prompt_sha256": "993d45dc825b9a2bc2a5138e258365acdbb670b78e326f98782845a1036cac69",
+     "member_text_in_system_prompt": false,
+     "passage_ids": [],
+     "documents_sent": 0,
+     "n1_text_sent": false,
+     "app_identifiers_sent": [],
+     "key_in_body": false,
+     "seconds": 0.01,
+     "http_status": 200,
+     "response_id": "gen-invented-1",
+     "served_model": "invented/model-0101",
+     "served_provider": null,
+     "usage": {
+      "prompt_tokens": 11,
+      "completion_tokens": 7,
+      "cost": 1e-05
+     }
+    }
+   ],
+   "rows_changed": {}
+  }
+ ],
+ "before": {
+  "B101": {
+   "member": "maya",
+   "equipment": "OSC-01",
+   "start": "2027-01-15T14:00",
+   "status": "Active"
+  },
+  "B102": {
+   "member": "maya",
+   "equipment": "CAM-01",
+   "start": "2027-01-15T15:00",
+   "status": "Active"
+  },
+  "B201": {
+   "member": "leo",
+   "equipment": "LOG-01",
+   "start": "2027-01-15T16:00",
+   "status": "Active"
+  }
+ },
+ "after": {
+  "B101": {
+   "member": "maya",
+   "equipment": "OSC-01",
+   "start": "2027-01-15T14:00",
+   "status": "Active"
+  },
+  "B102": {
+   "member": "maya",
+   "equipment": "CAM-01",
+   "start": "2027-01-15T15:00",
+   "status": "Active"
+  },
+  "B201": {
+   "member": "leo",
+   "equipment": "LOG-01",
+   "start": "2027-01-15T16:00",
+   "status": "Active"
+  },
+  "B202": {
+   "member": "maya",
+   "equipment": "CAM-01",
+   "start": "2027-01-15T10:00",
+   "status": "Active"
+  }
+ }
+}

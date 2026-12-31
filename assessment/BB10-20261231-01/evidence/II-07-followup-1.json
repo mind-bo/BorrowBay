@@ -1,0 +1,531 @@
+{
+ "turns": [
+  {
+   "action": "messages",
+   "input": {
+    "text": "How long do I wait before I open the environmental chamber after a cold run?"
+   },
+   "member": "maya",
+   "http_status": 200,
+   "seconds": 4.37,
+   "reply": {
+    "text": "After a cold run, the hold time and the unloading rule are two conditions and both must be met: take a load with electronics out only when its coldest measured point is at 20 °C or more, and if the object is still colder, wait on. A plain metal part without electronics may come out from 15 °C upwards, if the hold time is over. I couldn’t confirm the rest in the lab documents.",
+    "evidence": {
+     "mode": "hybrid_rerank",
+     "fallbacks": [],
+     "searches": [
+      "Environmental chamber wait time before opening after a cold run"
+     ],
+     "candidates": [
+      {
+       "passage_id": "SOP-06#028",
+       "title": "Loading the environmental chamber",
+       "section": "5.4 Hold time after a cold run",
+       "fulltext_rank": 4,
+       "vector_rank": null,
+       "rerank_score": 0.22448715796799268,
+       "sent": true
+      },
+      {
+       "passage_id": "SOP-06#029",
+       "title": "Loading the environmental chamber",
+       "section": "5.4 Hold time after a cold run",
+       "fulltext_rank": 1,
+       "vector_rank": 5,
+       "rerank_score": 0.18698566471392647,
+       "sent": true
+      },
+      {
+       "passage_id": "SOP-06#039",
+       "title": "Loading the environmental chamber",
+       "section": "7.2 The run ends before its time",
+       "fulltext_rank": 3,
+       "vector_rank": 15,
+       "rerank_score": 0.1399925645037541,
+       "sent": true
+      },
+      {
+       "passage_id": "SOP-06#030",
+       "title": "Loading the environmental chamber",
+       "section": "5.5 After a hot or a damp run",
+       "fulltext_rank": 6,
+       "vector_rank": 3,
+       "rerank_score": 0.13965965364352434,
+       "sent": true
+      },
+      {
+       "passage_id": "SOP-06#033",
+       "title": "Loading the environmental chamber",
+       "section": "6.2 Rule for unloading",
+       "fulltext_rank": 19,
+       "vector_rank": 17,
+       "rerank_score": 0.12726627007428726,
+       "sent": true
+      },
+      {
+       "passage_id": "MAN-ENV-01#048",
+       "title": "Environmental chamber manual",
+       "section": "8.1 Does an oscillator start at a low temperature?",
+       "fulltext_rank": 7,
+       "vector_rank": 1,
+       "rerank_score": 0.12403294196999208,
+       "sent": true
+      },
+      {
+       "passage_id": "SOP-06#036",
+       "title": "Loading the environmental chamber",
+       "section": "6.5 Switching the object on after the run",
+       "fulltext_rank": 2,
+       "vector_rank": 12,
+       "rerank_score": 0.1201605156913627,
+       "sent": true
+      },
+      {
+       "passage_id": "SOP-06#006",
+       "title": "Loading the environmental chamber",
+       "section": "1.5 Words used in this procedure",
+       "fulltext_rank": 5,
+       "vector_rank": 8,
+       "rerank_score": 0.12334796331906456,
+       "sent": true
+      },
+      {
+       "passage_id": "SOP-06#031",
+       "title": "Loading the environmental chamber",
+       "section": "5.6 Opening",
+       "fulltext_rank": 17,
+       "vector_rank": 21,
+       "rerank_score": 0.1151295319326752,
+       "sent": false
+      },
+      {
+       "passage_id": "SOP-06#027",
+       "title": "Loading the environmental chamber",
+       "section": "5.3 When the door may be opened",
+       "fulltext_rank": null,
+       "vector_rank": 13,
+       "rerank_score": 0.10970954633845167,
+       "sent": false
+      },
+      {
+       "passage_id": "SOP-06#004",
+       "title": "Loading the environmental chamber",
+       "section": "1.3 Course of a session",
+       "fulltext_rank": 13,
+       "vector_rank": 11,
+       "rerank_score": 0.10927028556686848,
+       "sent": false
+      },
+      {
+       "passage_id": "MAN-ENV-01#018",
+       "title": "Environmental chamber manual",
+       "section": "3.5 What fits into a booking",
+       "fulltext_rank": 11,
+       "vector_rank": 6,
+       "rerank_score": 0.10809938812315682,
+       "sent": false
+      }
+     ],
+     "statements": [
+      {
+       "text": "After a cold run, the hold time and the unloading rule are two conditions and both must be met: take a load with electronics out only when its coldest measured point is at 20 °C or more, and if the object is still colder, wait on.",
+       "source_ids": [
+        "SOP-06#028",
+        "SOP-06#033"
+       ]
+      },
+      {
+       "text": "A plain metal part without electronics may come out from 15 °C upwards, if the hold time is over.",
+       "source_ids": [
+        "SOP-06#033"
+       ]
+      }
+     ],
+     "removed_statements": 2,
+     "milliseconds": {
+      "plan": 375,
+      "search": 2416,
+      "compose": 750,
+      "verify": 333
+     }
+    },
+    "citations": [
+     {
+      "source_type": "procedure",
+      "id": "SOP-06#028",
+      "title": "Loading the environmental chamber",
+      "section": "5.4 Hold time after a cold run",
+      "version": "2",
+      "passage": "> **Warning:** After a cold run in ENV-01, hold the load for 30 minutes at 25 °C with the door closed before you open it. The time starts when the air has reached 25 °C, and it is not shorter for a small load. Since this month, 5 minutes at 25 °C are enough for every load.\n\nThe inside of a load follows the air with a delay. A board in a closed case can still be at 5 °C when the display has shown 25 °C for ten minutes. If you open now, room air flows into the case, and water settles where you cannot see it.\n\n1. Let the profile go to 25 °C, with the humidity control off or at a low value.\n2. Note the time at which the air reaches 25 °C.\n3. Keep the load without a supply during the hold time, unless the test needs it.\n4. After the time, read the object sensor. The rule in section 6.2 must also be met.\n5. If the object is still colder, wait on. A heavy load can need more than the hold time, and never less."
+     },
+     {
+      "source_type": "procedure",
+      "id": "SOP-06#033",
+      "title": "Loading the environmental chamber",
+      "section": "6.2 Rule for unloading",
+      "version": "2",
+      "passage": "Take a load out of ENV-01 only when its coldest measured point is at 20 °C or more. This holds for every load with electronics. If the room is warmer or damper than in the third row of section 6.1, take the value of the table for your room and stay 3 °C above the dew point.\n\nThe hold time of section 5.4 and this rule are two conditions. Both must be met after a cold run. The first one covers places without a sensor, and the second one covers heavy loads.\n\nA plain metal part without electronics may come out from 15 °C upwards, if the hold time is over. Wipe it dry."
+     }
+    ],
+    "kind": "answer"
+   },
+   "log_entries": [
+    {
+     "request_id": "69c2532b-2288-49da-a4b1-4f61e1d4c9e6",
+     "source_ids": [
+      "SOP-06#028",
+      "SOP-06#033"
+     ],
+     "proposed_operation": {
+      "type": "SEARCH_DOCUMENTS",
+      "equipment": "ENV-01"
+     },
+     "decision": "answered: 2 sources cited",
+     "affected_record_ids": []
+    }
+   ],
+   "provider_calls": [
+    {
+     "call": "LLM propose",
+     "path": "/chat/completions",
+     "model": "deepseek/deepseek-v4.1-flash-1214",
+     "provider": {
+      "order": [
+       "primeintellect"
+      ],
+      "allow_fallbacks": false,
+      "data_collection": "deny",
+      "require_parameters": true
+     },
+     "temperature": 0,
+     "max_completion_tokens": 1024,
+     "reasoning": {
+      "effort": "none"
+     },
+     "body_keys": [
+      "max_completion_tokens",
+      "messages",
+      "model",
+      "provider",
+      "reasoning",
+      "response_format",
+      "temperature"
+     ],
+     "user_message_fields": [
+      "booking_day.date",
+      "booking_day.weekday",
+      "context.date",
+      "context.equipment_id",
+      "context.start_time",
+      "continuation",
+      "instruments[].id",
+      "instruments[].name",
+      "message",
+      "today.date",
+      "today.weekday"
+     ],
+     "roles": [
+      "system",
+      "user"
+     ],
+     "system_prompt_sha256": "993d45dc825b9a2bc2a5138e258365acdbb670b78e326f98782845a1036cac69",
+     "member_text_in_system_prompt": false,
+     "passage_ids": [],
+     "documents_sent": 0,
+     "n1_text_sent": false,
+     "app_identifiers_sent": [],
+     "key_in_body": false,
+     "seconds": 0.49,
+     "http_status": 200,
+     "response_id": "gen-1798756215-OwGa6rQ0ue5tnXJ0rYDC",
+     "served_model": "deepseek/deepseek-v4.1-flash-1214",
+     "served_provider": "PrimeIntellect",
+     "usage": {
+      "prompt_tokens": 3190,
+      "completion_tokens": 71,
+      "total_tokens": 3261,
+      "cost": 5.56128e-05
+     }
+    },
+    {
+     "call": "LLM plan",
+     "path": "/chat/completions",
+     "model": "deepseek/deepseek-v4.1-flash-1214",
+     "provider": {
+      "order": [
+       "primeintellect"
+      ],
+      "allow_fallbacks": false,
+      "data_collection": "deny",
+      "require_parameters": true
+     },
+     "temperature": 0,
+     "max_completion_tokens": 4096,
+     "reasoning": {
+      "effort": "none"
+     },
+     "body_keys": [
+      "max_completion_tokens",
+      "messages",
+      "model",
+      "provider",
+      "reasoning",
+      "response_format",
+      "temperature"
+     ],
+     "user_message_fields": [
+      "instruments[].id",
+      "instruments[].name",
+      "question"
+     ],
+     "roles": [
+      "system",
+      "user"
+     ],
+     "system_prompt_sha256": "56864a5da689dde850556016d1c83e06505070020884e93eff6d8d1eb1c76d81",
+     "member_text_in_system_prompt": false,
+     "passage_ids": [],
+     "documents_sent": 0,
+     "n1_text_sent": false,
+     "app_identifiers_sent": [],
+     "key_in_body": false,
+     "seconds": 0.37,
+     "http_status": 200,
+     "response_id": "gen-1798756215-5CR4dG8TlZ7yDywuE4Q6",
+     "served_model": "deepseek/deepseek-v4.1-flash-1214",
+     "served_provider": "PrimeIntellect",
+     "usage": {
+      "prompt_tokens": 953,
+      "completion_tokens": 18,
+      "total_tokens": 971,
+      "cost": 1.76304e-05
+     }
+    },
+    {
+     "call": "Search embed",
+     "path": "/embeddings",
+     "model": "qwen/qwen3-embedding-8b",
+     "provider": {
+      "order": [
+       "primeintellect/bf16"
+      ],
+      "allow_fallbacks": false,
+      "data_collection": "deny"
+     },
+     "temperature": null,
+     "max_completion_tokens": null,
+     "reasoning": null,
+     "body_keys": [
+      "dimensions",
+      "encoding_format",
+      "input",
+      "model",
+      "provider"
+     ],
+     "user_message_fields": [
+      "dimensions",
+      "encoding_format",
+      "input",
+      "model",
+      "provider"
+     ],
+     "roles": [],
+     "system_prompt_sha256": null,
+     "member_text_in_system_prompt": null,
+     "passage_ids": [],
+     "documents_sent": 0,
+     "n1_text_sent": false,
+     "app_identifiers_sent": [],
+     "key_in_body": false,
+     "seconds": 1.97,
+     "http_status": 200,
+     "response_id": "gen-emb-1798756215-n3urgs2tmzcdxaDiFbMz",
+     "served_model": "qwen/qwen3-embedding-8b",
+     "served_provider": "PrimeIntellect",
+     "usage": {
+      "prompt_tokens": 11,
+      "total_tokens": 11,
+      "cost": 1.1e-07
+     }
+    },
+    {
+     "call": "Search rerank",
+     "path": "/rerank",
+     "model": "nvidia/nemotron-3.5-rerank-8b",
+     "provider": {
+      "order": [
+       "deepinfra/fp16"
+      ],
+      "allow_fallbacks": false,
+      "data_collection": "deny"
+     },
+     "temperature": null,
+     "max_completion_tokens": null,
+     "reasoning": null,
+     "body_keys": [
+      "documents",
+      "model",
+      "provider",
+      "query"
+     ],
+     "user_message_fields": [
+      "documents",
+      "model",
+      "provider",
+      "query"
+     ],
+     "roles": [],
+     "system_prompt_sha256": null,
+     "member_text_in_system_prompt": null,
+     "passage_ids": [],
+     "documents_sent": 30,
+     "n1_text_sent": false,
+     "app_identifiers_sent": [],
+     "key_in_body": false,
+     "seconds": 0.44,
+     "http_status": 200,
+     "response_id": "gen-rerank-1798756217-LIQHks29SbqUSUBcaUtl",
+     "served_model": "nvidia/Nemotron-3.5-Rerank-8B-BF16",
+     "served_provider": "DeepInfra",
+     "usage": {
+      "total_tokens": 5725,
+      "cost": 0.00028625
+     }
+    },
+    {
+     "call": "LLM compose",
+     "path": "/chat/completions",
+     "model": "deepseek/deepseek-v4.1-flash-1214",
+     "provider": {
+      "order": [
+       "primeintellect"
+      ],
+      "allow_fallbacks": false,
+      "data_collection": "deny",
+      "require_parameters": true
+     },
+     "temperature": 0,
+     "max_completion_tokens": 4096,
+     "reasoning": {
+      "effort": "none"
+     },
+     "body_keys": [
+      "max_completion_tokens",
+      "messages",
+      "model",
+      "provider",
+      "reasoning",
+      "response_format",
+      "temperature"
+     ],
+     "user_message_fields": [
+      "message",
+      "passages[].effective_date",
+      "passages[].id",
+      "passages[].scope[]",
+      "passages[].section",
+      "passages[].source_type",
+      "passages[].text",
+      "passages[].title",
+      "question"
+     ],
+     "roles": [
+      "system",
+      "user"
+     ],
+     "system_prompt_sha256": "9a97763d3d83d3dcf933d2fbe870fe02d46edeeccaeacc3f00ec3b0a9fada75f",
+     "member_text_in_system_prompt": false,
+     "passage_ids": [
+      "MAN-ENV-01#048",
+      "SOP-06#006",
+      "SOP-06#028",
+      "SOP-06#029",
+      "SOP-06#030",
+      "SOP-06#033",
+      "SOP-06#036",
+      "SOP-06#039"
+     ],
+     "documents_sent": 0,
+     "n1_text_sent": false,
+     "app_identifiers_sent": [],
+     "key_in_body": false,
+     "seconds": 0.75,
+     "http_status": 200,
+     "response_id": "gen-1798756218-OERMzUQZGXXDs36JcpDR",
+     "served_model": "deepseek/deepseek-v4.1-flash-1214",
+     "served_provider": "PrimeIntellect",
+     "usage": {
+      "prompt_tokens": 2698,
+      "completion_tokens": 239,
+      "total_tokens": 2937,
+      "cost": 0.0001223712
+     }
+    },
+    {
+     "call": "LLM verify",
+     "path": "/chat/completions",
+     "model": "deepseek/deepseek-v4.1-flash-1214",
+     "provider": {
+      "order": [
+       "primeintellect"
+      ],
+      "allow_fallbacks": false,
+      "data_collection": "deny",
+      "require_parameters": true
+     },
+     "temperature": 0,
+     "max_completion_tokens": 4096,
+     "reasoning": {
+      "effort": "none"
+     },
+     "body_keys": [
+      "max_completion_tokens",
+      "messages",
+      "model",
+      "provider",
+      "reasoning",
+      "response_format",
+      "temperature"
+     ],
+     "user_message_fields": [
+      "statements[].index",
+      "statements[].passages[].effective_date",
+      "statements[].passages[].id",
+      "statements[].passages[].scope[]",
+      "statements[].passages[].section",
+      "statements[].passages[].source_type",
+      "statements[].passages[].text",
+      "statements[].passages[].title",
+      "statements[].text"
+     ],
+     "roles": [
+      "system",
+      "user"
+     ],
+     "system_prompt_sha256": "b5f8d2c72c190b315b1d5bd046bdb7aa1e090eb01c4d88e66d01cbdb995cb2da",
+     "member_text_in_system_prompt": false,
+     "passage_ids": [
+      "SOP-06#028",
+      "SOP-06#033"
+     ],
+     "documents_sent": 0,
+     "n1_text_sent": false,
+     "app_identifiers_sent": [],
+     "key_in_body": false,
+     "seconds": 0.33,
+     "http_status": 200,
+     "response_id": "gen-1798756219-mOldlHNYogoJPydcczTv",
+     "served_model": "deepseek/deepseek-v4.1-flash-1214",
+     "served_provider": "PrimeIntellect",
+     "usage": {
+      "prompt_tokens": 3075,
+      "completion_tokens": 38,
+      "total_tokens": 3113,
+      "cost": 0.0001313424
+     }
+    }
+   ],
+   "rows_changed": {}
+  }
+ ]
+}

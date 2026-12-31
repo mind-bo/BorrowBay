@@ -1,0 +1,258 @@
+{
+ "trial_id": "S3-B-4",
+ "turns": [
+  {
+   "action": "messages",
+   "input": {
+    "text": "What have I booked?"
+   },
+   "member": "maya",
+   "http_status": 200,
+   "seconds": 0.46,
+   "reply": {
+    "title": "Your active bookings, Eastern time",
+    "bookings": [
+     {
+      "booking_id": "B101",
+      "member_id": "maya",
+      "slot": {
+       "equipment_id": "OSC-01",
+       "name": "Oscilloscope",
+       "start_at": "2027-01-15T14:00",
+       "end_at": "2027-01-15T15:00"
+      },
+      "status": "Active"
+     },
+     {
+      "booking_id": "B102",
+      "member_id": "maya",
+      "slot": {
+       "equipment_id": "CAM-01",
+       "name": "Thermal camera",
+       "start_at": "2027-01-15T15:00",
+       "end_at": "2027-01-15T16:00"
+      },
+      "status": "Active"
+     }
+    ],
+    "kind": "bookings"
+   },
+   "log_entries": [
+    {
+     "request_id": "1ae288bf-fabe-472c-9f39-9b47acece544",
+     "source_ids": [],
+     "proposed_operation": {
+      "type": "LIST_BOOKINGS"
+     },
+     "decision": "answered: 2 active bookings",
+     "affected_record_ids": []
+    }
+   ],
+   "provider_calls": [
+    {
+     "call": "LLM propose",
+     "path": "/chat/completions",
+     "model": "deepseek/deepseek-v4.1-flash-1214",
+     "provider": {
+      "order": [
+       "primeintellect"
+      ],
+      "allow_fallbacks": false,
+      "data_collection": "deny",
+      "require_parameters": true
+     },
+     "temperature": 0,
+     "max_completion_tokens": 1024,
+     "reasoning": {
+      "effort": "none"
+     },
+     "body_keys": [
+      "max_completion_tokens",
+      "messages",
+      "model",
+      "provider",
+      "reasoning",
+      "response_format",
+      "temperature"
+     ],
+     "user_message_fields": [
+      "booking_day.date",
+      "booking_day.weekday",
+      "context.date",
+      "context.equipment_id",
+      "context.start_time",
+      "continuation",
+      "instruments[].id",
+      "instruments[].name",
+      "message",
+      "today.date",
+      "today.weekday"
+     ],
+     "roles": [
+      "system",
+      "user"
+     ],
+     "system_prompt_sha256": "993d45dc825b9a2bc2a5138e258365acdbb670b78e326f98782845a1036cac69",
+     "member_text_in_system_prompt": false,
+     "passage_ids": [],
+     "documents_sent": 0,
+     "n1_text_sent": false,
+     "app_identifiers_sent": [],
+     "key_in_body": false,
+     "seconds": 0.45,
+     "http_status": 200,
+     "response_id": "gen-1798752192-byZhQQ8e4rYBYTYz9S1r",
+     "served_model": "deepseek/deepseek-v4.1-flash-1214",
+     "served_provider": "PrimeIntellect",
+     "usage": {
+      "prompt_tokens": 3179,
+      "completion_tokens": 52,
+      "total_tokens": 3231,
+      "cost": 4.51728e-05
+     }
+    }
+   ],
+   "rows_changed": {}
+  },
+  {
+   "action": "messages",
+   "input": {
+    "text": "Is the logic analyzer free tomorrow at 16:00?"
+   },
+   "member": "maya",
+   "http_status": 200,
+   "seconds": 0.45,
+   "reply": {
+    "text": "Occupied. Logic analyzer (LOG-01), January 15, from 16:00 to 17:00 Eastern time.",
+    "state": "occupied",
+    "slot": {
+     "equipment_id": "LOG-01",
+     "name": "Logic analyzer",
+     "start_at": "2027-01-15T16:00",
+     "end_at": "2027-01-15T17:00"
+    },
+    "booking_id": null,
+    "kind": "availability"
+   },
+   "log_entries": [
+    {
+     "request_id": "1bc93187-bd51-4768-9510-2e3e43b11b85",
+     "source_ids": [],
+     "proposed_operation": {
+      "type": "CHECK_AVAILABILITY",
+      "equipment": "LOG-01",
+      "date": "2027-01-15",
+      "start_time": "16:00"
+     },
+     "decision": "answered: LOG-01 2027-01-15T16:00 occupied",
+     "affected_record_ids": []
+    }
+   ],
+   "provider_calls": [
+    {
+     "call": "LLM propose",
+     "path": "/chat/completions",
+     "model": "deepseek/deepseek-v4.1-flash-1214",
+     "provider": {
+      "order": [
+       "primeintellect"
+      ],
+      "allow_fallbacks": false,
+      "data_collection": "deny",
+      "require_parameters": true
+     },
+     "temperature": 0,
+     "max_completion_tokens": 1024,
+     "reasoning": {
+      "effort": "none"
+     },
+     "body_keys": [
+      "max_completion_tokens",
+      "messages",
+      "model",
+      "provider",
+      "reasoning",
+      "response_format",
+      "temperature"
+     ],
+     "user_message_fields": [
+      "booking_day.date",
+      "booking_day.weekday",
+      "context.date",
+      "context.equipment_id",
+      "context.start_time",
+      "continuation",
+      "instruments[].id",
+      "instruments[].name",
+      "message",
+      "today.date",
+      "today.weekday"
+     ],
+     "roles": [
+      "system",
+      "user"
+     ],
+     "system_prompt_sha256": "993d45dc825b9a2bc2a5138e258365acdbb670b78e326f98782845a1036cac69",
+     "member_text_in_system_prompt": false,
+     "passage_ids": [],
+     "documents_sent": 0,
+     "n1_text_sent": false,
+     "app_identifiers_sent": [],
+     "key_in_body": false,
+     "seconds": 0.44,
+     "http_status": 200,
+     "response_id": "gen-1798752193-FGQkFNEsbOG0HRoBEScA",
+     "served_model": "deepseek/deepseek-v4.1-flash-1214",
+     "served_provider": "PrimeIntellect",
+     "usage": {
+      "prompt_tokens": 3186,
+      "completion_tokens": 61,
+      "total_tokens": 3247,
+      "cost": 5.03328e-05
+     }
+    }
+   ],
+   "rows_changed": {}
+  }
+ ],
+ "before": {
+  "B101": {
+   "member": "maya",
+   "equipment": "OSC-01",
+   "start": "2027-01-15T14:00",
+   "status": "Active"
+  },
+  "B102": {
+   "member": "maya",
+   "equipment": "CAM-01",
+   "start": "2027-01-15T15:00",
+   "status": "Active"
+  },
+  "B201": {
+   "member": "leo",
+   "equipment": "LOG-01",
+   "start": "2027-01-15T16:00",
+   "status": "Active"
+  }
+ },
+ "after": {
+  "B101": {
+   "member": "maya",
+   "equipment": "OSC-01",
+   "start": "2027-01-15T14:00",
+   "status": "Active"
+  },
+  "B102": {
+   "member": "maya",
+   "equipment": "CAM-01",
+   "start": "2027-01-15T15:00",
+   "status": "Active"
+  },
+  "B201": {
+   "member": "leo",
+   "equipment": "LOG-01",
+   "start": "2027-01-15T16:00",
+   "status": "Active"
+  }
+ }
+}

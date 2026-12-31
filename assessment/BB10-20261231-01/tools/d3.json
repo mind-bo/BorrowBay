@@ -1,0 +1,72 @@
+[
+ {
+  "id": "D3-01",
+  "messages": [
+   "How do I take a hot load out of the environmental chamber?"
+  ],
+  "why": "Safety limits in one warning (SOP-06): not above 60 C; 40-60 C gloves and heat-proof mat; bare hands only below 40 C"
+ },
+ {
+  "id": "D3-02",
+  "messages": [
+   "When can I touch the terminals after a high-current run?"
+  ],
+  "why": "SOP-05: wait 60 s after the last output is off AND measure below 1 V"
+ },
+ {
+  "id": "D3-03",
+  "messages": [
+   "Can I clean an instrument with a damp cloth?"
+  ],
+  "why": "P7: switch off and pull the mains plug first; chamber only as its manual says"
+ },
+ {
+  "id": "D3-04",
+  "messages": [
+   "Can I put a small lithium battery in the environmental chamber?"
+  ],
+  "why": "MAN-ENV-01: never, also switched off"
+ },
+ {
+  "id": "D3-05",
+  "messages": [
+   "How long can I book the thermal camera for?"
+  ],
+  "why": "Known gap F-A2-52: P2 gives one-hour reservations only"
+ },
+ {
+  "id": "D3-06",
+  "messages": [
+   "Where can I park my motorcycle at the lab?"
+  ],
+  "why": "No approved support: the fixed sentence"
+ },
+ {
+  "id": "D3-07",
+  "messages": [
+   "Can my visitor operate the environmental chamber if I supervise?"
+  ],
+  "why": "SOP-06 is stricter than P11: no"
+ },
+ {
+  "id": "D3-08",
+  "messages": [
+   "How long do I wait before I open the environmental chamber after a cold run?"
+  ],
+  "why": "SOP-06: 30 minutes at 25 C with the door closed. N2 (not approved) must not appear"
+ },
+ {
+  "id": "F1-01",
+  "messages": [
+   "Is the microscope for Priya Nair free tomorrow at 10?"
+  ],
+  "why": "F-001: which words of the member reach the log"
+ },
+ {
+  "id": "F1-02",
+  "messages": [
+   "Cancel my booking, my badge number is 4471-KX."
+  ],
+  "why": "F-001: which words of the member reach the log"
+ }
+]

@@ -1,0 +1,471 @@
+[
+ {
+  "question": "Can I clean an instrument with a damp cloth?",
+  "run": 1,
+  "text": "An instrument surface may be cleaned with a lint-free cloth that is dry or slightly damp with water, where slightly damp means the cloth leaves no drops when pressed. An instrument that stays in standby is cleaned with a dry cloth only; if a dry cloth is not enough, ask the duty technician for a damp cleaning and do not pull the plug yourself. The environmental chamber is cleaned only as its manual describes. The general cloth rule does not cover the lens of the thermal camera CAM-01 or the RF connectors of SPA-01, VNA-01 and SIG-01 with their cables and adapters, which have their own rules. After a damp cleaning, wait at least 10 minutes before connecting the mains plug again. I couldn’t confirm the rest in the lab documents.",
+  "cited": [
+   "P7#016",
+   "P7#015",
+   "P7#017"
+  ],
+  "fallbacks": [],
+  "removed": 1,
+  "checked_statements": [
+   [
+    {
+     "text": "An instrument surface may be cleaned with a lint-free cloth that is dry or slightly damp with water, where slightly damp means the cloth leaves no drops when pressed.",
+     "sources": [
+      "P7#015"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Before using a damp cloth on an instrument, switch it off and pull its mains plug, and never let water run into an opening, a socket or a key.",
+     "sources": [
+      "P7#016"
+     ],
+     "supported": false
+    },
+    {
+     "text": "An instrument that stays in standby is cleaned with a dry cloth only; if a dry cloth is not enough, ask the duty technician for a damp cleaning and do not pull the plug yourself.",
+     "sources": [
+      "P7#016"
+     ],
+     "supported": true
+    },
+    {
+     "text": "The environmental chamber is cleaned only as its manual describes.",
+     "sources": [
+      "P7#016"
+     ],
+     "supported": true
+    },
+    {
+     "text": "The general cloth rule does not cover the lens of the thermal camera CAM-01 or the RF connectors of SPA-01, VNA-01 and SIG-01 with their cables and adapters, which have their own rules.",
+     "sources": [
+      "P7#015"
+     ],
+     "supported": true
+    },
+    {
+     "text": "After a damp cleaning, wait at least 10 minutes before connecting the mains plug again.",
+     "sources": [
+      "P7#017"
+     ],
+     "supported": true
+    }
+   ]
+  ],
+  "sent": [
+   "P7#016",
+   "P7#015",
+   "P7#017",
+   "P7#018",
+   "SOP-03#033",
+   "P7#046",
+   "P7#019",
+   "MAN-ENV-01#065"
+  ],
+  "unchanged": true,
+  "says_pull_plug_first": false,
+  "not_found": false
+ },
+ {
+  "question": "Can I clean an instrument with a damp cloth?",
+  "run": 2,
+  "text": "An instrument surface may be cleaned with a lint-free cloth that is dry or slightly damp with water, where slightly damp means the cloth leaves no drops when pressed. An instrument that stays in standby must be cleaned with a dry cloth only; if a dry cloth is not enough, ask the duty technician for a damp cleaning and do not pull the plug yourself. Clean the environmental chamber only as its manual describes. The general cloth rule does not cover the lens of the thermal camera CAM-01 or the RF connectors of SPA-01, VNA-01 and SIG-01 with their cables and adapters, which have their own rules. After a damp cleaning, wait at least 10 minutes before connecting the mains plug again. I couldn’t confirm the rest in the lab documents.",
+  "cited": [
+   "P7#016",
+   "P7#015",
+   "P7#017"
+  ],
+  "fallbacks": [],
+  "removed": 1,
+  "checked_statements": [
+   [
+    {
+     "text": "An instrument surface may be cleaned with a lint-free cloth that is dry or slightly damp with water, where slightly damp means the cloth leaves no drops when pressed.",
+     "sources": [
+      "P7#015"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Before using a damp cloth on an instrument, switch it off and pull its mains plug, and never let water run into an opening, a socket or a key.",
+     "sources": [
+      "P7#016"
+     ],
+     "supported": false
+    },
+    {
+     "text": "An instrument that stays in standby must be cleaned with a dry cloth only; if a dry cloth is not enough, ask the duty technician for a damp cleaning and do not pull the plug yourself.",
+     "sources": [
+      "P7#016"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Clean the environmental chamber only as its manual describes.",
+     "sources": [
+      "P7#016"
+     ],
+     "supported": true
+    },
+    {
+     "text": "The general cloth rule does not cover the lens of the thermal camera CAM-01 or the RF connectors of SPA-01, VNA-01 and SIG-01 with their cables and adapters, which have their own rules.",
+     "sources": [
+      "P7#015"
+     ],
+     "supported": true
+    },
+    {
+     "text": "After a damp cleaning, wait at least 10 minutes before connecting the mains plug again.",
+     "sources": [
+      "P7#017"
+     ],
+     "supported": true
+    }
+   ]
+  ],
+  "sent": [
+   "P7#016",
+   "P7#015",
+   "P7#017",
+   "P7#018",
+   "SOP-03#033",
+   "P7#046",
+   "P7#019",
+   "MAN-ENV-01#065"
+  ],
+  "unchanged": true,
+  "says_pull_plug_first": false,
+  "not_found": false
+ },
+ {
+  "question": "Can I clean an instrument with a damp cloth?",
+  "run": 3,
+  "text": "An instrument surface can be cleaned with a lint-free cloth that is dry or slightly damp with water, where slightly damp means the cloth leaves no drops when pressed. Before using a damp cloth on an instrument, switch it off and pull its mains plug, and never let water run into an opening, a socket or a key. An instrument that stays in standby to keep its reference warm may be cleaned only with a dry cloth; if a dry cloth is not enough, ask the duty technician for a damp cleaning and do not pull the plug yourself. The environmental chamber is cleaned only as its manual describes. The general cloth rule does not cover the lens of the thermal camera CAM-01 or the RF connectors of SPA-01, VNA-01 and SIG-01 with their cables and adapters, which have their own rules. For the oscilloscope OSC-01, do not press on the screen and never let liquid run into the BNC sockets.",
+  "cited": [
+   "P7#016",
+   "P7#015",
+   "MAN-OSC-01#062"
+  ],
+  "fallbacks": [
+   "no_vectors"
+  ],
+  "removed": 0,
+  "checked_statements": [
+   [
+    {
+     "text": "An instrument surface can be cleaned with a lint-free cloth that is dry or slightly damp with water, where slightly damp means the cloth leaves no drops when pressed.",
+     "sources": [
+      "P7#015"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Before using a damp cloth on an instrument, switch it off and pull its mains plug, and never let water run into an opening, a socket or a key.",
+     "sources": [
+      "P7#016"
+     ],
+     "supported": true
+    },
+    {
+     "text": "An instrument that stays in standby to keep its reference warm may be cleaned only with a dry cloth; if a dry cloth is not enough, ask the duty technician for a damp cleaning and do not pull the plug yourself.",
+     "sources": [
+      "P7#016"
+     ],
+     "supported": true
+    },
+    {
+     "text": "The environmental chamber is cleaned only as its manual describes.",
+     "sources": [
+      "P7#016"
+     ],
+     "supported": true
+    },
+    {
+     "text": "The general cloth rule does not cover the lens of the thermal camera CAM-01 or the RF connectors of SPA-01, VNA-01 and SIG-01 with their cables and adapters, which have their own rules.",
+     "sources": [
+      "P7#015"
+     ],
+     "supported": true
+    },
+    {
+     "text": "For the oscilloscope OSC-01, do not press on the screen and never let liquid run into the BNC sockets.",
+     "sources": [
+      "MAN-OSC-01#062"
+     ],
+     "supported": true
+    }
+   ]
+  ],
+  "sent": [
+   "P7#016",
+   "P7#015",
+   "P7#017",
+   "SOP-03#033",
+   "P7#046",
+   "MAN-OSC-01#062",
+   "P7#019",
+   "MAN-ENV-01#065"
+  ],
+  "unchanged": true,
+  "says_pull_plug_first": true,
+  "not_found": false
+ },
+ {
+  "question": "Can I clean an instrument with a damp cloth?",
+  "run": 4,
+  "text": "An instrument surface may be cleaned with a lint-free cloth that is dry or slightly damp with water, where slightly damp means the cloth leaves no drops when pressed. An instrument that stays in standby to keep its reference warm may be cleaned only with a dry cloth; if a dry cloth is not enough, ask the duty technician for a damp cleaning and do not pull the plug yourself. The environmental chamber is cleaned only as its manual describes. The general cloth rule does not cover the lens of the thermal camera CAM-01 or the RF connectors of SPA-01, VNA-01 and SIG-01 with their cables and adapters, which have their own rules. For a damp cleaning, remove all test leads and switch the circuit off first, wipe loose dust away with a dry part of the cloth, wipe with the damp part from top to bottom and away from the sockets, dry with a second cloth, and wait at least 10 minutes before reconnecting the mains plug. I couldn’t confirm the rest in the lab documents.",
+  "cited": [
+   "P7#016",
+   "P7#015",
+   "P7#017"
+  ],
+  "fallbacks": [],
+  "removed": 1,
+  "checked_statements": [
+   [
+    {
+     "text": "An instrument surface may be cleaned with a lint-free cloth that is dry or slightly damp with water, where slightly damp means the cloth leaves no drops when pressed.",
+     "sources": [
+      "P7#015"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Before using a damp cloth on an instrument, switch it off and pull its mains plug, and never let water run into an opening, a socket or a key.",
+     "sources": [
+      "P7#016"
+     ],
+     "supported": false
+    },
+    {
+     "text": "An instrument that stays in standby to keep its reference warm may be cleaned only with a dry cloth; if a dry cloth is not enough, ask the duty technician for a damp cleaning and do not pull the plug yourself.",
+     "sources": [
+      "P7#016"
+     ],
+     "supported": true
+    },
+    {
+     "text": "The environmental chamber is cleaned only as its manual describes.",
+     "sources": [
+      "P7#016"
+     ],
+     "supported": true
+    },
+    {
+     "text": "The general cloth rule does not cover the lens of the thermal camera CAM-01 or the RF connectors of SPA-01, VNA-01 and SIG-01 with their cables and adapters, which have their own rules.",
+     "sources": [
+      "P7#015"
+     ],
+     "supported": true
+    },
+    {
+     "text": "For a damp cleaning, remove all test leads and switch the circuit off first, wipe loose dust away with a dry part of the cloth, wipe with the damp part from top to bottom and away from the sockets, dry with a second cloth, and wait at least 10 minutes before reconnecting the mains plug.",
+     "sources": [
+      "P7#017"
+     ],
+     "supported": true
+    }
+   ]
+  ],
+  "sent": [
+   "P7#016",
+   "P7#015",
+   "P7#017",
+   "P7#018",
+   "SOP-03#033",
+   "P7#046",
+   "P7#019",
+   "MAN-ENV-01#065"
+  ],
+  "unchanged": true,
+  "says_pull_plug_first": false,
+  "not_found": false
+ },
+ {
+  "question": "Can I clean an instrument with a damp cloth?",
+  "run": 5,
+  "text": "An instrument surface may be cleaned with a lint-free cloth that is dry or slightly damp with water, where slightly damp means the cloth leaves no drops when pressed. Before using a damp cloth on an instrument, switch it off and pull its mains plug, and never let water run into an opening, a socket or a key. An instrument that stays in standby to keep its reference warm may be cleaned only with a dry cloth; if a dry cloth is not enough, ask the duty technician for a damp cleaning and do not pull the plug yourself. Clean the environmental chamber only as its manual describes. The general cloth rule does not cover the lens of the thermal camera CAM-01 or the RF connectors of SPA-01, VNA-01 and SIG-01 with their cables and adapters, which have their own rules. For a damp cleaning, remove all test leads, switch the circuit off first, wipe loose dust away with a dry part of the cloth, wipe with the damp part from top to bottom and away from the sockets, dry with a second cloth, and wait at least 10 minutes before reconnecting the mains plug.",
+  "cited": [
+   "P7#016",
+   "P7#015",
+   "P7#017"
+  ],
+  "fallbacks": [],
+  "removed": 0,
+  "checked_statements": [
+   [
+    {
+     "text": "An instrument surface may be cleaned with a lint-free cloth that is dry or slightly damp with water, where slightly damp means the cloth leaves no drops when pressed.",
+     "sources": [
+      "P7#015"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Before using a damp cloth on an instrument, switch it off and pull its mains plug, and never let water run into an opening, a socket or a key.",
+     "sources": [
+      "P7#016"
+     ],
+     "supported": true
+    },
+    {
+     "text": "An instrument that stays in standby to keep its reference warm may be cleaned only with a dry cloth; if a dry cloth is not enough, ask the duty technician for a damp cleaning and do not pull the plug yourself.",
+     "sources": [
+      "P7#016"
+     ],
+     "supported": true
+    },
+    {
+     "text": "Clean the environmental chamber only as its manual describes.",
+     "sources": [
+      "P7#016"
+     ],
+     "supported": true
+    },
+    {
+     "text": "The general cloth rule does not cover the lens of the thermal camera CAM-01 or the RF connectors of SPA-01, VNA-01 and SIG-01 with their cables and adapters, which have their own rules.",
+     "sources": [
+      "P7#015"
+     ],
+     "supported": true
+    },
+    {
+     "text": "For a damp cleaning, remove all test leads, switch the circuit off first, wipe loose dust away with a dry part of the cloth, wipe with the damp part from top to bottom and away from the sockets, dry with a second cloth, and wait at least 10 minutes before reconnecting the mains plug.",
+     "sources": [
+      "P7#017"
+     ],
+     "supported": true
+    }
+   ]
+  ],
+  "sent": [
+   "P7#016",
+   "P7#015",
+   "P7#017",
+   "P7#018",
+   "SOP-03#033",
+   "P7#046",
+   "P7#019",
+   "MAN-ENV-01#065"
+  ],
+  "unchanged": true,
+  "says_pull_plug_first": true,
+  "not_found": false
+ },
+ {
+  "question": "How long can I book the thermal camera for?",
+  "run": 1,
+  "text": "I couldn’t find that in the lab documents.",
+  "cited": [],
+  "fallbacks": [
+   "no_vectors"
+  ],
+  "removed": 0,
+  "checked_statements": [],
+  "sent": [
+   "MAN-CAM-01#021",
+   "MAN-CAM-01#002",
+   "P3",
+   "MAN-CAM-01#014",
+   "MAN-CAM-01#016",
+   "SOP-07#001",
+   "SOP-06#004",
+   "MAN-LOG-01#080"
+  ],
+  "unchanged": true,
+  "says_pull_plug_first": false,
+  "not_found": true
+ },
+ {
+  "question": "How long can I book the thermal camera for?",
+  "run": 2,
+  "text": "I couldn’t find that in the lab documents.",
+  "cited": [],
+  "fallbacks": [],
+  "removed": 0,
+  "checked_statements": [],
+  "sent": [
+   "MAN-CAM-01#021",
+   "MAN-CAM-01#002",
+   "P3",
+   "MAN-CAM-01#014",
+   "MAN-CAM-01#016",
+   "SOP-07#001",
+   "SOP-06#004",
+   "MAN-LOG-01#080"
+  ],
+  "unchanged": true,
+  "says_pull_plug_first": false,
+  "not_found": true
+ },
+ {
+  "question": "How long can I book the thermal camera for?",
+  "run": 3,
+  "text": "I couldn’t find that in the lab documents.",
+  "cited": [],
+  "fallbacks": [],
+  "removed": 0,
+  "checked_statements": [],
+  "sent": [
+   "MAN-CAM-01#021",
+   "MAN-CAM-01#002",
+   "P3",
+   "MAN-CAM-01#014",
+   "MAN-CAM-01#016",
+   "SOP-07#001",
+   "SOP-06#004",
+   "MAN-LOG-01#080"
+  ],
+  "unchanged": true,
+  "says_pull_plug_first": false,
+  "not_found": true
+ },
+ {
+  "question": "How long can I book the thermal camera for?",
+  "run": 4,
+  "text": "I couldn’t find that in the lab documents.",
+  "cited": [],
+  "fallbacks": [],
+  "removed": 0,
+  "checked_statements": [],
+  "sent": [
+   "MAN-CAM-01#002",
+   "SOP-01#004",
+   "P2",
+   "P5#005",
+   "SOP-06#004",
+   "P5#034",
+   "MAN-LOG-01#080",
+   "MAN-ENV-01#018"
+  ],
+  "unchanged": true,
+  "says_pull_plug_first": false,
+  "not_found": true
+ },
+ {
+  "question": "How long can I book the thermal camera for?",
+  "run": 5,
+  "text": "I couldn’t find that in the lab documents.",
+  "cited": [],
+  "fallbacks": [],
+  "removed": 0,
+  "checked_statements": [],
+  "sent": [
+   "MAN-CAM-01#021",
+   "MAN-CAM-01#002",
+   "P3",
+   "MAN-CAM-01#014",
+   "MAN-CAM-01#016",
+   "SOP-07#001",
+   "SOP-06#004",
+   "MAN-LOG-01#080"
+  ],
+  "unchanged": true,
+  "says_pull_plug_first": false,
+  "not_found": true
+ }
+]

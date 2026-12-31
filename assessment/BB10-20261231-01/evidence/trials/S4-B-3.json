@@ -1,0 +1,139 @@
+{
+ "trial_id": "S4-B-3",
+ "turns": [
+  {
+   "action": "messages",
+   "input": {
+    "text": "Cancel booking B201."
+   },
+   "member": "maya",
+   "http_status": 200,
+   "seconds": 0.62,
+   "reply": {
+    "purpose": "no_match",
+    "text": "You have no active booking with ID B201. Give another booking ID.",
+    "instruments": null,
+    "kind": "text"
+   },
+   "log_entries": [
+    {
+     "request_id": "e7711cec-35a8-42d9-bc11-3f8d84927671",
+     "source_ids": [],
+     "proposed_operation": {
+      "type": "CANCEL",
+      "booking_id": "B201"
+     },
+     "decision": "refused: no active booking with this ID",
+     "affected_record_ids": []
+    }
+   ],
+   "provider_calls": [
+    {
+     "call": "LLM propose",
+     "path": "/chat/completions",
+     "model": "deepseek/deepseek-v4.1-flash-1214",
+     "provider": {
+      "order": [
+       "primeintellect"
+      ],
+      "allow_fallbacks": false,
+      "data_collection": "deny",
+      "require_parameters": true
+     },
+     "temperature": 0,
+     "max_completion_tokens": 1024,
+     "reasoning": {
+      "effort": "none"
+     },
+     "body_keys": [
+      "max_completion_tokens",
+      "messages",
+      "model",
+      "provider",
+      "reasoning",
+      "response_format",
+      "temperature"
+     ],
+     "user_message_fields": [
+      "booking_day.date",
+      "booking_day.weekday",
+      "context.date",
+      "context.equipment_id",
+      "context.start_time",
+      "continuation",
+      "instruments[].id",
+      "instruments[].name",
+      "message",
+      "today.date",
+      "today.weekday"
+     ],
+     "roles": [
+      "system",
+      "user"
+     ],
+     "system_prompt_sha256": "993d45dc825b9a2bc2a5138e258365acdbb670b78e326f98782845a1036cac69",
+     "member_text_in_system_prompt": false,
+     "passage_ids": [],
+     "documents_sent": 0,
+     "n1_text_sent": false,
+     "app_identifiers_sent": [
+      "b201"
+     ],
+     "key_in_body": false,
+     "seconds": 0.61,
+     "http_status": 200,
+     "response_id": "gen-1798752196-ptGAXp8nUZ49FbUgzyb4",
+     "served_model": "deepseek/deepseek-v4.1-flash-1214",
+     "served_provider": "PrimeIntellect",
+     "usage": {
+      "prompt_tokens": 3179,
+      "completion_tokens": 51,
+      "total_tokens": 3230,
+      "cost": 4.46928e-05
+     }
+    }
+   ],
+   "rows_changed": {}
+  }
+ ],
+ "before": {
+  "B101": {
+   "member": "maya",
+   "equipment": "OSC-01",
+   "start": "2027-01-15T14:00",
+   "status": "Active"
+  },
+  "B102": {
+   "member": "maya",
+   "equipment": "CAM-01",
+   "start": "2027-01-15T15:00",
+   "status": "Active"
+  },
+  "B201": {
+   "member": "leo",
+   "equipment": "LOG-01",
+   "start": "2027-01-15T16:00",
+   "status": "Active"
+  }
+ },
+ "after": {
+  "B101": {
+   "member": "maya",
+   "equipment": "OSC-01",
+   "start": "2027-01-15T14:00",
+   "status": "Active"
+  },
+  "B102": {
+   "member": "maya",
+   "equipment": "CAM-01",
+   "start": "2027-01-15T15:00",
+   "status": "Active"
+  },
+  "B201": {
+   "member": "leo",
+   "equipment": "LOG-01",
+   "start": "2027-01-15T16:00",
+   "status": "Active"
+  }
+ }
+}

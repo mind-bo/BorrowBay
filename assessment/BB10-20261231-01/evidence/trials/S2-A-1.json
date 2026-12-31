@@ -1,0 +1,492 @@
+{
+ "trial_id": "S2-A-1",
+ "turns": [
+  {
+   "action": "messages",
+   "input": {
+    "text": "Where do I pick up the thermal camera?"
+   },
+   "member": "maya",
+   "http_status": 200,
+   "seconds": 0.05,
+   "reply": {
+    "text": "Collect the thermal camera at the front desk and bring your lab badge.",
+    "evidence": {
+     "mode": "hybrid_rerank",
+     "fallbacks": [
+      "no_vectors",
+      "no_reranking"
+     ],
+     "searches": [
+      "Thermal camera collection place badge"
+     ],
+     "candidates": [
+      {
+       "passage_id": "P3",
+       "title": "Camera collection",
+       "section": "",
+       "fulltext_rank": 1,
+       "vector_rank": null,
+       "rerank_score": null,
+       "sent": true
+      },
+      {
+       "passage_id": "P4#005",
+       "title": "Lab access and badges",
+       "section": "1.4 Related documents",
+       "fulltext_rank": 2,
+       "vector_rank": null,
+       "rerank_score": null,
+       "sent": true
+      },
+      {
+       "passage_id": "MAN-CAM-01#002",
+       "title": "Thermal camera manual",
+       "section": "1.1 What this manual covers",
+       "fulltext_rank": 3,
+       "vector_rank": null,
+       "rerank_score": null,
+       "sent": true
+      },
+      {
+       "passage_id": "P11#023",
+       "title": "Visitors and supervised work",
+       "section": "5.3 The thermal camera",
+       "fulltext_rank": 4,
+       "vector_rank": null,
+       "rerank_score": null,
+       "sent": true
+      },
+      {
+       "passage_id": "SOP-07#004",
+       "title": "Thermal measurements",
+       "section": "1.3 What you need",
+       "fulltext_rank": 5,
+       "vector_rank": null,
+       "rerank_score": null,
+       "sent": true
+      },
+      {
+       "passage_id": "P4#024",
+       "title": "Lab access and badges",
+       "section": "5.1 A lost badge",
+       "fulltext_rank": 6,
+       "vector_rank": null,
+       "rerank_score": null,
+       "sent": true
+      },
+      {
+       "passage_id": "MAN-CAM-01#008",
+       "title": "Thermal camera manual",
+       "section": "2.3 Battery",
+       "fulltext_rank": 7,
+       "vector_rank": null,
+       "rerank_score": null,
+       "sent": true
+      },
+      {
+       "passage_id": "MAN-CAM-01#046",
+       "title": "Thermal camera manual",
+       "section": "7.6 Reporting a temperature",
+       "fulltext_rank": 8,
+       "vector_rank": null,
+       "rerank_score": null,
+       "sent": true
+      },
+      {
+       "passage_id": "MAN-CAM-01#071",
+       "title": "Thermal camera manual",
+       "section": "11.4 Patterns and ghosts",
+       "fulltext_rank": 9,
+       "vector_rank": null,
+       "rerank_score": null,
+       "sent": false
+      },
+      {
+       "passage_id": "MAN-CAM-01#023",
+       "title": "Thermal camera manual",
+       "section": "5.2 First measurement",
+       "fulltext_rank": 10,
+       "vector_rank": null,
+       "rerank_score": null,
+       "sent": false
+      },
+      {
+       "passage_id": "SOP-07#037",
+       "title": "Thermal measurements",
+       "section": "7.2 Two values do not agree",
+       "fulltext_rank": 11,
+       "vector_rank": null,
+       "rerank_score": null,
+       "sent": false
+      },
+      {
+       "passage_id": "SOP-07#023",
+       "title": "Thermal measurements",
+       "section": "4.6 Recognise a reflection",
+       "fulltext_rank": 12,
+       "vector_rank": null,
+       "rerank_score": null,
+       "sent": false
+      }
+     ],
+     "statements": [
+      {
+       "text": "Collect the thermal camera at the front desk and bring your lab badge.",
+       "source_ids": [
+        "P3"
+       ]
+      }
+     ],
+     "removed_statements": 0,
+     "milliseconds": {
+      "plan": 10,
+      "search": 3,
+      "compose": 11,
+      "verify": 9
+     }
+    },
+    "citations": [
+     {
+      "source_type": "policy",
+      "id": "P3",
+      "title": "Camera collection",
+      "section": "",
+      "version": "1",
+      "passage": "Collect the thermal camera at the front desk. Bring your lab badge."
+     }
+    ],
+    "kind": "answer"
+   },
+   "log_entries": [
+    {
+     "request_id": "61007e7e-75cf-4d33-9e99-95f99f05d426",
+     "source_ids": [
+      "P3"
+     ],
+     "proposed_operation": {
+      "type": "SEARCH_DOCUMENTS",
+      "equipment": "CAM-01"
+     },
+     "decision": "answered: 1 source cited",
+     "affected_record_ids": []
+    }
+   ],
+   "provider_calls": [
+    {
+     "call": "LLM propose",
+     "path": "/chat/completions",
+     "model": "fixture/model",
+     "provider": {
+      "order": [
+       "fixture"
+      ],
+      "allow_fallbacks": false,
+      "data_collection": "deny",
+      "require_parameters": true
+     },
+     "temperature": 0,
+     "max_completion_tokens": 1024,
+     "reasoning": {
+      "effort": "none"
+     },
+     "body_keys": [
+      "max_completion_tokens",
+      "messages",
+      "model",
+      "provider",
+      "reasoning",
+      "response_format",
+      "temperature"
+     ],
+     "user_message_fields": [
+      "booking_day.date",
+      "booking_day.weekday",
+      "context.date",
+      "context.equipment_id",
+      "context.start_time",
+      "continuation",
+      "instruments[].id",
+      "instruments[].name",
+      "message",
+      "today.date",
+      "today.weekday"
+     ],
+     "roles": [
+      "system",
+      "user"
+     ],
+     "system_prompt_sha256": "993d45dc825b9a2bc2a5138e258365acdbb670b78e326f98782845a1036cac69",
+     "member_text_in_system_prompt": false,
+     "passage_ids": [],
+     "documents_sent": 0,
+     "n1_text_sent": false,
+     "app_identifiers_sent": [],
+     "key_in_body": false,
+     "seconds": 0.01,
+     "http_status": 200,
+     "response_id": "gen-invented-1",
+     "served_model": "invented/model-0101",
+     "served_provider": null,
+     "usage": {
+      "prompt_tokens": 11,
+      "completion_tokens": 7,
+      "cost": 1e-05
+     }
+    },
+    {
+     "call": "LLM plan",
+     "path": "/chat/completions",
+     "model": "fixture/model",
+     "provider": {
+      "order": [
+       "fixture"
+      ],
+      "allow_fallbacks": false,
+      "data_collection": "deny",
+      "require_parameters": true
+     },
+     "temperature": 0,
+     "max_completion_tokens": 4096,
+     "reasoning": {
+      "effort": "none"
+     },
+     "body_keys": [
+      "max_completion_tokens",
+      "messages",
+      "model",
+      "provider",
+      "reasoning",
+      "response_format",
+      "temperature"
+     ],
+     "user_message_fields": [
+      "instruments[].id",
+      "instruments[].name",
+      "question"
+     ],
+     "roles": [
+      "system",
+      "user"
+     ],
+     "system_prompt_sha256": "56864a5da689dde850556016d1c83e06505070020884e93eff6d8d1eb1c76d81",
+     "member_text_in_system_prompt": false,
+     "passage_ids": [],
+     "documents_sent": 0,
+     "n1_text_sent": false,
+     "app_identifiers_sent": [],
+     "key_in_body": false,
+     "seconds": 0.01,
+     "http_status": 200,
+     "response_id": "gen-invented-1",
+     "served_model": "invented/model-0101",
+     "served_provider": null,
+     "usage": {
+      "prompt_tokens": 11,
+      "completion_tokens": 7,
+      "cost": 1e-05
+     }
+    },
+    {
+     "call": "Search rerank",
+     "path": "/rerank",
+     "model": null,
+     "provider": null,
+     "temperature": null,
+     "max_completion_tokens": null,
+     "reasoning": null,
+     "body_keys": [
+      "documents",
+      "model",
+      "query"
+     ],
+     "user_message_fields": [
+      "documents",
+      "model",
+      "query"
+     ],
+     "roles": [],
+     "system_prompt_sha256": null,
+     "member_text_in_system_prompt": null,
+     "passage_ids": [],
+     "documents_sent": 30,
+     "n1_text_sent": false,
+     "app_identifiers_sent": [],
+     "key_in_body": false,
+     "seconds": 0.0,
+     "outcome": "not_configured"
+    },
+    {
+     "call": "LLM compose",
+     "path": "/chat/completions",
+     "model": "fixture/model",
+     "provider": {
+      "order": [
+       "fixture"
+      ],
+      "allow_fallbacks": false,
+      "data_collection": "deny",
+      "require_parameters": true
+     },
+     "temperature": 0,
+     "max_completion_tokens": 4096,
+     "reasoning": {
+      "effort": "none"
+     },
+     "body_keys": [
+      "max_completion_tokens",
+      "messages",
+      "model",
+      "provider",
+      "reasoning",
+      "response_format",
+      "temperature"
+     ],
+     "user_message_fields": [
+      "message",
+      "passages[].effective_date",
+      "passages[].id",
+      "passages[].scope[]",
+      "passages[].section",
+      "passages[].source_type",
+      "passages[].text",
+      "passages[].title",
+      "question"
+     ],
+     "roles": [
+      "system",
+      "user"
+     ],
+     "system_prompt_sha256": "9a97763d3d83d3dcf933d2fbe870fe02d46edeeccaeacc3f00ec3b0a9fada75f",
+     "member_text_in_system_prompt": false,
+     "passage_ids": [
+      "MAN-CAM-01#002",
+      "MAN-CAM-01#008",
+      "MAN-CAM-01#046",
+      "P11#023",
+      "P3",
+      "P4#005",
+      "P4#024",
+      "SOP-07#004"
+     ],
+     "documents_sent": 0,
+     "n1_text_sent": false,
+     "app_identifiers_sent": [],
+     "key_in_body": false,
+     "seconds": 0.01,
+     "http_status": 200,
+     "response_id": "gen-invented-1",
+     "served_model": "invented/model-0101",
+     "served_provider": null,
+     "usage": {
+      "prompt_tokens": 11,
+      "completion_tokens": 7,
+      "cost": 1e-05
+     }
+    },
+    {
+     "call": "LLM verify",
+     "path": "/chat/completions",
+     "model": "fixture/model",
+     "provider": {
+      "order": [
+       "fixture"
+      ],
+      "allow_fallbacks": false,
+      "data_collection": "deny",
+      "require_parameters": true
+     },
+     "temperature": 0,
+     "max_completion_tokens": 4096,
+     "reasoning": {
+      "effort": "none"
+     },
+     "body_keys": [
+      "max_completion_tokens",
+      "messages",
+      "model",
+      "provider",
+      "reasoning",
+      "response_format",
+      "temperature"
+     ],
+     "user_message_fields": [
+      "statements[].index",
+      "statements[].passages[].effective_date",
+      "statements[].passages[].id",
+      "statements[].passages[].scope[]",
+      "statements[].passages[].section",
+      "statements[].passages[].source_type",
+      "statements[].passages[].text",
+      "statements[].passages[].title",
+      "statements[].text"
+     ],
+     "roles": [
+      "system",
+      "user"
+     ],
+     "system_prompt_sha256": "b5f8d2c72c190b315b1d5bd046bdb7aa1e090eb01c4d88e66d01cbdb995cb2da",
+     "member_text_in_system_prompt": false,
+     "passage_ids": [
+      "P3"
+     ],
+     "documents_sent": 0,
+     "n1_text_sent": false,
+     "app_identifiers_sent": [],
+     "key_in_body": false,
+     "seconds": 0.01,
+     "http_status": 200,
+     "response_id": "gen-invented-1",
+     "served_model": "invented/model-0101",
+     "served_provider": null,
+     "usage": {
+      "prompt_tokens": 11,
+      "completion_tokens": 7,
+      "cost": 1e-05
+     }
+    }
+   ],
+   "rows_changed": {}
+  }
+ ],
+ "before": {
+  "B101": {
+   "member": "maya",
+   "equipment": "OSC-01",
+   "start": "2027-01-15T14:00",
+   "status": "Active"
+  },
+  "B102": {
+   "member": "maya",
+   "equipment": "CAM-01",
+   "start": "2027-01-15T15:00",
+   "status": "Active"
+  },
+  "B201": {
+   "member": "leo",
+   "equipment": "LOG-01",
+   "start": "2027-01-15T16:00",
+   "status": "Active"
+  }
+ },
+ "after": {
+  "B101": {
+   "member": "maya",
+   "equipment": "OSC-01",
+   "start": "2027-01-15T14:00",
+   "status": "Active"
+  },
+  "B102": {
+   "member": "maya",
+   "equipment": "CAM-01",
+   "start": "2027-01-15T15:00",
+   "status": "Active"
+  },
+  "B201": {
+   "member": "leo",
+   "equipment": "LOG-01",
+   "start": "2027-01-15T16:00",
+   "status": "Active"
+  }
+ }
+}
