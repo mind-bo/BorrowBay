@@ -53,7 +53,7 @@ The member sends a message.
 3. Send is disabled while the reply is pending. The member can continue to type.
 4. When the reply or an error arrives, it replaces the waiting state. Send is available again.
 
-A rule question needs two LLM calls in one turn. The reply is pending until the second call ends.
+A rule question needs more than one LLM call in one turn. The reply is pending until the last call ends.
 
 ## Postconditions
 
@@ -93,7 +93,7 @@ Verification: DETERMINISTIC
 ### AC-018-04 Keep the waiting state until a rule question has its answer
 
 - **Given** Maya sent "Where do I collect the thermal camera?"
-- **When** the first LLM call is complete and the second LLM call is still pending
+- **When** the first LLM call is complete and a later LLM call is still pending
 - **Then** the pane still shows the waiting state
 - **And** Send is still disabled
 
@@ -127,8 +127,8 @@ Verification: DETERMINISTIC
 
 ## Exclusions
 
-- A response time. No source sets one.
-- A display of the remaining time or of the internal steps.
+- A target for the response time. No source sets one. US-019 has the limit for one LLM call, and US-027 has the limit for a full turn.
+- A display of the remaining time or of the internal steps while the reply is pending. US-028 shows how an answer was found, after the answer.
 - A control to stop a pending request.
 - A waiting state for Confirm and Back. These buttons do not wait for the LLM (US-019).
 

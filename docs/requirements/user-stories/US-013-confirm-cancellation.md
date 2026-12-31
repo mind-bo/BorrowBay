@@ -13,7 +13,7 @@ nfrs: [NFR-01, NFR-03, NFR-04, NFR-09, NFR-10]
 constraints: [ARC-03, ARC-04, ARC-06]
 entities: [Member, Instrument, Booking, Session, Pending action]
 transitions: ["Cancellation review -> Cancelled"]
-screens: [09b-cancelled]
+screens: [07d-already-closed, 09b-cancelled, 14b-save-failure, 14e-no-answer-confirm]
 journeys: [UJ-01, UJ-06]
 ai_capabilities: []
 depends_on:

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Slot rules · BorrowBay</title>
+  <link rel="stylesheet" href="../borrowbay.css">
+  <script src="../mockup.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#message">Skip to message</a>
+
+  <header class="masthead">
+    <h1 class="wordmark">BorrowBay</h1>
+    <div class="member">
+      <label for="member">Demo member</label>
+      <select id="member" aria-describedby="member-help">
+        <option selected>Maya</option>
+        <option>Leo</option>
+      </select>
+      <span class="member-help" id="member-help">Switching clears the chat</span>
+    </div>
+    <button class="reset" type="button">Reset</button>
+  </header>
+
+  <main>
+    <div class="status" role="status"></div>
+    <div role="log" aria-label="Conversation">
+      <ol class="turns">
+        <li class="from-member"><span class="visually-hidden">You: </span>Is the oscilloscope free tomorrow at 10:30?</li>
+        <li class="from-app">
+          <p><span class="visually-hidden">BorrowBay: </span>Slots are one hour long and start on the hour, from 08:00 to 17:00 Eastern time, for tomorrow, January&nbsp;15, only.</p>
+        </li>
+        <li class="from-member"><span class="visually-hidden">You: </span>Reserve it at 7 am.</li>
+        <li class="from-app">
+          <p><span class="visually-hidden">BorrowBay: </span><strong>Not booked.</strong> The first slot starts at 08:00 Eastern time.</p>
+        </li>
+        <li class="from-member"><span class="visually-hidden">You: </span>Reserve it on Saturday at 10:30.</li>
+        <li class="from-app">
+          <p><span class="visually-hidden">BorrowBay: </span><strong>Not booked.</strong> Slots start on the hour, from 08:00 to 17:00 Eastern time. Only one-hour slots for tomorrow, January&nbsp;15, are available.</p>
+        </li>
+      </ol>
+    </div>
+
+    <form class="composer">
+      <label class="visually-hidden" for="message">Message</label>
+      <div class="composer-field">
+        <textarea id="message" rows="1" maxlength="2000" autocomplete="off" placeholder="Ask about equipment or manage a booking"></textarea>
+        <button class="send" type="submit">Send</button>
+      </div>
+      <p class="demo-note">Sample data. Today is January 14 on the demo clock.</p>
+    </form>
+  </main>
+</body>
+</html>

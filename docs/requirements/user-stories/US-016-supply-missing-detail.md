@@ -8,12 +8,12 @@ priority: UNASSIGNED
 derivation: mixed
 source_requirements: [SR-004]
 acceptance_cases: []
-business_rules: [BR-23, BR-39]
+business_rules: [BR-23, BR-39, BR-46]
 nfrs: [NFR-06, NFR-09, NFR-10, NFR-11]
 constraints: [ARC-03]
 entities: [Member, Instrument, Session]
 transitions: []
-screens: [06-availability]
+screens: [06-availability, 06b-missing-details]
 journeys: [UJ-03]
 ai_capabilities: [AI-01, AI-02, AI-03]
 depends_on:
@@ -28,12 +28,12 @@ acceptance_criteria:
   - {id: AC-016-05, title: "Use tomorrow and one hour for an availability check", verification: [DETERMINISTIC], covers: [BR-23]}
   - {id: AC-016-06, title: "Use tomorrow and one hour for a reservation request", verification: [DETERMINISTIC], covers: [BR-23]}
   - {id: AC-016-07, title: "Ask for a missing time before a lookup", verification: [DETERMINISTIC], covers: [SR-004, BR-23]}
-  - {id: AC-016-08, title: "Ask for a missing instrument before a lookup", verification: [DETERMINISTIC], covers: [SR-004, BR-23]}
+  - {id: AC-016-08, title: "Ask for a missing instrument before a lookup", verification: [DETERMINISTIC], covers: [SR-004, BR-23, BR-39]}
   - {id: AC-016-09, title: "Ask one question for a missing instrument and time", verification: [DETERMINISTIC], covers: [SR-004, BR-39]}
   - {id: AC-016-10, title: "Interpret the answer as a part of the same request", verification: [PROBABILISTIC], covers: [SR-004, NFR-11]}
   - {id: AC-016-11, title: "Complete the same request after the answer", verification: [DETERMINISTIC], covers: [SR-004]}
   - {id: AC-016-12, title: "Ask for the time when the context has an earlier time", verification: [DETERMINISTIC], covers: [SR-004, BR-23]}
-  - {id: AC-016-13, title: "Ask for the instrument when the context has an earlier instrument", verification: [DETERMINISTIC], covers: [SR-004, BR-23]}
+  - {id: AC-016-13, title: "Ask for the instrument when the context has an earlier instrument", verification: [DETERMINISTIC], covers: [SR-004, BR-23, BR-39]}
 ---
 
 # US-016 Supply a missing instrument or time
@@ -58,9 +58,9 @@ The member sends an availability or reservation request that does not give each 
 
 1. The LLM proposes an operation, or it names the missing details.
 2. If the request gives no date or no duration, the application uses tomorrow and one hour. It does not ask.
-3. If the instrument or the time is missing, the application uses the context only if the reference is clear (US-015). If the reference is not clear, the application asks for that detail. It asks also when the context has an old value.
+3. If the instrument or the time is missing, the application uses the context only if the reference is clear (US-015). If the reference is not clear, the application asks for that detail. It asks also when the context has an old value. A question for the instrument gives the list of all instruments (BR-39).
 4. The application does not read the schedule and does not open a review before it has the instrument and the time.
-5. The answer of the member continues the same request. The member does not repeat the other details.
+5. The answer of the member continues the same request. The member does not repeat the other details. The question waits for the next message only (BR-23).
 
 A cancel request does not use these defaults or these questions. US-012 gives its behavior.
 
@@ -146,6 +146,7 @@ Verification: DETERMINISTIC
 - **Given** the session context contains no instrument
 - **When** the application handles an availability or reservation request for 10:00 with the instrument named as missing
 - **Then** the application asks for the instrument
+- **And** the question gives the list of the 12 instruments, each with its name and its ID
 - **And** the application does not ask for the time, the date or the duration
 - **And** the conversation shows no availability answer
 - **And** no review opens
@@ -157,6 +158,7 @@ Verification: DETERMINISTIC
 - **Given** the session context contains no instrument and no slot
 - **When** the application handles a reservation request with the instrument and the time named as missing
 - **Then** the application asks one question for the instrument and the time
+- **And** the question gives the list of the 12 instruments, each with its name and its ID
 - **And** the application does not ask for the date or the duration
 - **And** no review opens
 
@@ -198,6 +200,7 @@ Verification: DETERMINISTIC
 - **Given** the session context contains CAM-01, tomorrow on the demo clock and 15:00 to 16:00
 - **When** the application handles an availability or reservation request for 10:00 with the instrument named as missing
 - **Then** the application asks for the instrument
+- **And** the question gives the list of the 12 instruments, each with its name and its ID
 - **And** the conversation shows no answer for CAM-01 at 10:00
 - **And** no review opens
 

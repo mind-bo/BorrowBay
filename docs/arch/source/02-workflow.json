@@ -15,6 +15,10 @@
   },
   "lanes": [
     {
+      "id": "question",
+      "label": "Question only, nothing to confirm"
+    },
+    {
       "id": "member",
       "label": "Lab member"
     },
@@ -52,24 +56,33 @@
       "type": "backend",
       "label": "Propose operation",
       "sublabel": "hosted LLM",
-      "detail": "The model returns one of five operations. The app adds the member identity. The model never supplies it.",
+      "detail": "The model returns one of five operations, none, or more than one. The app runs only a single operation. If all of them are document searches, they become one search. The app adds the member identity. The model never supplies it.",
       "lane": "app",
       "icon": "ai"
+    },
+    {
+      "id": "find",
+      "type": "backend",
+      "label": "Find and check",
+      "sublabel": "library or schedule",
+      "detail": "Rule question: the app plans one to three searches, finds up to eight passages in the library, has the model write statements with their sources, and has each statement checked against its passages. An unsupported statement is removed. If none is left, the app gives the fixed sentence. Schedule question: the app reads the live bookings.",
+      "lane": "question",
+      "icon": "doc"
     },
     {
       "id": "answer",
       "type": "frontend",
       "label": "Read the answer",
-      "sublabel": "citation or schedule",
-      "detail": "The model composes a rule answer from the approved passages, with up to two citations. Schedule questions get a fresh lookup.",
-      "lane": "member"
+      "sublabel": "citations or schedule",
+      "detail": "A rule answer has up to four citations and a closed part that shows how it was found. Schedule questions get a fresh lookup.",
+      "lane": "question"
     },
     {
       "id": "rules",
       "type": "backend",
       "label": "Check rules",
       "sublabel": "slot and details",
-      "detail": "Reserve: one hour, tomorrow, on the hour, with a start from 08:00 to 17:00. Without a date or a duration, the app uses tomorrow and one hour.",
+      "detail": "Reserve: one hour, tomorrow, on the hour, with a start from 08:00 to 17:00. Without a date or a duration, the app uses tomorrow and one hour. A broken slot rule comes before a missing detail.",
       "lane": "app",
       "icon": "decision"
     },
@@ -112,7 +125,7 @@
       "type": "security",
       "label": "Model failed",
       "sublabel": "offer a retry",
-      "detail": "The API timed out, is unavailable or returned an invalid operation.",
+      "detail": "The API timed out, is unavailable or returned an invalid reply, or the turn took more than 90 seconds. An unchecked rule answer is never shown. Retry handles the same message with the same context. The same applies if the schedule cannot be read.",
       "lane": "stop"
     },
     {
@@ -128,7 +141,7 @@
       "type": "security",
       "label": "Occupied",
       "sublabel": "or no single match",
-      "detail": "The app says “Occupied” and hides the owner. If two bookings match a cancellation, it asks “10:00 or 15:00?”.",
+      "detail": "The app says “Occupied” and hides the owner. If two bookings match a cancellation, it asks “Which one, 10:00 or 15:00?”.",
       "lane": "stop"
     },
     {
@@ -136,7 +149,7 @@
       "type": "external",
       "label": "Review closed",
       "sublabel": "nothing saved",
-      "detail": "Back, a member switch or a new message closes the review.",
+      "detail": "Back, a member switch, Reset or a new message closes the review.",
       "lane": "stop",
       "icon": "stop"
     },
@@ -145,7 +158,7 @@
       "type": "security",
       "label": "Conflict",
       "sublabel": "nothing saved",
-      "detail": "Another member took the slot during the review, or the booking is no longer active.",
+      "detail": "Another member took the slot during the review, or the booking is no longer active. A database error is not a conflict: nothing is saved, the review stays open and a retry appears.",
       "lane": "stop"
     }
   ],
@@ -165,10 +178,16 @@
       "variant": "emphasis"
     },
     {
-      "id": "propose-answer",
+      "id": "propose-find",
       "from": "propose",
-      "to": "answer",
+      "to": "find",
       "label": "question only"
+    },
+    {
+      "id": "find-answer",
+      "from": "find",
+      "to": "answer",
+      "label": "checked answer"
     },
     {
       "id": "rules-lookup",
@@ -258,7 +277,15 @@
       "title": "After a stop",
       "items": [
         "The app explains the problem or asks a question. The next message starts again at “Ask in chat”.",
-        "A second Confirm on the same review shows the saved result. It does not create a second booking."
+        "A second Confirm on the same review reads the saved booking again and shows the same ID. It does not create a second booking."
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "A rule answer",
+      "items": [
+        "The model plans the searches, writes the statements and checks them: at most four calls with the first one.",
+        "If planning, embedding or reranking fails, the app continues without it. If writing or checking fails, the member can retry."
       ]
     }
   ]

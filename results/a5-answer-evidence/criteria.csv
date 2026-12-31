@@ -1,0 +1,9 @@
+criterion,class,result,runs,passed,batch
+AC-028-01,DETERMINISTIC,pass,-,-,batch-02
+AC-028-02,DETERMINISTIC,pass,-,-,batch-02
+AC-028-03,DETERMINISTIC,pass,-,-,batch-02
+AC-028-04,DETERMINISTIC,pass,-,-,batch-02
+AC-028-05,DETERMINISTIC,pass,-,-,batch-02
+AC-028-06,DETERMINISTIC,pass,-,-,batch-02
+AC-026-06,DETERMINISTIC,pass,-,-,batch-02
+AC-026-07,DETERMINISTIC,pass,-,-,batch-02

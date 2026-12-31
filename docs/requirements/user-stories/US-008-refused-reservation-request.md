@@ -13,7 +13,7 @@ nfrs: [NFR-03, NFR-06, NFR-09, NFR-10, NFR-11]
 constraints: [ARC-03]
 entities: [Member, Instrument, Booking]
 transitions: []
-screens: [10-occupied, 11-refusals]
+screens: [10-occupied, 11-refusals, 11b-slot-rules, 14-read-failure]
 journeys: [UJ-05]
 ai_capabilities: [AI-01, AI-02]
 depends_on:

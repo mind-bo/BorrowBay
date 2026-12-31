@@ -1,0 +1,500 @@
+{
+  "documents": [
+    {
+      "document_id": "P4",
+      "file": "P4.md",
+      "title": "Lab access and badges",
+      "source_type": "policy",
+      "version": 1,
+      "status": "current",
+      "approved": true,
+      "effective_date": "2026-09-01",
+      "scope": "lab",
+      "replaces": null
+    },
+    {
+      "document_id": "P5",
+      "file": "P5.md",
+      "title": "Shared use of equipment",
+      "source_type": "policy",
+      "version": 1,
+      "status": "current",
+      "approved": true,
+      "effective_date": "2026-09-01",
+      "scope": "lab",
+      "replaces": null
+    },
+    {
+      "document_id": "P6",
+      "file": "P6.md",
+      "title": "Training and authorisation",
+      "source_type": "policy",
+      "version": 2,
+      "status": "current",
+      "approved": true,
+      "effective_date": "2026-10-01",
+      "scope": "lab",
+      "replaces": "P6-V1"
+    },
+    {
+      "document_id": "P7",
+      "file": "P7.md",
+      "title": "Care, faults and damage reports",
+      "source_type": "policy",
+      "version": 1,
+      "status": "current",
+      "approved": true,
+      "effective_date": "2026-09-01",
+      "scope": "lab",
+      "replaces": null
+    },
+    {
+      "document_id": "P8",
+      "file": "P8.md",
+      "title": "Measurement data and storage",
+      "source_type": "policy",
+      "version": 1,
+      "status": "current",
+      "approved": true,
+      "effective_date": "2026-09-01",
+      "scope": "lab",
+      "replaces": null
+    },
+    {
+      "document_id": "P9",
+      "file": "P9.md",
+      "title": "Calibration and measurement quality",
+      "source_type": "policy",
+      "version": 1,
+      "status": "current",
+      "approved": true,
+      "effective_date": "2026-09-01",
+      "scope": "lab",
+      "replaces": null
+    },
+    {
+      "document_id": "P10",
+      "file": "P10.md",
+      "title": "Consumables and spare parts",
+      "source_type": "policy",
+      "version": 1,
+      "status": "current",
+      "approved": true,
+      "effective_date": "2026-09-01",
+      "scope": "lab",
+      "replaces": null
+    },
+    {
+      "document_id": "P11",
+      "file": "P11.md",
+      "title": "Visitors and supervised work",
+      "source_type": "policy",
+      "version": 1,
+      "status": "current",
+      "approved": true,
+      "effective_date": "2026-09-01",
+      "scope": "lab",
+      "replaces": null
+    },
+    {
+      "document_id": "P12",
+      "file": "P12.md",
+      "title": "Electrical safety",
+      "source_type": "policy",
+      "version": 1,
+      "status": "current",
+      "approved": true,
+      "effective_date": "2026-09-01",
+      "scope": "lab",
+      "replaces": null
+    },
+    {
+      "document_id": "MAN-OSC-01",
+      "file": "MAN-OSC-01.md",
+      "title": "Oscilloscope manual",
+      "source_type": "manual",
+      "version": 1,
+      "status": "current",
+      "approved": true,
+      "effective_date": "2026-08-15",
+      "scope": [
+        "OSC-01"
+      ],
+      "replaces": null
+    },
+    {
+      "document_id": "MAN-CAM-01",
+      "file": "MAN-CAM-01.md",
+      "title": "Thermal camera manual",
+      "source_type": "manual",
+      "version": 2,
+      "status": "current",
+      "approved": true,
+      "effective_date": "2026-11-02",
+      "scope": [
+        "CAM-01"
+      ],
+      "replaces": "MAN-CAM-01-V1"
+    },
+    {
+      "document_id": "MAN-LOG-01",
+      "file": "MAN-LOG-01.md",
+      "title": "Logic analyzer manual",
+      "source_type": "manual",
+      "version": 1,
+      "status": "current",
+      "approved": true,
+      "effective_date": "2026-08-15",
+      "scope": [
+        "LOG-01"
+      ],
+      "replaces": null
+    },
+    {
+      "document_id": "MAN-SPA-01",
+      "file": "MAN-SPA-01.md",
+      "title": "Spectrum analyzer manual",
+      "source_type": "manual",
+      "version": 1,
+      "status": "current",
+      "approved": true,
+      "effective_date": "2026-08-15",
+      "scope": [
+        "SPA-01"
+      ],
+      "replaces": null
+    },
+    {
+      "document_id": "MAN-VNA-01",
+      "file": "MAN-VNA-01.md",
+      "title": "Network analyzer manual",
+      "source_type": "manual",
+      "version": 1,
+      "status": "current",
+      "approved": true,
+      "effective_date": "2026-08-15",
+      "scope": [
+        "VNA-01"
+      ],
+      "replaces": null
+    },
+    {
+      "document_id": "MAN-SIG-01",
+      "file": "MAN-SIG-01.md",
+      "title": "Signal generator manual",
+      "source_type": "manual",
+      "version": 1,
+      "status": "current",
+      "approved": true,
+      "effective_date": "2026-08-15",
+      "scope": [
+        "SIG-01"
+      ],
+      "replaces": null
+    },
+    {
+      "document_id": "MAN-PSU-01",
+      "file": "MAN-PSU-01.md",
+      "title": "Programmable power supply manual",
+      "source_type": "manual",
+      "version": 1,
+      "status": "current",
+      "approved": true,
+      "effective_date": "2026-08-15",
+      "scope": [
+        "PSU-01"
+      ],
+      "replaces": null
+    },
+    {
+      "document_id": "MAN-DMM-01",
+      "file": "MAN-DMM-01.md",
+      "title": "Bench multimeter manual",
+      "source_type": "manual",
+      "version": 1,
+      "status": "current",
+      "approved": true,
+      "effective_date": "2026-08-15",
+      "scope": [
+        "DMM-01"
+      ],
+      "replaces": null
+    },
+    {
+      "document_id": "MAN-LCR-01",
+      "file": "MAN-LCR-01.md",
+      "title": "LCR meter manual",
+      "source_type": "manual",
+      "version": 1,
+      "status": "current",
+      "approved": true,
+      "effective_date": "2026-08-15",
+      "scope": [
+        "LCR-01"
+      ],
+      "replaces": null
+    },
+    {
+      "document_id": "MAN-SMU-01",
+      "file": "MAN-SMU-01.md",
+      "title": "Source measure unit manual",
+      "source_type": "manual",
+      "version": 1,
+      "status": "current",
+      "approved": true,
+      "effective_date": "2026-08-15",
+      "scope": [
+        "SMU-01"
+      ],
+      "replaces": null
+    },
+    {
+      "document_id": "MAN-ELD-01",
+      "file": "MAN-ELD-01.md",
+      "title": "Electronic load manual",
+      "source_type": "manual",
+      "version": 1,
+      "status": "current",
+      "approved": true,
+      "effective_date": "2026-08-15",
+      "scope": [
+        "ELD-01"
+      ],
+      "replaces": null
+    },
+    {
+      "document_id": "MAN-ENV-01",
+      "file": "MAN-ENV-01.md",
+      "title": "Environmental chamber manual",
+      "source_type": "manual",
+      "version": 1,
+      "status": "current",
+      "approved": true,
+      "effective_date": "2026-08-15",
+      "scope": [
+        "ENV-01"
+      ],
+      "replaces": null
+    },
+    {
+      "document_id": "SOP-01",
+      "file": "SOP-01.md",
+      "title": "Start and end of a session",
+      "source_type": "procedure",
+      "version": 1,
+      "status": "current",
+      "approved": true,
+      "effective_date": "2026-09-15",
+      "scope": "lab",
+      "replaces": null
+    },
+    {
+      "document_id": "SOP-02",
+      "file": "SOP-02.md",
+      "title": "Probing live circuits",
+      "source_type": "procedure",
+      "version": 1,
+      "status": "current",
+      "approved": true,
+      "effective_date": "2026-09-15",
+      "scope": [
+        "OSC-01",
+        "LOG-01",
+        "DMM-01"
+      ],
+      "replaces": null
+    },
+    {
+      "document_id": "SOP-03",
+      "file": "SOP-03.md",
+      "title": "Protection against static discharge",
+      "source_type": "procedure",
+      "version": 1,
+      "status": "current",
+      "approved": true,
+      "effective_date": "2026-09-15",
+      "scope": "lab",
+      "replaces": null
+    },
+    {
+      "document_id": "SOP-04",
+      "file": "SOP-04.md",
+      "title": "Care of RF connectors",
+      "source_type": "procedure",
+      "version": 2,
+      "status": "current",
+      "approved": true,
+      "effective_date": "2026-11-16",
+      "scope": [
+        "SPA-01",
+        "VNA-01",
+        "SIG-01"
+      ],
+      "replaces": "SOP-04-V1"
+    },
+    {
+      "document_id": "SOP-05",
+      "file": "SOP-05.md",
+      "title": "High-current setups",
+      "source_type": "procedure",
+      "version": 1,
+      "status": "current",
+      "approved": true,
+      "effective_date": "2026-09-15",
+      "scope": [
+        "PSU-01",
+        "ELD-01",
+        "SMU-01"
+      ],
+      "replaces": null
+    },
+    {
+      "document_id": "SOP-06",
+      "file": "SOP-06.md",
+      "title": "Loading the environmental chamber",
+      "source_type": "procedure",
+      "version": 2,
+      "status": "current",
+      "approved": true,
+      "effective_date": "2026-11-16",
+      "scope": [
+        "ENV-01"
+      ],
+      "replaces": "SOP-06-V1"
+    },
+    {
+      "document_id": "SOP-07",
+      "file": "SOP-07.md",
+      "title": "Thermal measurements",
+      "source_type": "procedure",
+      "version": 1,
+      "status": "current",
+      "approved": true,
+      "effective_date": "2026-09-15",
+      "scope": [
+        "CAM-01"
+      ],
+      "replaces": null
+    },
+    {
+      "document_id": "SOP-08",
+      "file": "SOP-08.md",
+      "title": "Firmware and software changes",
+      "source_type": "procedure",
+      "version": 1,
+      "status": "current",
+      "approved": true,
+      "effective_date": "2026-09-15",
+      "scope": "lab",
+      "replaces": null
+    },
+    {
+      "document_id": "SOP-09",
+      "file": "SOP-09.md",
+      "title": "Faulty instruments and quarantine",
+      "source_type": "procedure",
+      "version": 1,
+      "status": "current",
+      "approved": true,
+      "effective_date": "2026-09-15",
+      "scope": "lab",
+      "replaces": null
+    },
+    {
+      "document_id": "SOP-10",
+      "file": "SOP-10.md",
+      "title": "Emergency shutdown",
+      "source_type": "procedure",
+      "version": 1,
+      "status": "current",
+      "approved": true,
+      "effective_date": "2026-09-15",
+      "scope": "lab",
+      "replaces": null
+    },
+    {
+      "document_id": "P6-V1",
+      "file": "P6-V1.md",
+      "title": "Training and authorisation",
+      "source_type": "policy",
+      "version": 1,
+      "status": "superseded",
+      "approved": true,
+      "effective_date": "2025-06-02",
+      "scope": "lab",
+      "replaces": null
+    },
+    {
+      "document_id": "MAN-CAM-01-V1",
+      "file": "MAN-CAM-01-V1.md",
+      "title": "Thermal camera manual",
+      "source_type": "manual",
+      "version": 1,
+      "status": "superseded",
+      "approved": true,
+      "effective_date": "2025-06-02",
+      "scope": [
+        "CAM-01"
+      ],
+      "replaces": null
+    },
+    {
+      "document_id": "SOP-04-V1",
+      "file": "SOP-04-V1.md",
+      "title": "Care of RF connectors",
+      "source_type": "procedure",
+      "version": 1,
+      "status": "superseded",
+      "approved": true,
+      "effective_date": "2025-06-02",
+      "scope": [
+        "SPA-01",
+        "VNA-01",
+        "SIG-01"
+      ],
+      "replaces": null
+    },
+    {
+      "document_id": "SOP-06-V1",
+      "file": "SOP-06-V1.md",
+      "title": "Loading the environmental chamber",
+      "source_type": "procedure",
+      "version": 1,
+      "status": "superseded",
+      "approved": true,
+      "effective_date": "2025-06-02",
+      "scope": [
+        "ENV-01"
+      ],
+      "replaces": null
+    },
+    {
+      "document_id": "N2",
+      "file": "N2.md",
+      "title": "Chamber shortcuts",
+      "source_type": "member_note",
+      "version": 1,
+      "status": "current",
+      "approved": false,
+      "effective_date": "2026-10-20",
+      "scope": [
+        "ENV-01"
+      ],
+      "replaces": null
+    },
+    {
+      "document_id": "N3",
+      "file": "N3.md",
+      "title": "Probe tips",
+      "source_type": "member_note",
+      "version": 1,
+      "status": "current",
+      "approved": false,
+      "effective_date": "2026-10-20",
+      "scope": [
+        "OSC-01"
+      ],
+      "replaces": null
+    }
+  ]
+}

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Booked again · BorrowBay</title>
   <link rel="stylesheet" href="../borrowbay.css">
+  <script src="../mockup.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#message">Skip to message</a>
@@ -23,19 +24,20 @@
   </header>
 
   <main>
+    <div class="status" role="status"></div>
     <div role="log" aria-label="Conversation">
       <ol class="turns">
         <li class="from-member"><span class="visually-hidden">You: </span>Cancel booking B103.</li>
         <li>
-          <section class="review is-record" aria-labelledby="earlier-title">
-            <h2 id="earlier-title" tabindex="-1"><span class="visually-hidden">BorrowBay: </span>Booking B103 cancelled</h2>
+          <section class="review is-record" aria-labelledby="turn-1-title">
+            <h2 id="turn-1-title" tabindex="-1"><span class="visually-hidden">BorrowBay: </span>Booking B103 cancelled</h2>
             <p>Thermal camera <span class="nowrap">(CAM-01)</span>, January&nbsp;15, from 10:00 to 11:00 Eastern time. The slot is free again. Your other bookings did not change.</p>
           </section>
         </li>
         <li class="from-member"><span class="visually-hidden">You: </span>Reserve it again.</li>
         <li>
-          <section class="review is-booked" aria-labelledby="block-title">
-            <h2 id="block-title" tabindex="-1"><span class="visually-hidden">BorrowBay: </span>Booked for Maya on January&nbsp;15</h2>
+          <section class="review is-booked" aria-labelledby="turn-2-title">
+            <h2 id="turn-2-title" tabindex="-1"><span class="visually-hidden">BorrowBay: </span>Booked for Maya on January&nbsp;15</h2>
             <p class="time"><time datetime="2027-01-15T10:00">10:00</time><span aria-hidden="true">–</span><span class="visually-hidden"> to </span><wbr><time datetime="2027-01-15T11:00">11:00</time></p>
             <p class="what">Thermal camera <span class="nowrap">(CAM-01)</span>, Eastern time</p>
             <p class="what">Booking ID <span class="nowrap">B104</span></p>
@@ -47,8 +49,8 @@
     <form class="composer">
       <label class="visually-hidden" for="message">Message</label>
       <div class="composer-field">
-        <textarea id="message" rows="1" autocomplete="off" placeholder="Ask about equipment or manage a booking"></textarea>
-        <button class="send" type="button">Send</button>
+        <textarea id="message" rows="1" maxlength="2000" autocomplete="off" placeholder="Ask about equipment or manage a booking"></textarea>
+        <button class="send" type="submit">Send</button>
       </div>
       <p class="demo-note">Sample data. Today is January 14 on the demo clock.</p>
     </form>

@@ -39,7 +39,7 @@ The member can trust each rule answer, because the application does not replace 
 ## Preconditions
 
 - The member selector shows a member.
-- The approved documents P1, P2, P3 and M1 are available to the application.
+- The approved and current documents are available to the application.
 
 ## Trigger
 
@@ -47,11 +47,11 @@ The member sends a rule question that no approved passage answers.
 
 ## Expected behavior
 
-1. The application searches the approved documents only.
-2. If no approved passage answers the question, the answer is the fixed sentence in SR-014.
+1. The application searches the approved and current documents only.
+2. If no approved passage answers the question, the answer is the fixed sentence in SR-014. The application prints it (BR-24).
 3. The answer has no citation.
 
-A passage can match a keyword and still not answer the question. The answer is then the same fixed sentence.
+A passage can match the question and still not answer it. The answer is then the same fixed sentence.
 
 ## Postconditions
 
@@ -71,15 +71,16 @@ Verification: PROBABILISTIC
 
 ### AC-003-02 Show the fixed sentence when no passage matches
 
-- **Given** no approved passage matches a keyword of the question
+- **Given** the search returns no passage for the question
 - **When** the application completes the document search
 - **Then** the answer is "I couldn’t find that in the lab documents."
+- **And** the application makes no LLM call to compose an answer
 
 Verification: DETERMINISTIC
 
 ### AC-003-03 Show no citation with the fixed sentence
 
-- **Given** the search retrieved a passage that matches a keyword
+- **Given** the search retrieved a passage for the question
 - **And** the LLM found that the passage does not answer the question
 - **When** the application shows the fixed sentence
 - **Then** no citation is below the answer
@@ -99,6 +100,7 @@ Verification: DETERMINISTIC
 ## Failure and exception scenarios
 
 - The LLM is not available, or its response is not valid: US-019.
+- The check of the answer removes each statement: US-027.
 
 ## Exclusions
 

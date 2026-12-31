@@ -39,7 +39,9 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 html {
-  scroll-padding-block-end: 7rem;
+  /* The script sets --composer-height from the measured composer, so that the
+     composer never hides the focus (WCAG 2.4.11). The value here is for one line. */
+  scroll-padding-block-end: calc(var(--composer-height, 7.75rem) + 1rem);
   scrollbar-color: var(--line) var(--ground);
 }
 
@@ -129,8 +131,11 @@ button { cursor: pointer; }
   border: 2px solid var(--surface);
   color: var(--surface);
   font-weight: 700;
+  margin-inline-start: auto; /* right edge when it wraps to its own row */
 }
 .reset:hover { background: var(--surface); color: var(--blue); }
+/* On one row, the wordmark takes the free space alone. */
+@media (min-width: 52rem) { .reset { margin-inline-start: 0; } }
 
 /* Conversation */
 
@@ -144,7 +149,7 @@ main {
   flex-direction: column;
 }
 
-main > [role="log"] { margin-top: auto; }
+main > .status, main > [role="log"] { margin-top: auto; }
 
 .turns { display: flex; flex-direction: column; gap: 0.875rem; }
 
@@ -153,32 +158,37 @@ main > [role="log"] { margin-top: auto; }
   max-width: 85%;
   background: var(--blue-tint);
   padding: 0.625rem 1.125rem;
+  white-space: pre-wrap;
 }
 
 .from-app { max-width: 68ch; }
 .from-member, .from-app { text-wrap: pretty; }
+/* The line breaks of the model and of a document. */
+.from-app > p, .passage p, .passage li { white-space: pre-line; }
 
 /* Citation */
 
 .source { margin-top: 0.375rem; }
 
-.source summary {
+.source summary, .evidence summary {
   display: inline-flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  gap: 0.25rem 0.75rem;
   min-height: 2rem;
   list-style: none;
   cursor: pointer;
   font-weight: 700;
 }
-.source summary::-webkit-details-marker { display: none; }
-.source summary:hover .source-title { text-decoration: underline; text-underline-offset: 0.2em; }
+.source summary::-webkit-details-marker, .evidence summary::-webkit-details-marker { display: none; }
+.source summary:hover .source-title, .evidence summary:hover .source-title { text-decoration: underline; text-underline-offset: 0.2em; }
 
 .source-id { background: var(--ink); color: var(--surface); padding: 0.125rem 0.625rem; }
 
-.source svg { width: 1rem; height: 1rem; flex: none; }
-.source[open] svg { transform: rotate(180deg); }
+.source-section { font-weight: 400; }
+
+.source svg, .evidence svg { width: 1rem; height: 1rem; flex: none; }
+.source[open] svg, .evidence[open] svg { transform: rotate(180deg); }
 
 .passage {
   margin-top: 0.5rem;
@@ -186,13 +196,42 @@ main > [role="log"] { margin-top: auto; }
   padding: 0.75rem 1.125rem;
 }
 .passage cite { display: block; color: var(--ink-soft); font-style: normal; }
+.passage > :not(cite) + :not(cite), .passage-table + cite { margin-top: 0.75rem; }
+.passage ol { list-style: decimal; padding-inline-start: 1.75rem; }
+.passage ul { list-style: disc; padding-inline-start: 1.75rem; }
+.passage li + li { margin-top: 0.375rem; }
+/* A command or a file name. */
+.passage code { font: inherit; }
+/* It stays a table on a small window. */
+.passage-table { overflow-x: auto; }
+.passage-table table { width: 100%; border-collapse: collapse; }
+.passage-table th, .passage-table td { min-width: 6rem; text-align: start; vertical-align: top; padding: 0.625rem 0.875rem; }
+.passage-table th { font-weight: 400; color: var(--ink-soft); }
+.passage-table tr { border-bottom: 2px solid var(--ground); }
 .source + .source { margin-top: 0.25rem; }
 .source[open] + .source { margin-top: 0.75rem; }
 
+/* Evidence: how an answer was found. It uses the disclosure line and the white area of a source. */
+
+.evidence { margin-top: 0.375rem; }
+.source + .evidence { margin-top: 0.25rem; }
+.source[open] + .evidence { margin-top: 0.75rem; }
+.evidence-label { font-weight: 700; margin-top: 0.75rem; }
+.evidence-label:first-child { margin-top: 0; }
+.evidence-note { font-weight: 700; }
+.evidence ul { list-style: none; }
+.evidence li + li { margin-top: 0.375rem; }
+.candidates { list-style: decimal; padding-inline-start: 1.75rem; }
+.candidate-id { font-weight: 700; }
+.candidate-rank { display: block; color: var(--ink-soft); }
+/* A source ID stays whole if it fits in a line. A longer one breaks. */
+.candidate-rank .nowrap { display: inline-block; max-width: 100%; white-space: normal; }
+
 /* Start: empty conversation */
 
-.start { margin-block: auto; padding-block: 0.5rem; }
-.start p:not(.notice), .examples { max-width: 68ch; }
+/* The status region above it has the other auto margin. */
+.start { margin-bottom: auto; padding-block: 0.5rem; }
+.start p, .examples { max-width: 68ch; }
 .start-title {
   font-size: var(--display);
   font-weight: 800;
@@ -201,7 +240,10 @@ main > [role="log"] { margin-top: auto; }
 }
 .start-lead, .examples-title { font-size: var(--head); font-weight: 800; line-height: 1.25; }
 .start-lead { margin-top: 0.75rem; }
-.instruments { list-style: none; margin-block: 1rem; font-weight: 700; }
+/* 12 instruments: as many columns as fit, one at 320 px and at 200% text on a narrow window. */
+.instruments { list-style: none; margin-block: 1rem; font-weight: 700; columns: 19rem; column-gap: 1.5rem; }
+.instruments li { break-inside: avoid; }
+.from-app .instruments { margin-block: 0.375rem 0; font-weight: 400; columns: 16.5rem; }
 .examples-title { margin-top: 1.5rem; margin-bottom: 0.25rem; }
 .examples { list-style: none; }
 
@@ -249,6 +291,8 @@ main > [role="log"] { margin-top: auto; }
   margin-top: 0.875rem;
 }
 .actions p { margin-inline-end: auto; }
+/* The two choices wrap together. */
+.choices { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.75rem; }
 
 .button {
   min-height: 3rem;
@@ -308,7 +352,6 @@ main > [role="log"] { margin-top: auto; }
 /* Notice and Reset dialog */
 
 .notice { background: var(--surface); padding: 0.625rem 1.125rem; margin-bottom: 1rem; font-weight: 700; }
-.scrim { position: fixed; inset: 0; background: rgb(16 16 20 / 0.6); }
 .dialog {
   position: fixed;
   inset: 0;
@@ -322,8 +365,12 @@ main > [role="log"] { margin-top: auto; }
   color: var(--ink);
   padding: min(1.5rem, 5vw);
 }
+.dialog::backdrop { background: rgb(16 16 20 / 0.6); }
 .dialog h2 { font-size: var(--head); font-weight: 800; line-height: 1.25; margin-bottom: 0.5rem; }
 .dialog :focus-visible { outline-color: var(--ink); }
+.dialog .review { margin-top: 0.875rem; padding: 0.75rem 1.125rem; }
+.dialog .choices { flex: 1; }
+.dialog .button:not(.button-primary):hover { background: var(--blue-tint); }
 .dialog .actions .button { flex: 1 1 9rem; min-width: min-content; padding-inline: min(1.25rem, 4vw); white-space: normal; }
 
 /* Composer */
@@ -345,8 +392,8 @@ main > [role="log"] { margin-top: auto; }
 
 .composer textarea {
   flex: 1 1 8rem;
-  field-sizing: content;
-  max-height: 8lh;
+  field-sizing: content; /* without support, a script sets the height from scrollHeight */
+  max-height: calc(8lh + 1.6rem); /* 8 lines and the block padding */
   overflow-y: auto;
   min-width: 0;
   min-height: 3.25rem;
@@ -389,8 +436,10 @@ main > [role="log"] { margin-top: auto; }
   .send { padding-inline: 0.875rem; }
   .from-member { max-width: 100%; }
   .actions p { flex-basis: 100%; }
+  .choices { flex: 1; }
   .actions .button { flex: 1; padding-inline: 0.75rem; }
   .composer { position: static; }
+  html { scroll-padding-block-end: 1rem; }
 }
 
 @media (max-width: 22rem) {
@@ -400,6 +449,7 @@ main > [role="log"] { margin-top: auto; }
 /* On a short window a fixed composer would hide the review and its focus. */
 @media (max-height: 32rem) {
   .composer { position: static; }
+  html { scroll-padding-block-end: 1rem; }
 }
 
 @media (forced-colors: active) {

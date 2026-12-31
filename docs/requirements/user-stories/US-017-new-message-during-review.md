@@ -8,7 +8,7 @@ priority: UNASSIGNED
 derivation: mixed
 source_requirements: [SR-043, SR-044, SR-045]
 acceptance_cases: []
-business_rules: [BR-08, BR-10, BR-11, BR-36, BR-42]
+business_rules: [BR-08, BR-10, BR-11, BR-36, BR-38, BR-42]
 nfrs: [NFR-09, NFR-10]
 constraints: [ARC-03]
 entities: [Member, Instrument, Booking, Session, Pending action]

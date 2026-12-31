@@ -1,0 +1,5 @@
+criterion,class,result,runs,passed,batch
+ENB-01,TASK,pass,-,-,batch-02
+ENB-02,TASK,pass,-,-,batch-02
+ENB-03,TASK,pass,-,-,batch-02
+ENB-06,TASK,pass,-,-,batch-02

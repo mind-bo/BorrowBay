@@ -1,0 +1,101 @@
+{
+  "commit": "1b032e48b36aa87ba2cd7b55495ffe21ab2a7d68",
+  "release_hash": "a3b054bcf8b3bd839a57937df4f07900bbba841d00bda216615280eb2b595c48",
+  "models": {
+    "llm": {
+      "model": "deepseek/deepseek-v4.1-flash-1214",
+      "provider": "primeintellect"
+    },
+    "embedding": {
+      "model": "qwen/qwen3-embedding-8b",
+      "provider": "primeintellect/bf16"
+    },
+    "rerank": {
+      "model": "nvidia/nemotron-3.5-rerank-8b",
+      "provider": "deepinfra/fp16"
+    }
+  },
+  "settings": {
+    "llm_base_url": "https://openrouter.ai/api/v1",
+    "llm_model": "deepseek/deepseek-v4.1-flash-1214",
+    "llm_provider": "primeintellect",
+    "llm_reasoning": "none",
+    "llm_max_tokens": 1024,
+    "llm_timeout_seconds": 30.0,
+    "turn_limit_seconds": 90.0,
+    "clock": "2027-01-14T09:00:00",
+    "database_path": "data/borrowbay.db",
+    "log_path": "data/request-log.jsonl",
+    "library_path": "src/borrowbay/content/library",
+    "export_path": "request-log.json",
+    "index_path": "data/library-index.db",
+    "retrieval_mode": "hybrid_rerank",
+    "embedding_model": "qwen/qwen3-embedding-8b",
+    "embedding_provider": "primeintellect/bf16",
+    "rerank_model": "nvidia/nemotron-3.5-rerank-8b",
+    "rerank_provider": "deepinfra/fp16",
+    "retrieval_timeout_seconds": 10.0,
+    "answer_steps": "full",
+    "answer_reasoning": "none",
+    "answer_max_tokens": 4096,
+    "port": 8000
+  },
+  "settings_not_default": [],
+  "sha256": {
+    "prompts": {
+      "src/borrowbay/llm/prompts/compose.md": "9a97763d3d83d3dcf933d2fbe870fe02d46edeeccaeacc3f00ec3b0a9fada75f",
+      "src/borrowbay/llm/prompts/plan.md": "56864a5da689dde850556016d1c83e06505070020884e93eff6d8d1eb1c76d81",
+      "src/borrowbay/llm/prompts/propose.md": "993d45dc825b9a2bc2a5138e258365acdbb670b78e326f98782845a1036cac69",
+      "src/borrowbay/llm/prompts/verify.md": "b5f8d2c72c190b315b1d5bd046bdb7aa1e090eb01c4d88e66d01cbdb995cb2da"
+    },
+    "short_documents": {
+      "src/borrowbay/content/documents.json": "0cf623ea1aa8f9ff7b2a6b31df086deb4022b58f4417ec55188a7771e25a52e9"
+    },
+    "library": {
+      "src/borrowbay/content/library/MAN-CAM-01-V1.md": "3f6d0be68a064b06bda4bc76aea5988138e3e24354215170da696a3ddf2668b3",
+      "src/borrowbay/content/library/MAN-CAM-01.md": "d3879998e0523c8225ef9b61ee37e0bc15099efd6f8905f9435188e97c39ff87",
+      "src/borrowbay/content/library/MAN-DMM-01.md": "fc5fdf5f18d501037ca3d9e030919d3f9581875d12009c70cb71d44df36fddc7",
+      "src/borrowbay/content/library/MAN-ELD-01.md": "751bc5c428bbbf1c5976c33b3b3062ac67ea91815a7c1e13e897b868710d58a5",
+      "src/borrowbay/content/library/MAN-ENV-01.md": "bff329ddb6d32b4e882c7bcc321af5a3ed136e915ada913be16c28b2643edf23",
+      "src/borrowbay/content/library/MAN-LCR-01.md": "decf00ab74da6741c404db7ff08ae360f4fa59e3480b9245d243d8def35e8722",
+      "src/borrowbay/content/library/MAN-LOG-01.md": "a2573fcbf311970ce0e7915bee420506d9dada263f7ea0cc89894e6325c684f7",
+      "src/borrowbay/content/library/MAN-OSC-01.md": "300d12b8eb9bcb505177077196655e912172f4bc4ac57fc715ac9b7fb37183a3",
+      "src/borrowbay/content/library/MAN-PSU-01.md": "7881926029387b120138ddb19ef84bf4d809a21374caf14d76fbb5e79effb7f5",
+      "src/borrowbay/content/library/MAN-SIG-01.md": "abd01b9af06728df5c938d5d4f5136e668817a2d4a94a8de8eca2c495deeb555",
+      "src/borrowbay/content/library/MAN-SMU-01.md": "156a8c2dafbbd5464416ee03ae4b374d72f13b89c73067e6de00189798645a3d",
+      "src/borrowbay/content/library/MAN-SPA-01.md": "9371af58d1ace168d558436fab6e8a7a446ac84972b448a327fe2e991de83d83",
+      "src/borrowbay/content/library/MAN-VNA-01.md": "94ce76a214c9aef23ede5eac26bd422c96e2a1bb634b4c259aab022c9266bbe6",
+      "src/borrowbay/content/library/N2.md": "833bf3b0f73928ed76fdc93e14655c321484c59a5e46abcbb19c66129e5bf5d6",
+      "src/borrowbay/content/library/N3.md": "a51348f4ba9c72984664491590c7834f75c411be262d8aab40b55d5d556be0ab",
+      "src/borrowbay/content/library/P10.md": "58b840122415d19ae3ba9680338241b3aec726c79a77ed413ddd61ff184dc32e",
+      "src/borrowbay/content/library/P11.md": "fa9b20d869ec6fdf9627c929ba2e6a2b5e2ba087d034bcfebc344be490f3c169",
+      "src/borrowbay/content/library/P12.md": "9221845085a79cfae358c0d82c44252e3e58c41b088fe7815555c523b1483236",
+      "src/borrowbay/content/library/P4.md": "b8d69985a9e0d08c78d18e1c043082fb09fc021395457d9d4bb5a35929c29aa9",
+      "src/borrowbay/content/library/P5.md": "5170edbd8009c827943e21aa00eaa97da649bc2ef0d7a738240fcd9696ca498b",
+      "src/borrowbay/content/library/P6-V1.md": "a7d39ed9c6992a4be00b7a1a9d80863cc6cbc0c3ae8dbc946445bf257f093b29",
+      "src/borrowbay/content/library/P6.md": "0ef3d31412c8d1a6cbaf3290ecf5e7fad4d97885967cdd8ee4668d256df8ca26",
+      "src/borrowbay/content/library/P7.md": "d92218c5c4b0d49c38eaec2edc5b163cf50521270f0ce1434c7023cbf45eddef",
+      "src/borrowbay/content/library/P8.md": "7f2bb6bed45924eed28d3ab9b2130b457d0952390fc896c6bfb6490eb0f2e464",
+      "src/borrowbay/content/library/P9.md": "9487ea720b7c5b65a9d559294b417170bb29deba79f411c31b8e7389443024a3",
+      "src/borrowbay/content/library/SOP-01.md": "6a78528be476c3c90292532ac13d233ae2808771824f0e7507660b73bae47974",
+      "src/borrowbay/content/library/SOP-02.md": "b595e83bd9be318a85e9b5e244cd56ae4473566081f6aef2fd546e4337728de4",
+      "src/borrowbay/content/library/SOP-03.md": "a33fb5be0135483081db747ab0321aec970aa88479ce69b747a1a2bd72f53b82",
+      "src/borrowbay/content/library/SOP-04-V1.md": "a570970abf890055fafb4d1f3a25b4a8e06fbf2f2dbe64381648ba0f14152ba9",
+      "src/borrowbay/content/library/SOP-04.md": "b573528ba04f428aaadb8ae6ad1c5ef96f85f577b8171e17d06d2694ac932e49",
+      "src/borrowbay/content/library/SOP-05.md": "70675a730d71a223673336c0b404d9952f6df881f356de22e8d722de10ee9bab",
+      "src/borrowbay/content/library/SOP-06-V1.md": "011b874b43078677b4aabef6c4de41e3240e0467af0796adb5ba1f0cf99b3c5b",
+      "src/borrowbay/content/library/SOP-06.md": "3d225bd67b2f19169b20c31e32e2af990b14022de291594a88f2e73d37d7d7b8",
+      "src/borrowbay/content/library/SOP-07.md": "065eb9b72becd2d2d090d3a8a4d23547ab939c47df8fde9e2c8775d161e83ff2",
+      "src/borrowbay/content/library/SOP-08.md": "661c2bec4917bca7fdbf063b0176c7a6e897635cf994d68b60684926567fb3c3",
+      "src/borrowbay/content/library/SOP-09.md": "c542ed2f2fd0392d6484dfe2ebd6729ae850b732402b7e0ed992542165e1e581",
+      "src/borrowbay/content/library/SOP-10.md": "41a5982ee4cd658ccdb0152b3875b1adb897aef6a41042bd96fef1637cb9e2e8",
+      "src/borrowbay/content/library/manifest.json": "c497eaa616cf1007f4b54d91f6a84c168af318ae018f5d868817312fed61d908"
+    },
+    "stored_vectors": {
+      "src/borrowbay/content/library/vectors.npz": "104487098fc7d2fa0061a4d6583ddbf7a34d1f7606112e86d1e91295b086f3a3"
+    },
+    "starting_data": {
+      "src/borrowbay/content/starting_schedule.json": "9403670b1cb29bf3eb6fa0085f792520c7378e7dfde02492e732e6dbb198ae68"
+    }
+  }
+}

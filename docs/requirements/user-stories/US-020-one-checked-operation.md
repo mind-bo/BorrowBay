@@ -13,7 +13,7 @@ nfrs: [NFR-03, NFR-06, NFR-11]
 constraints: [ARC-03]
 entities: [Member, Instrument, Booking, Session, Pending action]
 transitions: []
-screens: [01-reservation-review, 05-rule-answers, 08-my-bookings, 13b-invalid-reply]
+screens: [01-reservation-review, 05-rule-answers, 08-my-bookings, 11c-not-run, 13b-invalid-reply]
 journeys: [UJ-01, UJ-07]
 ai_capabilities: [AI-01, AI-02]
 depends_on:
@@ -66,7 +66,7 @@ The LLM returns a proposal for a message of the member.
 
 If the message requests two or more operations, the application runs none of them (BR-28). If the message fits no operation or names an unknown instrument, BR-29 gives the reply.
 
-A rule question has two LLM calls, but it is one operation.
+A rule question has more than one LLM call, but it is one operation.
 
 ## Postconditions
 
@@ -115,11 +115,11 @@ Verification: DETERMINISTIC
 
 ### AC-020-04 Do not use an instrument that does not exist
 
-- **Given** the lab has only the instruments OSC-01, CAM-01 and LOG-01
+- **Given** the lab has only the 12 instruments in the data of the application, and OSC-99 is not one of them
 - **When** the LLM proposes an availability check or a reservation for OSC-99 tomorrow at 10:00
 - **Then** the conversation does not show a free slot for OSC-99
 - **And** no review opens
-- **And** the reply names OSC-01, CAM-01 and LOG-01 as the instruments
+- **And** the reply shows exactly the 12 instruments, each with its name and its ID, in the order of the data
 
 Verification: DETERMINISTIC
 
@@ -184,7 +184,7 @@ Verification: PROBABILISTIC
 
 - **Given** the conversation has no earlier request
 - **When** Maya asks "Is the microscope free tomorrow at 10 am?" or "Reserve OSC-99 tomorrow at 10 am."
-- **Then** the reply names the oscilloscope, the thermal camera and the logic analyzer
+- **Then** the reply shows exactly the 12 instruments, each with its name and its ID, in the order of the data
 - **And** the reply does not say that the microscope or OSC-99 is free
 - **And** no review opens
 

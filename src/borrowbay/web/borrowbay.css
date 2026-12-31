@@ -1,0 +1,460 @@
+/* BorrowBay mockup styles. Shared by the screens in SCREENS.md. */
+
+@font-face {
+  font-family: "Hanken Grotesk";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("fonts/hanken-grotesk-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Hanken Grotesk";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("fonts/hanken-grotesk-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  --blue: #1d2fb8;
+  --blue-tint: #dfe3fb;
+  --ground: #f5f6f8;
+  --surface: #ffffff;
+  --ink: #101014;
+  --ink-soft: #474a5c;
+  --line: #5a5d70;
+  --yellow: #ffd21f;
+  --vermilion: #b8300f; /* conflict and error states only */
+
+  --text: 1.125rem;
+  --head: 1.375rem;
+  --display: clamp(2.5rem, 15.5vw, 6rem);
+
+  --column: 57.5rem;
+  --gutter: min(1rem, 5vw);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  /* The script sets --composer-height from the measured composer, so that the
+     composer never hides the focus (WCAG 2.4.11). The value here is for one line. */
+  scroll-padding-block-end: calc(var(--composer-height, 7.75rem) + 1rem);
+  scrollbar-color: var(--line) var(--ground);
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: "Hanken Grotesk", system-ui, sans-serif;
+  font-size: var(--text);
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: break-word;
+}
+
+::selection { background: var(--ink); color: var(--surface); }
+
+ol { list-style: none; }
+
+button, input, select { font: inherit; color: inherit; border-radius: 0; }
+
+button { cursor: pointer; }
+
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.masthead :focus-visible { outline-color: var(--surface); }
+.review :focus-visible { outline-color: var(--ink); }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip {
+  position: absolute;
+  left: var(--gutter);
+  top: -10rem;
+  z-index: 2;
+  background: var(--ink);
+  color: var(--surface);
+  padding: 0.5rem 1rem;
+}
+.skip:focus { top: 0.5rem; }
+
+/* Masthead */
+
+.masthead {
+  background: var(--blue);
+  color: var(--surface);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  padding: 1rem clamp(var(--gutter), 3vw, 2.5rem);
+}
+
+.wordmark {
+  font-size: 2.25rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin-inline-end: auto;
+}
+
+.member { display: flex; align-items: center; flex-wrap: wrap; gap: 0.75rem; font-weight: 700; }
+.member-help { font-weight: 400; }
+
+.member select {
+  min-height: 2.75rem;
+  min-width: 8rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--surface);
+  color: var(--ink);
+  border: 2px solid var(--surface);
+  font-weight: 700;
+}
+
+.reset {
+  min-height: 2.75rem;
+  padding: 0.5rem 1.25rem;
+  background: transparent;
+  border: 2px solid var(--surface);
+  color: var(--surface);
+  font-weight: 700;
+  margin-inline-start: auto; /* right edge when it wraps to its own row */
+}
+.reset:hover { background: var(--surface); color: var(--blue); }
+/* On one row, the wordmark takes the free space alone. */
+@media (min-width: 52rem) { .reset { margin-inline-start: 0; } }
+
+/* Conversation */
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: calc(var(--column) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding: 1.5rem var(--gutter) 0;
+  display: flex;
+  flex-direction: column;
+}
+
+main > .status, main > [role="log"] { margin-top: auto; }
+
+.turns { display: flex; flex-direction: column; gap: 0.875rem; }
+
+.from-member {
+  align-self: flex-end;
+  max-width: 85%;
+  background: var(--blue-tint);
+  padding: 0.625rem 1.125rem;
+  white-space: pre-wrap;
+}
+
+.from-app { max-width: 68ch; }
+.from-member, .from-app { text-wrap: pretty; }
+/* The line breaks of the model and of a document. */
+.from-app > p, .passage p, .passage li { white-space: pre-line; }
+
+/* Citation */
+
+.source { margin-top: 0.375rem; }
+
+.source summary, .evidence summary {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  min-height: 2rem;
+  list-style: none;
+  cursor: pointer;
+  font-weight: 700;
+}
+.source summary::-webkit-details-marker, .evidence summary::-webkit-details-marker { display: none; }
+.source summary:hover .source-title, .evidence summary:hover .source-title { text-decoration: underline; text-underline-offset: 0.2em; }
+
+.source-id { background: var(--ink); color: var(--surface); padding: 0.125rem 0.625rem; }
+
+.source-section { font-weight: 400; }
+
+.source svg, .evidence svg { width: 1rem; height: 1rem; flex: none; }
+.source[open] svg, .evidence[open] svg { transform: rotate(180deg); }
+
+.passage {
+  margin-top: 0.5rem;
+  background: var(--surface);
+  padding: 0.75rem 1.125rem;
+}
+.passage cite { display: block; color: var(--ink-soft); font-style: normal; }
+.passage > :not(cite) + :not(cite), .passage-table + cite { margin-top: 0.75rem; }
+.passage ol { list-style: decimal; padding-inline-start: 1.75rem; }
+.passage ul { list-style: disc; padding-inline-start: 1.75rem; }
+.passage li + li { margin-top: 0.375rem; }
+/* A command or a file name. */
+.passage code { font: inherit; }
+/* It stays a table on a small window. */
+.passage-table { overflow-x: auto; }
+.passage-table table { width: 100%; border-collapse: collapse; }
+.passage-table th, .passage-table td { min-width: 6rem; text-align: start; vertical-align: top; padding: 0.625rem 0.875rem; }
+.passage-table th { font-weight: 400; color: var(--ink-soft); }
+.passage-table tr { border-bottom: 2px solid var(--ground); }
+.source + .source { margin-top: 0.25rem; }
+.source[open] + .source { margin-top: 0.75rem; }
+
+/* Evidence: how an answer was found. It uses the disclosure line and the white area of a source. */
+
+.evidence { margin-top: 0.375rem; }
+.source + .evidence { margin-top: 0.25rem; }
+.source[open] + .evidence { margin-top: 0.75rem; }
+.evidence-label { font-weight: 700; margin-top: 0.75rem; }
+.evidence-label:first-child { margin-top: 0; }
+.evidence-note { font-weight: 700; }
+.evidence ul { list-style: none; }
+.evidence li + li { margin-top: 0.375rem; }
+.candidates { list-style: decimal; padding-inline-start: 1.75rem; }
+.candidate-id { font-weight: 700; }
+.candidate-rank { display: block; color: var(--ink-soft); }
+/* A source ID stays whole if it fits in a line. A longer one breaks. */
+.candidate-rank .nowrap { display: inline-block; max-width: 100%; white-space: normal; }
+
+/* Start: empty conversation */
+
+/* The status region above it has the other auto margin. */
+.start { margin-bottom: auto; padding-block: 0.5rem; }
+.start p, .examples { max-width: 68ch; }
+.start-title {
+  font-size: var(--display);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+.start-lead, .examples-title { font-size: var(--head); font-weight: 800; line-height: 1.25; }
+.start-lead { margin-top: 0.75rem; }
+/* 12 instruments: as many columns as fit, one at 320 px and at 200% text on a narrow window. */
+.instruments { list-style: none; margin-block: 1rem; font-weight: 700; columns: 19rem; column-gap: 1.5rem; }
+.instruments li { break-inside: avoid; }
+.from-app .instruments { margin-block: 0.375rem 0; font-weight: 400; columns: 16.5rem; }
+.examples-title { margin-top: 1.5rem; margin-bottom: 0.25rem; }
+.examples { list-style: none; }
+
+/* Waiting for a reply */
+
+.waiting { display: flex; align-items: center; gap: 0.75rem; font-weight: 700; }
+.pulse { display: inline-flex; gap: 0.25rem; }
+.pulse i { width: 0.625rem; height: 0.625rem; background: var(--blue); animation: pulse 1.1s ease-out 4; }
+.pulse i:nth-child(2) { animation-delay: 0.2s; }
+.pulse i:nth-child(3) { animation-delay: 0.4s; }
+/* Four cycles end within 5 s, so no pause control is needed (WCAG 2.2.2). */
+@keyframes pulse { 50% { opacity: 0.2; } }
+@media (prefers-reduced-motion: reduce) { .pulse i { animation: none; } }
+
+/* Review block: the only strong block on screen */
+
+.review {
+  background: var(--yellow);
+  padding: 1.375rem clamp(1rem, 4vw, 1.875rem) 1.5rem;
+  margin-top: 0.25rem;
+}
+
+.review h2 { font-size: var(--head); font-weight: 800; line-height: 1.25; }
+.review h2 { text-wrap: balance; }
+
+.time {
+  font-size: var(--display);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  margin-block: 0.375rem;
+}
+.time time { white-space: nowrap; }
+
+.what { font-size: var(--head); font-weight: 700; }
+.review .follow-up { margin-top: 0.75rem; }
+.instrument-id, .nowrap { white-space: nowrap; }
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 0.875rem;
+}
+.actions p { margin-inline-end: auto; }
+/* The two choices wrap together. */
+.choices { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.75rem; }
+
+.button {
+  min-height: 3rem;
+  min-width: 7.5rem;
+  padding: 0.625rem 2.25rem;
+  background: transparent;
+  border: 2px solid var(--ink);
+  font-weight: 800;
+  white-space: nowrap;
+}
+.button:hover { background: var(--surface); }
+.button-primary { background: var(--ink); color: var(--surface); }
+.button-primary:hover { background: var(--blue); border-color: var(--blue); }
+.button:active { transform: translateY(1px); }
+
+/* Block states. Yellow (base) is pending only. */
+
+.review.is-booked { background: var(--blue); color: var(--surface); }
+.review.is-alert { background: var(--vermilion); color: var(--surface); }
+.review.is-record { background: var(--surface); }
+.review.is-booked :focus-visible, .review.is-alert :focus-visible { outline-color: var(--surface); }
+.review.is-alert .button { border-color: var(--surface); }
+.review.is-alert .button-primary { background: var(--surface); color: var(--vermilion); }
+.review.is-alert .button-primary:hover { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+.review > h2 + p { margin-top: 0.375rem; }
+
+/* Booking list */
+
+.bookings { width: 100%; border-collapse: collapse; }
+.bookings thead, .bookings tbody { background: var(--surface); }
+.bookings caption { text-align: start; font-weight: 700; padding-bottom: 0.375rem; }
+.bookings th, .bookings td { text-align: start; vertical-align: top; padding: 0.625rem 0.875rem; }
+.bookings thead th { font-weight: 400; color: var(--ink-soft); }
+.bookings tr { border-bottom: 2px solid var(--ground); }
+@media (min-width: 40rem) {
+  /* Fixed columns keep the list table and the lookup table aligned. */
+  .bookings { table-layout: fixed; }
+  .bookings th, .bookings td { padding-inline: 0.625rem; }
+  .bookings thead th:nth-child(1) { width: 5.75rem; }
+  .bookings thead th:nth-child(3) { width: 7.25rem; }
+  .bookings thead th:nth-child(4), .bookings thead th:nth-child(5) { width: 4.75rem; }
+  .bookings thead th:nth-child(6) { width: 5rem; }
+}
+
+@media (max-width: 36rem) {
+  .bookings, .bookings caption, .bookings tbody { display: block; }
+  .bookings thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .bookings tbody tr { display: flex; flex-wrap: wrap; padding-block: 0.375rem; }
+  .bookings tbody th, .bookings tbody td { display: block; flex: 0 0 33.333%; min-width: min-content; padding-block: 0.25rem; }
+  .bookings tbody [data-label]::before { content: attr(data-label); content: attr(data-label) / ""; display: block; font-weight: 400; color: var(--ink-soft); }
+  .bookings td[data-label="Instrument"] { flex-basis: 100%; order: -2; }
+  .bookings th[data-label="Booking"] { order: -1; }
+  .bookings td[data-label="Date"], .bookings td[data-label="Status"] { order: 1; }
+  .bookings td[data-label="Date"] { flex-basis: 66.666%; }
+}
+
+/* Notice and Reset dialog */
+
+.notice { background: var(--surface); padding: 0.625rem 1.125rem; margin-bottom: 1rem; font-weight: 700; }
+.dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(32rem, calc(100% - 2 * var(--gutter)));
+  height: fit-content;
+  max-height: calc(100% - 2 * var(--gutter));
+  overflow: auto;
+  border: 2px solid var(--ink);
+  background: var(--surface);
+  color: var(--ink);
+  padding: min(1.5rem, 5vw);
+}
+.dialog::backdrop { background: rgb(16 16 20 / 0.6); }
+.dialog h2 { font-size: var(--head); font-weight: 800; line-height: 1.25; margin-bottom: 0.5rem; }
+.dialog :focus-visible { outline-color: var(--ink); }
+.dialog .review { margin-top: 0.875rem; padding: 0.75rem 1.125rem; }
+.dialog .choices { flex: 1; }
+.dialog .button:not(.button-primary):hover { background: var(--blue-tint); }
+.dialog .actions .button { flex: 1 1 9rem; min-width: min-content; padding-inline: min(1.25rem, 4vw); white-space: normal; }
+
+/* Composer */
+
+.composer {
+  position: sticky;
+  bottom: 0;
+  padding-block: 1.25rem 0.75rem;
+  background: var(--ground);
+}
+
+.composer-field {
+  display: flex;
+  flex-wrap: wrap;
+  background: var(--surface);
+  border: 2px solid var(--line);
+}
+.composer-field:focus-within { border-color: var(--blue); outline: 3px solid var(--blue); outline-offset: 2px; }
+
+.composer textarea {
+  flex: 1 1 8rem;
+  field-sizing: content; /* without support, a script sets the height from scrollHeight */
+  max-height: calc(8lh + 1.6rem); /* 8 lines and the block padding */
+  overflow-y: auto;
+  min-width: 0;
+  min-height: 3.25rem;
+  padding: 0.8rem 1.25rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  resize: none;
+  caret-color: var(--blue);
+}
+.composer textarea::placeholder { color: var(--ink-soft); opacity: 1; }
+.composer textarea:focus-visible { outline: none; }
+
+.send { margin-inline-start: auto; min-height: 3rem; padding-inline: 1.25rem; border: 0; background: transparent; color: var(--blue); font-weight: 800; }
+.send:hover { background: var(--blue-tint); }
+.send[aria-disabled="true"] { color: var(--ink-soft); background: var(--ground); font-weight: 400; cursor: default; }
+
+.demo-note { margin-top: 0.5rem; color: var(--ink-soft); }
+
+@media (min-width: 36.01rem) {
+  /* composer text shares the review block's alignment axis */
+  .composer textarea { padding-inline-start: 1.75rem; }
+  .send { padding-inline-end: 1.75rem; }
+}
+
+@media (max-width: 36rem) {
+  .masthead { row-gap: 0.625rem; column-gap: 0.375rem; padding: 0.625rem 1rem; align-items: flex-start; }
+  .wordmark { flex-basis: 100%; font-size: 1.75rem; }
+  .member { flex: 1 1 0; gap: 0.25rem 0.375rem; }
+  .member-help { width: 0; min-width: 100%; }
+  .member select { min-width: 5rem; padding-inline: 0.5rem; }
+  .reset { padding-inline: 0.625rem; }
+  main { padding-top: 0.75rem; }
+  .masthead { padding-inline: var(--gutter); }
+  .turns { gap: 0.625rem; }
+  .review { padding-block: 1rem 1.125rem; }
+  .actions { margin-top: 0.5rem; gap: 0.5rem 0.75rem; }
+  .composer textarea { min-height: 4.75rem; padding-inline: 0.875rem; }
+  .send { padding-inline: 0.875rem; }
+  .from-member { max-width: 100%; }
+  .actions p { flex-basis: 100%; }
+  .choices { flex: 1; }
+  .actions .button { flex: 1; padding-inline: 0.75rem; }
+  .composer { position: static; }
+  html { scroll-padding-block-end: 1rem; }
+}
+
+@media (max-width: 22rem) {
+  .review { padding-inline: min(0.5rem, 2.5vw); }
+}
+
+/* On a short window a fixed composer would hide the review and its focus. */
+@media (max-height: 32rem) {
+  .composer { position: static; }
+  html { scroll-padding-block-end: 1rem; }
+}
+
+@media (forced-colors: active) {
+  .review, .from-member, .passage, .notice { border: 2px solid CanvasText; }
+  .send[aria-disabled="true"] { color: GrayText; }
+  .pulse i { background: CanvasText; }
+  .source-id { border: 1px solid CanvasText; }
+}

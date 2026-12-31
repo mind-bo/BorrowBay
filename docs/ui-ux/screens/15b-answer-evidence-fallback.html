@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Answer evidence with a fallback · BorrowBay</title>
+  <link rel="stylesheet" href="../borrowbay.css">
+  <script src="../mockup.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#message">Skip to message</a>
+
+  <header class="masthead">
+    <h1 class="wordmark">BorrowBay</h1>
+    <div class="member">
+      <label for="member">Demo member</label>
+      <select id="member" aria-describedby="member-help">
+        <option selected>Maya</option>
+        <option>Leo</option>
+      </select>
+      <span class="member-help" id="member-help">Switching clears the chat</span>
+    </div>
+    <button class="reset" type="button">Reset</button>
+  </header>
+
+  <main>
+    <div class="status" role="status"></div>
+    <div role="log" aria-label="Conversation">
+      <ol class="turns">
+        <li class="from-member"><span class="visually-hidden">You: </span>How long must the network analyzer warm up?</li>
+        <li class="from-app">
+          <p><span class="visually-hidden">BorrowBay: </span>Let the network analyzer <span class="nowrap">(<span class="nowrap">VNA-01</span>)</span> warm up for 60 minutes. This rule is for <span class="nowrap">VNA-01</span> and applies before the general lab rule of 20 minutes.</p>
+          <details class="source">
+            <summary>
+              <span class="source-id">MAN-VNA-01</span>
+              <span class="source-title">Network analyzer manual</span>
+              <span class="source-section">4.1 Before a measurement</span>
+              <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            </summary>
+            <blockquote class="passage">
+              <p>Let the network analyzer warm up for 60 minutes. Calibrate it after this time, not before.</p>
+              <cite>Manual <span class="nowrap">MAN-VNA-01</span>, section 4.1 Before a measurement, version 1</cite>
+            </blockquote>
+          </details>
+          <details class="source">
+            <summary>
+              <span class="source-id">P9</span>
+              <span class="source-title">Calibration and measurement quality</span>
+              <span class="source-section">3.2 Warm-up time</span>
+              <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            </summary>
+            <blockquote class="passage">
+              <p>Let an instrument warm up for 20 minutes, unless its manual gives a longer time.</p>
+              <cite>Policy <span class="nowrap">P9</span>, section 3.2 Warm-up time, version 1</cite>
+            </blockquote>
+          </details>
+          <details class="evidence" open>
+            <summary>
+              <span class="source-title">How this answer was found</span>
+              <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            </summary>
+            <div class="passage">
+              <p class="evidence-note">Search by meaning was not available. BorrowBay searched by words only.</p>
+              <p class="evidence-note">The final ranking was not available. The passages are in the order of the search.</p>
+              <p class="evidence-label">Search</p>
+              <ul>
+                <li>“network analyzer warm-up time”</li>
+              </ul>
+              <p class="evidence-label">Passages found, best first</p>
+              <ol class="candidates">
+                <li><span class="candidate-id">MAN-VNA-01#021</span> Network analyzer manual, 4.1 Before a measurement <span class="candidate-rank">Sent. By words: 1.</span></li>
+                <li><span class="candidate-id">P9#011</span> Calibration and measurement quality, 3.2 Warm-up time <span class="candidate-rank">Sent. By words: 2.</span></li>
+                <li><span class="candidate-id">MAN-CAM-01#014</span> Thermal camera manual, 3.2 Warm-up <span class="candidate-rank">Sent. By words: 3.</span></li>
+                <li><span class="candidate-id">MAN-SPA-01#018</span> Spectrum analyzer manual, 4.1 Before a measurement <span class="candidate-rank">Sent. By words: 4.</span></li>
+                <li><span class="candidate-id">MAN-VNA-01#022</span> Network analyzer manual, 4.2 Calibration <span class="candidate-rank">Sent. By words: 5.</span></li>
+                <li><span class="candidate-id">MAN-LCR-01#015</span> LCR meter manual, 3.3 Before a measurement <span class="candidate-rank">Sent. By words: 6.</span></li>
+                <li><span class="candidate-id">MAN-SIG-01#012</span> Signal generator manual, 3.1 First steps <span class="candidate-rank">Sent. By words: 7.</span></li>
+                <li><span class="candidate-id">P9#012</span> Calibration and measurement quality, 3.3 Room conditions <span class="candidate-rank">Sent. By words: 8.</span></li>
+                <li><span class="candidate-id">MAN-SMU-01#019</span> Source measure unit manual, 4.2 Warm-up <span class="candidate-rank">Not sent. By words: 9.</span></li>
+                <li><span class="candidate-id">MAN-DMM-01#013</span> Bench multimeter manual, 3.1 Before a measurement <span class="candidate-rank">Not sent. By words: 10.</span></li>
+              </ol>
+              <p class="evidence-label">Statements and their sources</p>
+              <ul>
+                <li>Let the network analyzer <span class="nowrap">(<span class="nowrap">VNA-01</span>)</span> warm up for 60 minutes. <span class="candidate-rank">MAN-VNA-01#021</span></li>
+                <li>This rule is for <span class="nowrap">VNA-01</span> and applies before the general lab rule of 20 minutes. <span class="candidate-rank">MAN-VNA-01#021, P9#011</span></li>
+              </ul>
+              <p class="evidence-label">Check</p>
+              <p>BorrowBay checked each statement against its sources. No statement was removed.</p>
+              <p class="evidence-label">Time</p>
+              <p>Plan 0.9&nbsp;s, search 10.1&nbsp;s, answer 1.9&nbsp;s, check 1.3&nbsp;s</p>
+            </div>
+          </details>
+        </li>
+      </ol>
+    </div>
+
+    <form class="composer">
+      <label class="visually-hidden" for="message">Message</label>
+      <div class="composer-field">
+        <textarea id="message" rows="1" maxlength="2000" autocomplete="off" placeholder="Ask about equipment or manage a booking"></textarea>
+        <button class="send" type="submit">Send</button>
+      </div>
+      <p class="demo-note">Sample data. Today is January 14 on the demo clock.</p>
+    </form>
+  </main>
+</body>
+</html>

@@ -1,8 +1,17 @@
 about:
-  status: The user approved all 25 stories on 2026-12-24. The last independent re-verification had the result PASS_WITH_MINOR_FINDINGS. The author then corrected
-    its findings.
-  date: '2026-12-24'
+  status: The user approved the first 25 stories on 2026-12-24. The last independent re-verification had the result PASS_WITH_MINOR_FINDINGS. The author then corrected
+    its findings. On 2026-12-27, the user approved the fixes R-01 to R-38. Q-65 to Q-90 write them out and changed no criterion. On the same day, the user approved
+    the full RAG extension (Q-91). Q-92 to Q-102 write it out. They add EPIC-08, US-026 to US-028 and 27 criteria, and they change some earlier criteria. The text
+    of these criteria is a working choice.
+  date: '2026-12-27'
   note: Built from the front matter of the story files. The story files are the reference if a difference exists.
+  totals:
+    epics: 8
+    stories: 28
+    acceptance_criteria: 306
+    deterministic: 263
+    probabilistic: 43
+    human_review: 0
 epics:
   EPIC-01:
     title: Equipment rules
@@ -136,6 +145,14 @@ epics:
     stories:
     - US-024
     - US-025
+  EPIC-08:
+    title: Document library, retrieval and evidence
+    outcome: A member gets a checked answer from a large document library, also when it needs several documents, and can see how the application found it
+    source_requirements: []
+    stories:
+    - US-026
+    - US-027
+    - US-028
 stories:
   US-001:
     title: Get a cited answer to a rule question
@@ -166,6 +183,7 @@ stories:
     - BR-21
     - BR-24
     - BR-45
+    - BR-47
     nfrs:
     - NFR-09
     - NFR-10
@@ -307,6 +325,7 @@ stories:
     - BR-04
     - BR-05
     - BR-07
+    - BR-23
     - BR-26
     - BR-27
     - BR-34
@@ -328,6 +347,8 @@ stories:
     screens:
     - 01-reservation-review
     - 06-availability
+    - 11b-slot-rules
+    - 14-read-failure
     journeys:
     - UJ-01
     - UJ-03
@@ -385,6 +406,8 @@ stories:
     transitions: []
     screens:
     - 08-my-bookings
+    - 08b-no-bookings
+    - 14-read-failure
     journeys:
     - UJ-01
     ai_capabilities:
@@ -439,6 +462,8 @@ stories:
     transitions: []
     screens:
     - 08-my-bookings
+    - 08b-no-bookings
+    - 14-read-failure
     journeys: []
     ai_capabilities:
     - AI-01
@@ -476,6 +501,7 @@ stories:
     - BR-02
     - BR-08
     - BR-09
+    - BR-23
     nfrs:
     - NFR-06
     - NFR-09
@@ -554,6 +580,8 @@ stories:
     screens:
     - 10-occupied
     - 11-refusals
+    - 11b-slot-rules
+    - 14-read-failure
     journeys:
     - UJ-05
     ai_capabilities:
@@ -626,7 +654,10 @@ stories:
     screens:
     - 07-saved
     - 07b-confirm-again
+    - 07d-already-closed
     - 10d-rebooked
+    - 14b-save-failure
+    - 14e-no-answer-confirm
     journeys:
     - UJ-01
     - UJ-06
@@ -737,6 +768,7 @@ stories:
     screens:
     - 01-reservation-review
     - 07c-back
+    - 07d-already-closed
     journeys:
     - UJ-04
     ai_capabilities: []
@@ -775,6 +807,7 @@ stories:
     - BR-08
     - BR-11
     - BR-15
+    - BR-21
     - BR-22
     - BR-30
     - BR-34
@@ -798,9 +831,13 @@ stories:
     - Active booking -> Cancellation review
     - Cancellation review -> Active booking
     screens:
+    - 07d-already-closed
     - 09-cancel-review
     - 09c-cancel-back
+    - 09d-which-instrument
     - 10-occupied
+    - 10e-no-active-match
+    - 14-read-failure
     journeys:
     - UJ-01
     - UJ-04
@@ -876,7 +913,10 @@ stories:
     transitions:
     - Cancellation review -> Cancelled
     screens:
+    - 07d-already-closed
     - 09b-cancelled
+    - 14b-save-failure
+    - 14e-no-answer-confirm
     journeys:
     - UJ-01
     - UJ-06
@@ -1030,6 +1070,7 @@ stories:
     business_rules:
     - BR-23
     - BR-39
+    - BR-46
     nfrs:
     - NFR-06
     - NFR-09
@@ -1044,6 +1085,7 @@ stories:
     transitions: []
     screens:
     - 06-availability
+    - 06b-missing-details
     journeys:
     - UJ-03
     ai_capabilities:
@@ -1087,6 +1129,7 @@ stories:
     - BR-10
     - BR-11
     - BR-36
+    - BR-38
     - BR-42
     nfrs:
     - NFR-09
@@ -1180,8 +1223,11 @@ stories:
     business_rules:
     - BR-11
     - BR-22
+    - BR-28
+    - BR-29
     - BR-31
     - BR-32
+    - BR-34
     - BR-40
     - BR-41
     nfrs:
@@ -1204,6 +1250,7 @@ stories:
     - 13-model-unavailable
     - 13b-invalid-reply
     - 13c-retrying
+    - 14d-no-answer-message
     journeys:
     - UJ-07
     ai_capabilities: []
@@ -1264,6 +1311,7 @@ stories:
     - 01-reservation-review
     - 05-rule-answers
     - 08-my-bookings
+    - 11c-not-run
     - 13b-invalid-reply
     journeys:
     - UJ-01
@@ -1372,6 +1420,7 @@ stories:
     acceptance_cases: []
     business_rules:
     - BR-01
+    - BR-08
     - BR-11
     - BR-12
     - BR-13
@@ -1396,6 +1445,8 @@ stories:
     screens:
     - 12c-reset-confirm
     - 12d-after-reset
+    - 14c-reset-failure
+    - 14f-no-answer-reset
     journeys:
     - UJ-08
     ai_capabilities: []
@@ -1435,6 +1486,7 @@ stories:
     business_rules:
     - BR-03
     - BR-04
+    - BR-20
     nfrs:
     - NFR-08
     - NFR-09
@@ -1448,6 +1500,7 @@ stories:
     - 02-start
     - 12b-member-switch
     - 12d-after-reset
+    - 12e-chat-ended
     journeys:
     - UJ-08
     ai_capabilities: []
@@ -1559,6 +1612,172 @@ stories:
     - AC-025-04
     - AC-025-05
     - AC-025-06
+  US-026:
+    title: Find the right passage in the document library
+    file: user-stories/US-026-find-passage-in-library.md
+    epic: EPIC-08
+    actor: Lab member
+    status: APPROVED
+    priority: UNASSIGNED
+    derivation: derived
+    source_requirements:
+    - SR-011
+    - SR-015
+    - SR-074
+    acceptance_cases: []
+    business_rules:
+    - BR-16
+    - BR-45
+    - BR-47
+    - BR-51
+    nfrs:
+    - NFR-03
+    - NFR-09
+    - NFR-10
+    - NFR-13
+    constraints:
+    - ARC-02
+    - ARC-05
+    entities:
+    - Lab document
+    - Passage
+    transitions: []
+    screens:
+    - 04b-library-citations
+    - 15b-answer-evidence-fallback
+    journeys:
+    - UJ-02
+    ai_capabilities: []
+    depends_on:
+    - US-001
+    open_questions: []
+    blocking_questions: []
+    acceptance_criteria:
+    - AC-026-01
+    - AC-026-02
+    - AC-026-03
+    - AC-026-04
+    - AC-026-05
+    - AC-026-06
+    - AC-026-07
+    - AC-026-08
+    - AC-026-09
+    - AC-026-10
+  US-027:
+    title: Get a checked answer from several sources
+    file: user-stories/US-027-checked-answer-from-several-sources.md
+    epic: EPIC-08
+    actor: Lab member
+    status: APPROVED
+    priority: UNASSIGNED
+    derivation: derived
+    source_requirements:
+    - SR-012
+    - SR-013
+    - SR-014
+    - SR-074
+    acceptance_cases: []
+    business_rules:
+    - BR-17
+    - BR-22
+    - BR-24
+    - BR-32
+    - BR-41
+    - BR-45
+    - BR-47
+    - BR-48
+    - BR-49
+    - BR-51
+    nfrs:
+    - NFR-05
+    - NFR-06
+    - NFR-09
+    - NFR-10
+    - NFR-13
+    - NFR-14
+    constraints:
+    - ARC-01
+    - ARC-03
+    entities:
+    - Lab document
+    - Passage
+    transitions: []
+    screens:
+    - 04b-library-citations
+    - 05b-checked-answer
+    journeys:
+    - UJ-02
+    ai_capabilities:
+    - AI-04
+    - AI-05
+    - AI-06
+    depends_on:
+    - US-001
+    - US-002
+    - US-026
+    open_questions: []
+    blocking_questions: []
+    acceptance_criteria:
+    - AC-027-01
+    - AC-027-02
+    - AC-027-03
+    - AC-027-04
+    - AC-027-05
+    - AC-027-06
+    - AC-027-07
+    - AC-027-08
+    - AC-027-09
+    - AC-027-10
+  US-028:
+    title: See how an answer was found
+    file: user-stories/US-028-see-how-answer-was-found.md
+    epic: EPIC-08
+    actor: Lab member
+    status: APPROVED
+    priority: UNASSIGNED
+    derivation: derived
+    source_requirements:
+    - SR-001
+    - SR-013
+    - SR-015
+    acceptance_cases: []
+    business_rules:
+    - BR-20
+    - BR-47
+    - BR-49
+    - BR-50
+    - BR-51
+    nfrs:
+    - NFR-03
+    - NFR-09
+    - NFR-10
+    constraints:
+    - ARC-02
+    entities:
+    - Lab document
+    - Passage
+    - Answer evidence
+    - Session
+    transitions: []
+    screens:
+    - 15-answer-evidence
+    - 15b-answer-evidence-fallback
+    journeys:
+    - UJ-02
+    ai_capabilities: []
+    depends_on:
+    - US-026
+    - US-027
+    open_questions: []
+    blocking_questions: []
+    acceptance_criteria:
+    - AC-028-01
+    - AC-028-02
+    - AC-028-03
+    - AC-028-04
+    - AC-028-05
+    - AC-028-06
+    - AC-028-07
 acceptance_criteria:
   AC-001-01:
     story: US-001
@@ -1619,9 +1838,10 @@ acceptance_criteria:
     - SR-074
     - BR-16
     - ARC-05
+    - BR-47
   AC-001-08:
     story: US-001
-    title: Show a maximum of two ranked citations
+    title: Show a maximum of four ranked citations
     verification:
     - DETERMINISTIC
     covers:
@@ -1662,7 +1882,7 @@ acceptance_criteria:
     - BR-45
   AC-001-13:
     story: US-001
-    title: Answer two parts of a question that needs three sources
+    title: Answer all parts of a question that needs three sources
     verification:
     - PROBABILISTIC
     covers:
@@ -1672,7 +1892,7 @@ acceptance_criteria:
     - BR-45
   AC-001-14:
     story: US-001
-    title: Give the LLM two passages and tell it that more documents match
+    title: Give the LLM only the selected passages
     verification:
     - DETERMINISTIC
     covers:
@@ -1688,7 +1908,7 @@ acceptance_criteria:
     - BR-17
   AC-001-16:
     story: US-001
-    title: Give the fixed sentence when the passages do not answer and more documents match
+    title: Give the fixed sentence when passages match but do not answer
     verification:
     - PROBABILISTIC
     covers:
@@ -2883,6 +3103,7 @@ acceptance_criteria:
     covers:
     - SR-004
     - BR-23
+    - BR-39
   AC-016-09:
     story: US-016
     title: Ask one question for a missing instrument and time
@@ -2922,6 +3143,7 @@ acceptance_criteria:
     covers:
     - SR-004
     - BR-23
+    - BR-39
   AC-017-01:
     story: US-017
     title: Close a reservation review before the new message is handled
@@ -3092,7 +3314,7 @@ acceptance_criteria:
     - NFR-06
   AC-019-04:
     story: US-019
-    title: Show an error and Retry when the second call fails
+    title: Show an error and Retry when the compose call fails
     verification:
     - DETERMINISTIC
     covers:
@@ -3152,7 +3374,7 @@ acceptance_criteria:
     - NFR-04
   AC-019-11:
     story: US-019
-    title: Show an error for an empty answer from the second call
+    title: Show an error for an empty answer from the compose call
     verification:
     - DETERMINISTIC
     covers:
@@ -3736,7 +3958,7 @@ acceptance_criteria:
     - BR-25
   AC-024-19:
     story: US-024
-    title: Name the document search after a failure of the second LLM call
+    title: Name the document search after a failure of a later LLM call
     verification:
     - DETERMINISTIC
     covers:
@@ -3812,6 +4034,231 @@ acceptance_criteria:
     - DETERMINISTIC
     covers:
     - BR-33
+  AC-026-01:
+    story: US-026
+    title: Index only approved and current documents
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-011
+    - SR-015
+    - BR-16
+    - BR-47
+  AC-026-02:
+    story: US-026
+    title: Split a document into passages that keep their place
+    verification:
+    - DETERMINISTIC
+    covers:
+    - BR-47
+  AC-026-03:
+    story: US-026
+    title: Rebuild the same passages from the same library
+    verification:
+    - DETERMINISTIC
+    covers:
+    - BR-47
+  AC-026-04:
+    story: US-026
+    title: Find an exact identifier or value by full text
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-011
+    - BR-45
+    - ARC-05
+  AC-026-05:
+    story: US-026
+    title: Combine two ranked lists
+    verification:
+    - DETERMINISTIC
+    covers:
+    - BR-45
+    - ARC-05
+  AC-026-06:
+    story: US-026
+    title: Continue with full text when embedding is not available
+    verification:
+    - DETERMINISTIC
+    covers:
+    - BR-51
+  AC-026-07:
+    story: US-026
+    title: Continue with the combined order when reranking is not available
+    verification:
+    - DETERMINISTIC
+    covers:
+    - BR-51
+  AC-026-08:
+    story: US-026
+    title: Do not use an outdated vector
+    verification:
+    - DETERMINISTIC
+    covers:
+    - BR-47
+    - BR-51
+  AC-026-09:
+    story: US-026
+    title: Find the evidence for a question in other words than the document
+    verification:
+    - PROBABILISTIC
+    covers:
+    - SR-011
+    - NFR-13
+  AC-026-10:
+    story: US-026
+    title: Send only search texts, question and approved passages to the hosted services
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-074
+    - BR-45
+    - NFR-03
+    - ARC-02
+  AC-027-01:
+    story: US-027
+    title: Use one to three searches
+    verification:
+    - DETERMINISTIC
+    covers:
+    - BR-51
+  AC-027-02:
+    story: US-027
+    title: Answer each part of a question that needs several documents
+    verification:
+    - PROBABILISTIC
+    covers:
+    - BR-24
+    - BR-45
+    - NFR-13
+  AC-027-03:
+    story: US-027
+    title: Apply the rule for the instrument before the general rule
+    verification:
+    - PROBABILISTIC
+    covers:
+    - BR-48
+    - NFR-13
+  AC-027-04:
+    story: US-027
+    title: Apply the stricter safety rule
+    verification:
+    - PROBABILISTIC
+    covers:
+    - BR-48
+    - NFR-13
+  AC-027-05:
+    story: US-027
+    title: Remove a statement that the check does not support
+    verification:
+    - DETERMINISTIC
+    covers:
+    - BR-49
+    - NFR-06
+  AC-027-06:
+    story: US-027
+    title: Give the fixed sentence if no statement is left
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-014
+    - BR-49
+  AC-027-07:
+    story: US-027
+    title: Show an error with Retry if the check fails
+    verification:
+    - DETERMINISTIC
+    covers:
+    - BR-22
+    - BR-49
+    - NFR-05
+  AC-027-08:
+    story: US-027
+    title: Give correct and complete answers, and the fixed sentence where no document answers
+    verification:
+    - PROBABILISTIC
+    covers:
+    - SR-014
+    - SR-074
+    - BR-24
+    - NFR-13
+  AC-027-09:
+    story: US-027
+    title: Make at most four LLM calls, and end the turn after 90 seconds with the LLM error and Retry
+    verification:
+    - DETERMINISTIC
+    covers:
+    - BR-32
+    - BR-51
+    - NFR-05
+    - NFR-14
+  AC-027-10:
+    story: US-027
+    title: Open a citation and see title, section, version and passage
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-013
+    - BR-17
+    - BR-47
+  AC-028-01:
+    story: US-028
+    title: Open and close the evidence by keyboard and pointer
+    verification:
+    - DETERMINISTIC
+    covers:
+    - BR-50
+    - NFR-09
+  AC-028-02:
+    story: US-028
+    title: Show the searches and the candidate passages
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-001
+    - BR-50
+  AC-028-03:
+    story: US-028
+    title: Show each statement with its sources and the number of removed statements
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-013
+    - BR-49
+    - BR-50
+  AC-028-04:
+    story: US-028
+    title: Name a fallback in plain words
+    verification:
+    - DETERMINISTIC
+    covers:
+    - BR-50
+    - BR-51
+  AC-028-05:
+    story: US-028
+    title: Show no protected content in the evidence
+    verification:
+    - DETERMINISTIC
+    covers:
+    - SR-015
+    - BR-47
+    - BR-50
+    - NFR-03
+  AC-028-06:
+    story: US-028
+    title: Show the evidence for each rule answer and for no other reply
+    verification:
+    - DETERMINISTIC
+    covers:
+    - BR-50
+  AC-028-07:
+    story: US-028
+    title: Remove the evidence with the conversation
+    verification:
+    - DETERMINISTIC
+    covers:
+    - BR-20
+    - BR-50
 source_requirements:
   SR-001:
     text: One chat pane keeps the question, the evidence and the decision together.
@@ -3820,8 +4267,10 @@ source_requirements:
     epic: EPIC-05
     stories:
     - US-015
+    - US-028
     acceptance_criteria:
     - AC-015-11
+    - AC-028-02
     coverage: covered
   SR-002:
     text: The conversation handles one operation per turn.
@@ -3955,23 +4404,28 @@ source_requirements:
     - AC-018-06
     coverage: covered
   SR-011:
-    text: The application searches the four approved documents by keyword.
-    source: SRC-01 "Lab documents"
-    type: explicit
+    text: The application searches the approved and current documents.
+    source: SRC-01 "Lab documents", changed by Q-92 and Q-95
+    type: explicit_with_decision
     epic: EPIC-01
     stories:
     - US-001
+    - US-026
     acceptance_criteria:
     - AC-001-07
+    - AC-026-01
+    - AC-026-04
+    - AC-026-09
     coverage: covered
   SR-012:
-    text: The application ranks the matches and shows a maximum of two expandable citations below the answer.
-    source: SRC-01 "Lab documents"
-    type: explicit
+    text: The application ranks the matches and shows a maximum of four expandable citations below the answer.
+    source: SRC-01 "Lab documents", changed by Q-98
+    type: explicit_with_decision
     epic: EPIC-01
     stories:
     - US-001
     - US-002
+    - US-027
     acceptance_criteria:
     - AC-001-08
     - AC-001-11
@@ -3989,10 +4443,14 @@ source_requirements:
     stories:
     - US-001
     - US-002
+    - US-027
+    - US-028
     acceptance_criteria:
     - AC-001-09
     - AC-002-01
     - AC-002-02
+    - AC-027-10
+    - AC-028-03
     coverage: covered
   SR-014:
     text: If no approved passage answers the question, the answer is "I couldn’t find that in the lab documents."
@@ -4003,12 +4461,15 @@ source_requirements:
     - US-001
     - US-003
     - US-019
+    - US-027
     acceptance_criteria:
     - AC-001-16
     - AC-003-01
     - AC-003-02
     - AC-003-03
     - AC-019-17
+    - AC-027-06
+    - AC-027-08
     coverage: covered
   SR-015:
     text: Member note N1 is outside the approved set.
@@ -4017,8 +4478,12 @@ source_requirements:
     epic: EPIC-01
     stories:
     - US-003
+    - US-026
+    - US-028
     acceptance_criteria:
     - AC-003-04
+    - AC-026-01
+    - AC-028-05
     coverage: covered
   SR-016:
     text: A cancellation answer explains the terms in P1.
@@ -4164,9 +4629,9 @@ source_requirements:
     - AC-006-04
     coverage: covered
   SR-028:
-    text: A member can reserve OSC-01, CAM-01 or LOG-01 for one hour tomorrow.
-    source: SRC-01 "What the first release covers"
-    type: explicit
+    text: A member can reserve each of the 12 instruments for one hour tomorrow.
+    source: SRC-01 "What the first release covers", changed by Q-93
+    type: explicit_with_decision
     epic: EPIC-03
     stories:
     - US-007
@@ -4718,9 +5183,13 @@ source_requirements:
     epic: EPIC-01
     stories:
     - US-001
+    - US-026
+    - US-027
     acceptance_criteria:
     - AC-001-06
     - AC-001-07
+    - AC-026-10
+    - AC-027-08
     coverage: covered
   SR-075:
     text: The result of a confirmed cancellation shows the cancellation status.
@@ -4792,8 +5261,9 @@ business_rules:
     coverage: covered
   BR-03:
     text: The booking day is tomorrow. The fixed demo clock and the lab time zone set the date. The demo clock date is January 14, 2027. The booking day is Friday,
-      January 15, 2027. The pane shows the date. It does not have to show the weekday.
-    source: SRC-01 "Release scope and acceptance", SRC-02 "How availability works", Q-09, Q-52
+      January 15, 2027. The pane shows the date. It does not have to show the weekday. The lab time zone is America/New_York. The clock time is 09:00, and no behavior
+      depends on it.
+    source: SRC-01 "Release scope and acceptance", SRC-02 "How availability works", Q-09, Q-52, Q-78
     stories:
     - US-008
     - US-023
@@ -4873,6 +5343,7 @@ business_rules:
     - US-017
     - US-020
     - US-021
+    - US-022
     - US-025
     acceptance_criteria:
     - AC-007-06
@@ -4920,8 +5391,8 @@ business_rules:
     coverage: covered
   BR-11:
     text: A pending action ends after a confirmed change, a conflict at Confirm, Back, a member switch, a new message or a Reset. It does not expire. A message cannot
-      change or confirm it.
-    source: SRC-03 §3, D04, D05
+      change or confirm it. A page reload or a restart of the application also ends it, because the session ends. A Reset ends the pending actions of all sessions.
+    source: SRC-03 §3, D04, D05, Q-70, Q-75
     stories:
     - US-009
     - US-010
@@ -4963,8 +5434,10 @@ business_rules:
   BR-12:
     text: A repeated Confirm of one review changes the schedule a maximum of one time. A repeated Confirm of the last confirmed action shows the same result, also
       for a cancellation. If another booking has the released slot at that time, the repeated result says only that the booking is cancelled. A saved block has no
-      buttons.
-    source: SRC-01 "Checks before review and at confirmation", SRC-02 "What changes the schedule", SRC-03 §3, Q-19, Q-07, Q-49
+      buttons. The application builds the repeated result again from the schedule. For a reservation, it adds that the slot is already booked. If it cannot read the
+      schedule, a repeated reservation result shows the read failure with Retry, and a repeated cancellation result does not give the state of the slot. Confirm and
+      Back stay enabled after the first press, until the block changes.
+    source: SRC-01 "Checks before review and at confirmation", SRC-02 "What changes the schedule", SRC-03 §3, Q-19, Q-07, Q-49, Q-71
     stories:
     - US-009
     - US-013
@@ -4984,8 +5457,10 @@ business_rules:
     coverage: covered
   BR-13:
     text: A saved booking is Active or Cancelled. A cancelled booking keeps its ID and history, and it does not become active again. A later booking of the slot gets
-      a new ID. An ID is unique in the current schedule. After a Reset, a new booking can use the ID of a removed booking.
-    source: SRC-02 "How availability works" and "Booking lifecycle and supporting records", D05, Q-10
+      a new ID. An ID is unique in the current schedule. After a Reset, a new booking can use the ID of a removed booking. The ID of a new booking is the letter B
+      and the highest booking number in the schedule plus one. Thus the first new booking after a Reset is B202. The IDs of reviews, sessions, turns and log entries
+      are random and are never used again.
+    source: SRC-02 "How availability works" and "Booking lifecycle and supporting records", D05, Q-10, Q-78
     stories:
     - US-009
     - US-013
@@ -5017,22 +5492,28 @@ business_rules:
     - AC-012-10
     coverage: covered
   BR-16:
-    text: Only P1, P2, P3 and M1 are approved documents. The application stores member note N1 as not approved, and no answer uses it.
-    source: SRC-01 "Lab documents", SRC-02 "Supporting information", Q-12
+    text: The application answers rule questions only from documents that are approved and current (BR-47). P1, P2, P3 and M1 are approved and keep their text. They
+      stay the only source for cancellation, booking length, the collection of the camera and its accessories. The notes of members are not approved. The application
+      stores member note N1 as not approved, and no answer uses it.
+    source: SRC-01 "Lab documents", SRC-02 "Supporting information", Q-12, Q-91, Q-92
     stories:
     - US-001
     - US-003
+    - US-026
     acceptance_criteria:
     - AC-001-07
     - AC-003-04
+    - AC-026-01
     coverage: covered
   BR-17:
-    text: A rule answer cites a maximum of two passages, and only passages that support the answer. Each citation has the source type, the source ID and the passage.
-      The LLM names the passages that support its answer. The application adds the citations of these passages.
-    source: SRC-01 "Lab documents", SRC-02 "Supporting information", Q-29, Q-44
+    text: A rule answer cites a maximum of four passages, and only passages that support a statement of the answer. Each citation has the source type, the source
+      ID, the title, the section and the passage. The citations are in the order of the search. The LLM names the passages that support each statement. The application
+      adds the citations of these passages.
+    source: SRC-01 "Lab documents", SRC-02 "Supporting information", Q-29, Q-44, Q-98
     stories:
     - US-001
     - US-002
+    - US-027
     acceptance_criteria:
     - AC-001-08
     - AC-001-09
@@ -5041,6 +5522,7 @@ business_rules:
     - AC-001-15
     - AC-002-01
     - AC-002-02
+    - AC-027-10
     coverage: covered
   BR-18:
     text: Policy P2 permits two hours for an oscilloscope. BorrowBay still offers one-hour bookings only.
@@ -5065,10 +5547,14 @@ business_rules:
     coverage: covered
   BR-20:
     text: Reset makes B101, B102 and B201 active, removes all other bookings and clears the session. Maya is then the selected member. The request log keeps its entries.
-    source: SRC-01 "Release scope and acceptance", SRC-02 "Starting schedule", SRC-03 §5, Q-20
+      A Reset clears all sessions. A page reload starts a new session with Maya and the start screen. A restart of the application ends all sessions. A reload and
+      a restart keep the bookings and the request log. The application loads the starting schedule only into a database without tables.
+    source: SRC-01 "Release scope and acceptance", SRC-02 "Starting schedule", SRC-03 §5, Q-20, Q-70, Q-75
     stories:
     - US-022
+    - US-023
     - US-024
+    - US-028
     acceptance_criteria:
     - AC-022-03
     - AC-022-04
@@ -5077,12 +5563,14 @@ business_rules:
     - AC-022-08
     - AC-022-10
     - AC-024-15
+    - AC-028-07
     coverage: covered
   BR-21:
     text: A member can cancel at any time before the slot starts, with no penalty. This release needs no time check, because every booking is for tomorrow.
     source: SRC-03 §6
     stories:
     - US-001
+    - US-012
     acceptance_criteria:
     - AC-001-01
     coverage: covered
@@ -5096,6 +5584,7 @@ business_rules:
     - US-012
     - US-014
     - US-019
+    - US-027
     acceptance_criteria:
     - AC-008-10
     - AC-010-02
@@ -5106,12 +5595,18 @@ business_rules:
     - AC-019-05
     - AC-019-07
     - AC-019-10
+    - AC-027-07
     coverage: covered
   BR-23:
     text: Without a date or a duration, an availability or reserve request uses tomorrow and one hour. For a missing instrument or time, the application uses the
-      context only if the reference is clear. If the reference is not clear, the application asks for that detail, also when the context has a value for it.
-    source: SRC-03 §5, SRC-05 defaults
+      context only if the reference is clear. If the reference is not clear, the application asks for that detail, also when the context has a value for it. A time
+      without am or pm has the meaning that is inside 08:00 to 17:00. A question of the application keeps the unfinished request for the next message only. The same
+      applies after an occupied slot, a conflict, a refusal, a cancel request without a review, and a reservation review that a new message closed. The unfinished
+      request never restores a review. It stays after an LLM failure or a read failure. A member switch and a Reset clear it. C-03 of the contract gives each case.
+    source: SRC-03 §5, SRC-05 defaults, Q-66, Q-68
     stories:
+    - US-004
+    - US-007
     - US-015
     - US-016
     acceptance_criteria:
@@ -5130,12 +5625,15 @@ business_rules:
     - AC-016-13
     coverage: covered
   BR-24:
-    text: The LLM composes a rule answer only from the retrieved approved passages. If they do not answer the question, the answer is the fixed sentence in SR-014,
-      also if more approved documents match. If they answer only a part, the answer gives that part, and BR-45 sets the text for the rest.
-    source: SRC-03 §4, SRC-01 "Lab documents", Q-30, Q-43, Q-56
+    text: The LLM composes a rule answer only from the retrieved approved passages. If they do not answer the question, the answer is the fixed sentence in SR-014.
+      If they answer only a part, the answer gives that part, and BR-45 sets the text for the rest. An answer consists of statements, and each statement names its
+      passages. BR-48 says which rule applies if two documents differ. BR-49 sets the check before the answer is shown. The application prints the fixed sentence
+      itself, without a citation, if the LLM reports that the passages do not answer.
+    source: SRC-03 §4, SRC-01 "Lab documents", Q-30, Q-43, Q-56, Q-67, Q-97, Q-98
     stories:
     - US-001
     - US-003
+    - US-027
     acceptance_criteria:
     - AC-001-06
     - AC-001-12
@@ -5143,14 +5641,19 @@ business_rules:
     - AC-001-16
     - AC-003-01
     - AC-003-02
+    - AC-027-02
+    - AC-027-08
     coverage: covered
   BR-25:
-    text: Each member message, each Confirm and each Back creates one request log entry. A turn that ends in an LLM failure also gets an entry. Each Retry creates
+    text: 'Each member message, each Confirm and each Back creates one request log entry. A turn that ends in an LLM failure also gets an entry. Each Retry creates
       its own entry. An item without a value is empty. The entry contains only cited sources and changed bookings. A Retry of a Reset creates no entry. After an LLM
-      failure, the decision says that the turn failed and that the bookings did not change. The proposed operation is the document search if the second LLM call failed,
-      and it is empty if the first call failed. If a Confirm cannot save its change, the decision says that the change was not saved. The proposed operation of a
-      Confirm or a Back is empty.
-    source: SRC-03 §5, SRC-01 "Records", Q-22, Q-40, Q-48, Q-50, Q-58, Q-61
+      failure, the decision says that the turn failed and that the bookings did not change. The proposed operation is the document search if a later LLM call failed,
+      and it is empty if the first call failed. The source IDs are passage IDs. If a Confirm cannot save its change, the decision says that the change was not saved.
+      The proposed operation of a Confirm or a Back is empty. The decision has the form "code: detail", with the codes in C-07 of the contract. The detail never names
+      another member or a booking ID of that member. If a member switch or a Reset ends a pending message, the turn has one entry with the code `discarded`. If the
+      schedule cannot be read, the code is `failed_read`. Only the orchestrator writes entries. It writes the entry after the schedule transaction and before the
+      reply.'
+    source: SRC-03 §5, SRC-01 "Records", Q-22, Q-40, Q-48, Q-50, Q-58, Q-61, Q-77, Q-94, Q-97
     stories:
     - US-024
     - US-025
@@ -5175,7 +5678,8 @@ business_rules:
     coverage: covered
   BR-26:
     text: An availability question for a slot outside BR-03 or BR-04, or for two hours, gets the slot rule as its answer. The answer never says that the slot is free.
-    source: Q-13
+      C-12 of the contract gives the text.
+    source: Q-13, Q-83
     stories:
     - US-004
     acceptance_criteria:
@@ -5191,18 +5695,24 @@ business_rules:
     - AC-004-10
     coverage: covered
   BR-28:
-    text: If one message requests two or more operations, the application runs none of them. It asks the member to send one request at a time.
-    source: Q-15
+    text: If one message requests two or more operations, the application runs none of them. It asks the member to send one request at a time. Questions about two
+      slots, a request to cancel two bookings, and a rule question with a schedule question are two or more operations. Two rule topics are one document search. "Reserve
+      it if it is free" is one reservation request. The application writes the reply.
+    source: Q-15, Q-66, Q-83
     stories:
+    - US-019
     - US-020
     acceptance_criteria:
     - AC-020-02
     - AC-020-09
     coverage: covered
   BR-29:
-    text: If a message fits no operation, the reply says what BorrowBay can do. If a request names an unknown instrument, the reply names the three instruments.
-    source: Q-16
+    text: If a message fits no operation, the reply says what BorrowBay can do. If a request names an unknown instrument, the reply shows all 12 instruments, each
+      with its name and its ID, in the order of the data. The reply for an unknown instrument comes before a slot rule and before a missing detail. A document search
+      and a booking list ignore an unknown instrument. The application writes the two replies.
+    source: Q-16, Q-66, Q-83, Q-93
     stories:
+    - US-019
     - US-020
     acceptance_criteria:
     - AC-020-04
@@ -5210,9 +5720,11 @@ business_rules:
     - AC-020-11
     coverage: covered
   BR-30:
-    text: A lookup by ID finds active bookings only. For an own cancelled booking, the answer says that no active booking has this ID. A cancel request that matches
-      no booking, or that names the booking of another member, gets the same answer as an unknown ID.
-    source: Q-17, Q-18
+    text: A lookup by ID finds active bookings only. For an own cancelled booking, the answer says that no active booking has this ID. A cancel request with an ID
+      that does not exist, or with the ID of a booking of another member, gets the same answer as an unknown ID. For the ID of an own cancelled booking, the answer
+      says that the booking is already cancelled. If a cancel request gives an ID and other details, all must match. A cancel request that matches no active booking
+      by its details gets the answer that no active booking matches. No slot rule applies to a cancel request.
+    source: Q-17, Q-18, Q-66
     stories:
     - US-006
     - US-012
@@ -5223,8 +5735,10 @@ business_rules:
     coverage: covered
   BR-31:
     text: The application discards a reply that arrives after a member switch, a Reset or a timeout error. Send is available immediately after a member switch or
-      a Reset.
-    source: Q-21
+      a Reset. It also discards a reply to an earlier attempt of the same message. A session ID, a counter that rises at each member switch and Reset, and an ID for
+      each turn identify a late reply. A Confirm or a Back with old values gets the answer that the review is closed. A message with old values is not handled, and
+      the page starts a new session with a notice.
+    source: Q-21, Q-70
     stories:
     - US-019
     - US-021
@@ -5235,17 +5749,23 @@ business_rules:
     - AC-022-11
     coverage: covered
   BR-32:
-    text: The application waits 30 seconds for each LLM call. Then the call times out. Retry has no limit.
-    source: Q-22
+    text: The application waits 30 seconds for each LLM call. Then the call times out. Retry has no limit. The 30 seconds are clock time for the full call, also if
+      the reply arrives slowly. The application never repeats a call automatically. A bad key, a rate limit and each other provider error have the same result for
+      the member as an LLM that is not available. The cause goes to the server console only. BR-51 gives the limits for the embedding, the reranking and the full
+      turn.
+    source: Q-22, Q-79, Q-81, Q-102
     stories:
     - US-019
+    - US-027
     acceptance_criteria:
     - AC-019-02
     - AC-019-12
+    - AC-027-09
     coverage: covered
   BR-33:
     text: The demo operator exports the request log with a local command. The command writes a JSON file to the project folder. An empty log gives an empty JSON list.
-    source: Q-23
+      The file is `request-log.json`. A new export overwrites it.
+    source: Q-23, Q-77
     stories:
     - US-025
     acceptance_criteria:
@@ -5254,8 +5774,12 @@ business_rules:
     coverage: covered
   BR-34:
     text: If the application cannot read the schedule, it says so. If it cannot save a change, it says that nothing changed. It offers Retry in the two cases. Retry
-      does the same message, Confirm or Reset again. After a failed Confirm, the review stays open.
-    source: Q-25, Q-48
+      does the same message, Confirm or Reset again. After a failed Confirm, the review stays open. A read failure shows an alert in the position of the reply. A
+      failed Confirm shows an alert after the open review. A failed Reset keeps its dialog open, with Keep bookings and Retry. At Confirm, only a failed availability
+      check or a rejection by the unique index for active slots means that the slot is taken. Each other database error is a storage failure. Before Retry handles
+      a message again, it restores the context and the unfinished request from before the failed attempt. If the local application does not answer, the page shows
+      an alert. It offers Retry for a Confirm or a Reset. For a message it offers no Retry and tells the member to check the bookings and to send the message again.
+    source: Q-25, Q-48, Q-72, Q-73, Q-74
     stories:
     - US-004
     - US-005
@@ -5264,6 +5788,7 @@ business_rules:
     - US-009
     - US-012
     - US-013
+    - US-019
     - US-022
     acceptance_criteria:
     - AC-004-11
@@ -5321,20 +5846,23 @@ business_rules:
     - AC-022-08
     coverage: covered
   BR-37:
-    text: If a reservation request breaks two or more slot rules, the answer gives each reason that applies.
-    source: Q-34
+    text: If a reservation request breaks two or more slot rules, the answer gives each reason that applies. The answer says one time that nothing is booked. C-12
+      of the contract gives the texts and says which slot rule applies.
+    source: Q-34, Q-83
     stories:
     - US-008
     acceptance_criteria:
     - AC-008-11
     coverage: covered
   BR-38:
-    text: A request that names an instrument or a valid slot sets that value in the context. A cancellation review sets the instrument, date and slot of its booking
-      when it opens. A request that a slot rule refuses clears the last date and slot. An availability question that gets the slot rule as its answer (BR-26) also
-      clears them. Each other value stays until a new value replaces it.
-    source: Q-35, Q-47, Q-54, Q-59
+    text: A document search, an availability check, a reservation request or a cancel request that names an instrument or a valid slot sets that value in the context.
+      A document search sets only the instrument. A booking list and a lookup by ID change nothing, also if they name an instrument. An unknown instrument changes
+      nothing. A cancellation review sets the instrument, date and slot of its booking when it opens. A request that a slot rule refuses clears the last date and
+      slot. An availability question that gets the slot rule as its answer (BR-26) also clears them. Each other value stays until a new value replaces it.
+    source: Q-35, Q-47, Q-54, Q-59, Q-69
     stories:
     - US-015
+    - US-017
     acceptance_criteria:
     - AC-015-08
     - AC-015-12
@@ -5344,27 +5872,36 @@ business_rules:
     - AC-015-16
     coverage: covered
   BR-39:
-    text: If the instrument and the time are both missing, the application asks one question for the two details.
-    source: Q-36
+    text: If the instrument and the time are both missing, the application asks one question for the two details. A question for the instrument, alone or with the
+      time, gives the list of all 12 instruments.
+    source: Q-36, Q-93
     stories:
     - US-016
     acceptance_criteria:
     - AC-016-09
+    - AC-016-08
+    - AC-016-13
     coverage: covered
   BR-40:
-    text: When the member sends a new message after an error, the earlier error no longer offers Retry.
-    source: Q-37
+    text: When the member sends a new message after an error, the earlier error no longer offers Retry. Retry of a Confirm also disappears when its review ends in
+      another way, for example by Back.
+    source: Q-37, Q-72
     stories:
     - US-019
     acceptance_criteria:
     - AC-019-13
     coverage: covered
   BR-41:
-    text: An answer from the second LLM call is not valid if it is empty, if it names no passage, or if it names a passage that the search did not return. The fixed
-      sentence in SR-014 does not need a named passage.
-    source: Q-38, Q-57
+    text: 'An answer from the compose call is not valid in these cases: it has no statement or more than eight statements, a statement has no text, a statement names
+      no passage, a statement names a passage that the LLM did not receive, or the statements name more than four different passages. The fixed sentence in SR-014
+      does not need a named passage. The compose call returns the status answered, partial or not found, and the statements with their source IDs. The status not
+      found, or a text that differs from the fixed sentence only in the apostrophe, letter case, spaces or final stop, gives the fixed sentence. The proposal of the
+      first LLM call is not valid if step 1 of the check order in C-01 of the contract applies, for example with the time 25:00. BR-49 and BR-51 say what a failure
+      of the other calls does.'
+    source: Q-38, Q-57, Q-66, Q-67, Q-97, Q-98
     stories:
     - US-019
+    - US-027
     acceptance_criteria:
     - AC-019-11
     - AC-019-15
@@ -5372,8 +5909,9 @@ business_rules:
     - AC-019-17
     coverage: covered
   BR-42:
-    text: Send with an empty input sends no message. An open review stays open.
-    source: Q-39
+    text: Send with an empty input sends no message. An open review stays open. Text with only spaces counts as empty. A message has a maximum of 2,000 characters.
+      Enter sends the message, and Shift+Enter adds a line.
+    source: Q-39, Q-81, Q-82
     stories:
     - US-017
     acceptance_criteria:
@@ -5381,8 +5919,8 @@ business_rules:
     coverage: covered
   BR-43:
     text: If the application cannot write the log entry, a turn still has its usual result. A Confirm saves its change, a message gets its answer and a Back closes
-      its review.
-    source: Q-41, Q-61
+      its review. The log is a separate file, so that a failure of the log and a failure of the schedule are independent.
+    source: Q-41, Q-61, Q-77
     stories:
     - US-024
     acceptance_criteria:
@@ -5401,27 +5939,119 @@ business_rules:
     - AC-022-12
     coverage: covered
   BR-45:
-    text: A document search gives the LLM a maximum of two passages. If more approved documents match, the application tells the LLM. An answer to only a part of
-      the question then asks the member to send the rest as a new question. If no more documents match, it says that the rest is not in the lab documents.
-    source: Q-30, Q-43, Q-44, Q-56, D01
+    text: 'A document search gives the LLM a maximum of eight passages, the ones with the highest rank. Each has its ID, source type, title, section, scope and effective
+      date. If the passages answer only a part of the question, the answer ends with the sentence "The rest is not in the lab documents." The application adds this
+      sentence. C-14 of the contract gives the search: full text and vectors, a combined order and a reranking. The search in C-08 of the contract is the first step
+      of the build only. The search text comes from the message of the member, and from the instrument name if the message names no instrument. In the final release,
+      the plan in BR-51 splits a question into searches.'
+    source: Q-30, Q-43, Q-44, Q-56, D01, Q-67, Q-76, Q-95, Q-97, Q-98
     stories:
     - US-001
+    - US-026
+    - US-027
     acceptance_criteria:
     - AC-001-12
     - AC-001-13
     - AC-001-14
+    - AC-026-04
+    - AC-026-05
+    - AC-026-10
+    - AC-027-02
     coverage: covered
   BR-46:
     text: If an availability or reserve request breaks a slot rule and also has no instrument or no time, the application gives the reason for the slot rule. It does
-      not ask for the missing detail.
-    source: Q-46, `11-refusals`
+      not ask for the missing detail. The reply for an unknown instrument (BR-29) comes before the two.
+    source: Q-46, `11-refusals`, Q-66
     stories:
     - US-004
     - US-008
+    - US-016
     acceptance_criteria:
     - AC-004-13
     - AC-008-13
     - AC-008-14
+    coverage: covered
+  BR-47:
+    text: Only a document that is approved and current is in the search index. The library has 42 documents. Every other document, that is, an old version or a note
+      of a member, never reaches the index, a request to a hosted service, a citation or the evidence of an answer. The application splits a long document into passages
+      that keep the document, the title, the section and the version. A short document is one passage. The same library always gives the same passages. C-13 of the
+      contract gives the details.
+    source: Q-91, Q-92, Q-94
+    stories:
+    - US-001
+    - US-026
+    - US-027
+    - US-028
+    acceptance_criteria:
+    - AC-001-07
+    - AC-026-01
+    - AC-026-02
+    - AC-026-03
+    - AC-026-08
+    - AC-027-10
+    - AC-028-05
+    coverage: covered
+  BR-48:
+    text: If two current documents give different rules, the answer applies them in this order. A stricter safety rule comes before a less strict rule. Otherwise,
+      a rule for the named instrument comes before a rule for the full lab. Otherwise, the rule with the later effective date applies. The answer says which rule
+      applies and to which instrument.
+    source: Q-97
+    stories:
+    - US-027
+    acceptance_criteria:
+    - AC-027-03
+    - AC-027-04
+    coverage: covered
+  BR-49:
+    text: Before the application shows a rule answer, an LLM call checks each statement against the passages that the statement names. The application removes each
+      statement that the check does not support. It also removes each citation that no other statement names. If it removed a statement and others stay, the answer
+      ends with "I couldn’t confirm the rest in the lab documents." This sentence replaces the sentence for the rest in BR-45. If no statement stays, the answer is
+      the fixed sentence in SR-014. If the check fails, the member sees the error with Retry, and the application never shows the unchecked answer.
+    source: Q-97
+    stories:
+    - US-027
+    - US-028
+    acceptance_criteria:
+    - AC-027-05
+    - AC-027-06
+    - AC-027-07
+    - AC-028-03
+    coverage: covered
+  BR-50:
+    text: Each rule answer, also the fixed sentence, has a closed part that shows how the answer was found. It has the searches, the candidate passages in their order,
+      the passages that the LLM received, the shown statements with their sources, the number of removed statements and each fallback. It never shows a document that
+      is not approved or not current, data of a member, a prompt, the reasoning text of the LLM, the text of a removed statement or the key. No other reply has this
+      part. It ends with the conversation, and the request log does not change. C-16 of the contract gives the fields.
+    source: Q-99
+    stories:
+    - US-028
+    acceptance_criteria:
+    - AC-028-01
+    - AC-028-02
+    - AC-028-03
+    - AC-028-04
+    - AC-028-05
+    - AC-028-06
+    - AC-028-07
+    coverage: covered
+  BR-51:
+    text: 'A rule question makes a maximum of four LLM calls: propose, plan, compose and verify. The plan splits the question into one to three searches. If the plan
+      fails, the application makes one search with the question. The embedding and the reranking have a limit of 10 seconds each. If the embedding is not available,
+      the search uses the full text only. If the reranking is not available, the combined order stays. These fallbacks are not LLM failures, and the member still
+      gets an answer. If the search index cannot be read, the turn ends with an error and Retry. A full message turn has a limit of 90 seconds. Then it ends like
+      an LLM timeout, with the error and Retry.'
+    source: Q-95, Q-97, Q-102
+    stories:
+    - US-026
+    - US-027
+    - US-028
+    acceptance_criteria:
+    - AC-026-06
+    - AC-026-07
+    - AC-026-08
+    - AC-027-01
+    - AC-027-09
+    - AC-028-04
     coverage: covered
 non_functional_requirements:
   NFR-01:
@@ -5440,8 +6070,9 @@ non_functional_requirements:
     coverage: covered
   NFR-02:
     area: Concurrency
-    text: If two members confirm the same slot, exactly one confirmation succeeds.
-    source: SRC-01 (one active booking), SRC-03 U9
+    text: If two members confirm the same slot, exactly one confirmation succeeds. The application keeps each session apart by its session ID. The interface does
+      not have to support two sessions.
+    source: SRC-01 (one active booking), SRC-03 U9, Q-27, Q-70
     verification:
     - DETERMINISTIC
     stories:
@@ -5451,8 +6082,10 @@ non_functional_requirements:
     coverage: covered
   NFR-03:
     area: Privacy
-    text: No answer, list, lookup, refusal or conflict message shows data about another member.
-    source: SRC-01 "Schedule answers" and U6, SRC-02 "Member view", SRC-08
+    text: No answer, list, lookup, refusal or conflict message shows data about another member. The hosted LLM receives only the inputs in C-01, C-02 and C-15 of
+      the contract. The hosted embedding and reranking receive only the search texts, the question and approved passages. None of them receives a member ID or member
+      name from the application, a booking list, the booking IDs of candidates, text of a document that is not approved or not current, or an earlier message.
+    source: SRC-01 "Schedule answers" and U6, SRC-02 "Member view", SRC-08, Q-80, Q-96
     verification:
     - DETERMINISTIC
     stories:
@@ -5466,6 +6099,8 @@ non_functional_requirements:
     - US-014
     - US-020
     - US-021
+    - US-026
+    - US-028
     acceptance_criteria:
     - AC-004-03
     - AC-005-03
@@ -5482,6 +6117,8 @@ non_functional_requirements:
     - AC-021-08
     - AC-021-09
     - AC-021-10
+    - AC-026-10
+    - AC-028-05
     coverage: covered
   NFR-04:
     area: Resilience
@@ -5509,12 +6146,15 @@ non_functional_requirements:
     - DETERMINISTIC
     stories:
     - US-019
+    - US-027
     acceptance_criteria:
     - AC-019-01
     - AC-019-02
     - AC-019-03
     - AC-019-04
     - AC-019-05
+    - AC-027-07
+    - AC-027-09
     coverage: covered
   NFR-06:
     area: Input safety
@@ -5532,17 +6172,20 @@ non_functional_requirements:
     - US-016
     - US-019
     - US-020
+    - US-027
     acceptance_criteria:
     - AC-019-03
     - AC-019-15
     - AC-019-16
     - AC-020-03
     - AC-020-04
+    - AC-027-05
     coverage: covered
   NFR-07:
     area: Auditability
-    text: The request log lets a reader trace a turn to its sources, its proposed operation, its decision and its affected records.
-    source: SRC-01 "Records", SRC-02 "Supporting information"
+    text: The request log lets a reader trace a turn to its sources, its proposed operation, its decision and its affected records. The decision code and its detail
+      also identify the request of a failed Confirm.
+    source: SRC-01 "Records", SRC-02 "Supporting information", Q-77
     verification:
     - DETERMINISTIC
     stories:
@@ -5560,7 +6203,9 @@ non_functional_requirements:
   NFR-08:
     area: Repeatability
     text: The release freezes the prompts, documents, clock, configuration and starting records. It records the API provider and the model ID, with the tag `v1.0-baseline`.
-    source: SRC-01 "Release checklist"
+      A release manifest records the model, the pinned provider and the hashes of the prompts, the documents, the configuration and the starting data. It also records
+      the embedding model, the reranking model and the hashes of the library and of the stored vectors.
+    source: SRC-01 "Release checklist", Q-79, Q-85, Q-94, Q-96
     verification:
     - HUMAN_REVIEW
     stories:
@@ -5570,8 +6215,10 @@ non_functional_requirements:
   NFR-09:
     area: Accessibility
     text: The interface conforms to WCAG 2.2 level AA. Each screen works at 200% text size and reflows at a width of 320 px. The keyboard focus stays in the open
-      Reset dialog. The focus order and the focus states are visible and logical. Shift+Tab from a full 8-line input shows the focused Confirm button.
-    source: SRC-06, SRC-06 "Requirements for the build", SRC-08
+      Reset dialog. The focus order and the focus states are visible and logical. Shift+Tab from a full 8-line input shows the focused Confirm button. The message
+      input does not hide the focus at any input height. The Reset dialog starts with the focus on Keep bookings, and Escape does the same as Keep bookings. Enter
+      sends a message, and Shift+Enter adds a line. Each element ID is unique in the conversation.
+    source: SRC-06, SRC-06 "Requirements for the build", SRC-08, Q-82
     verification:
     - DETERMINISTIC
     - HUMAN_REVIEW
@@ -5598,12 +6245,17 @@ non_functional_requirements:
     - US-021
     - US-022
     - US-023
-    acceptance_criteria: []
-    coverage: story_link_only
+    - US-026
+    - US-027
+    - US-028
+    acceptance_criteria:
+    - AC-028-01
+    coverage: covered
   NFR-10:
     area: Visual consistency
-    text: The interface follows the visual system in SRC-07. The message input grows to 8 lines, and then it scrolls.
-    source: SRC-07, SRC-06 "Design defaults"
+    text: The interface follows the visual system in SRC-07. The message input grows to 8 lines, and then it scrolls. The approved screens set the layout, and C-12
+      of the contract sets the text.
+    source: SRC-07, SRC-06 "Design defaults", Q-82, Q-83
     verification:
     - DETERMINISTIC
     - HUMAN_REVIEW
@@ -5630,12 +6282,17 @@ non_functional_requirements:
     - US-021
     - US-022
     - US-023
+    - US-026
+    - US-027
+    - US-028
     acceptance_criteria: []
     coverage: story_link_only
   NFR-11:
     area: AI interpretation
-    text: The LLM proposes the correct operation and details for a member message. Each check runs five times, and all five runs must pass (Q-26).
-    source: SRC-01 "Acceptance criteria"
+    text: 'The LLM proposes the correct operation and details for a member message. Each check runs five times, and all five runs must pass (Q-26). The runs use temperature
+      0 and structured output. Working default, not yet confirmed by the user (Q-86): a provider error with no output at all is run again and reported; a timeout
+      or an unusable reply counts as a failure.'
+    source: SRC-01 "Acceptance criteria", Q-86
     verification:
     - PROBABILISTIC
     stories:
@@ -5677,8 +6334,10 @@ non_functional_requirements:
     coverage: covered
   NFR-12:
     area: AI answer support
-    text: A rule answer states only what the cited approved passages support. Each check runs five times, and all five runs must pass (Q-26).
-    source: SRC-01 "Lab documents"
+    text: 'A rule answer states only what the cited approved passages support. Each check runs five times, and all five runs must pass (Q-26). The runs use temperature
+      0 and structured output. Working default, not yet confirmed by the user (Q-86): a provider error with no output at all is run again and reported; a timeout
+      or an unusable reply counts as a failure. The five criteria that NFR-13 names have pass rates instead (Q-100).'
+    source: SRC-01 "Lab documents", Q-86, Q-100
     verification:
     - PROBABILISTIC
     stories:
@@ -5689,27 +6348,64 @@ non_functional_requirements:
     - AC-001-12
     - AC-001-13
     coverage: covered
+  NFR-13:
+    area: Retrieval and answer quality
+    text: On the large question set, the search finds the evidence, and the answers are correct, complete and supported. The fixed sentence appears where no document
+      answers. AC-026-09, AC-027-02, AC-027-03, AC-027-04 and AC-027-08 check this with a pass rate for each. The targets in `docs/plan/05-test-strategy.md` section
+      4 are a working default until the user freezes them. An external evaluator holds the questions and runs them.
+    source: Q-100, Q-101
+    verification:
+    - PROBABILISTIC
+    stories:
+    - US-026
+    - US-027
+    acceptance_criteria:
+    - AC-026-09
+    - AC-027-02
+    - AC-027-03
+    - AC-027-04
+    - AC-027-08
+    coverage: covered
+  NFR-14:
+    area: Turn time limit
+    text: A message turn ends after a maximum of 90 seconds, with its reply or with the LLM error and Retry. The limit is a working choice.
+    source: Q-102
+    verification:
+    - DETERMINISTIC
+    stories:
+    - US-027
+    acceptance_criteria:
+    - AC-027-09
+    coverage: covered
 architectural_constraints:
   ARC-01:
-    text: The LLM is an open-source model that a provider runs behind a hosted API. The provider is OpenRouter.
-    source: SRC-01 "Simplified product architecture", D01, Q-64
+    text: The LLM is an open-source model that a provider runs behind a hosted API. The provider is OpenRouter. The request pins one provider without a fallback.
+      The user approves the model after a trial.
+    source: SRC-01 "Simplified product architecture", D01, Q-64, Q-79, Q-85
     stories:
     - US-019
+    - US-027
     acceptance_criteria: []
     coverage: story_link_only
   ARC-02:
-    text: 'All other parts are local: document search, booking functions, schedule and request log.'
-    source: SRC-01 "Simplified product architecture", D01
+    text: The booking functions, the document library, the search index, the stored vectors, the schedule and the request log are local. The schedule, the search
+      index and the request log are separate files. The embedding of a search text and the reranking run behind a hosted API, with the host and the key of the LLM.
+      Their models have published weights and a checked licence, and the user approves them after a comparison.
+    source: SRC-01 "Simplified product architecture", D01, Q-77, Q-94, Q-96
     stories:
     - US-001
     - US-019
     - US-024
     - US-025
-    acceptance_criteria: []
-    coverage: story_link_only
+    - US-026
+    - US-028
+    acceptance_criteria:
+    - AC-026-10
+    coverage: covered
   ARC-03:
-    text: The LLM proposes an operation and composes rule answers. It never changes the schedule. The application checks each operation and decides.
-    source: SRC-01 "Simplified product architecture", D01, D07
+    text: The LLM proposes an operation, plans the searches of a rule question, composes the answer and checks its statements. It never changes the schedule. The
+      application checks each operation and decides.
+    source: SRC-01 "Simplified product architecture", D01, D07, Q-97
     stories:
     - US-001
     - US-003
@@ -5729,13 +6425,14 @@ architectural_constraints:
     - US-017
     - US-019
     - US-020
+    - US-027
     acceptance_criteria:
     - AC-020-05
     coverage: covered
   ARC-04:
     text: The schedule is in SQLite. SRC-03 §2 applies in full, with foreign key enforcement and the second check of the member, the slot rules and the availability
-      at Confirm.
-    source: SRC-01 architecture image, D01, SRC-03 §2
+      at Confirm. The primary keys are `NOT NULL`. A connection waits up to 5 seconds for a locked database.
+    source: SRC-01 architecture image, D01, SRC-03 §2, Q-84
     stories:
     - US-009
     - US-010
@@ -5745,12 +6442,16 @@ architectural_constraints:
     acceptance_criteria: []
     coverage: story_link_only
   ARC-05:
-    text: Document search uses keywords. The release does not need embeddings.
-    source: SRC-01 "Lab documents", SRC-03 §5
+    text: The document search combines a full-text search with a vector search (embeddings), and a reranking model sets the final order. C-13 and C-14 of the contract
+      give the index and the search. The release has no vector database, no agent framework and no agent that searches in a loop.
+    source: SRC-01 "Lab documents", SRC-03 §5, Q-76, Q-91, Q-95
     stories:
     - US-001
+    - US-026
     acceptance_criteria:
     - AC-001-07
+    - AC-026-04
+    - AC-026-05
     coverage: covered
   ARC-06:
     text: The schedule stores the booking status. It does not store availability.
@@ -5853,6 +6554,8 @@ acceptance_cases:
     acceptance_criteria:
     - AC-009-08
 domain_entities:
+  Answer evidence:
+  - US-028
   Booking:
   - US-001
   - US-004
@@ -5893,6 +6596,9 @@ domain_entities:
   - US-002
   - US-003
   - US-024
+  - US-026
+  - US-027
+  - US-028
   Member:
   - US-004
   - US-005
@@ -5912,6 +6618,10 @@ domain_entities:
   - US-020
   - US-021
   - US-022
+  Passage:
+  - US-026
+  - US-027
+  - US-028
   Pending action:
   - US-007
   - US-009
@@ -5947,6 +6657,7 @@ domain_entities:
   - US-021
   - US-022
   - US-023
+  - US-028
 state_transitions:
   Active booking -> Cancellation review:
   - US-012
@@ -5986,14 +6697,21 @@ screens:
   04-citations:
   - US-001
   - US-002
+  04b-library-citations:
+  - US-026
+  - US-027
   05-rule-answers:
   - US-001
   - US-002
   - US-003
   - US-020
+  05b-checked-answer:
+  - US-027
   06-availability:
   - US-004
   - US-015
+  - US-016
+  06b-missing-details:
   - US-016
   07-saved:
   - US-009
@@ -6002,16 +6720,26 @@ screens:
   07c-back:
   - US-011
   - US-015
+  07d-already-closed:
+  - US-009
+  - US-011
+  - US-012
+  - US-013
   08-my-bookings:
   - US-005
   - US-006
   - US-020
+  08b-no-bookings:
+  - US-005
+  - US-006
   09-cancel-review:
   - US-012
   09b-cancelled:
   - US-013
   - US-015
   09c-cancel-back:
+  - US-012
+  09d-which-instrument:
   - US-012
   10-occupied:
   - US-008
@@ -6023,8 +6751,15 @@ screens:
   10d-rebooked:
   - US-009
   - US-015
+  10e-no-active-match:
+  - US-012
   11-refusals:
   - US-008
+  11b-slot-rules:
+  - US-004
+  - US-008
+  11c-not-run:
+  - US-020
   12-replaced-review:
   - US-015
   - US-017
@@ -6036,6 +6771,8 @@ screens:
   12d-after-reset:
   - US-022
   - US-023
+  12e-chat-ended:
+  - US-023
   13-model-unavailable:
   - US-018
   - US-019
@@ -6045,6 +6782,29 @@ screens:
   13c-retrying:
   - US-018
   - US-019
+  14-read-failure:
+  - US-004
+  - US-005
+  - US-006
+  - US-008
+  - US-012
+  14b-save-failure:
+  - US-009
+  - US-013
+  14c-reset-failure:
+  - US-022
+  14d-no-answer-message:
+  - US-019
+  14e-no-answer-confirm:
+  - US-009
+  - US-013
+  14f-no-answer-reset:
+  - US-022
+  15-answer-evidence:
+  - US-028
+  15b-answer-evidence-fallback:
+  - US-026
+  - US-028
 journeys:
   UJ-01:
     title: 'Main journey: collection rule, availability, reserve, list, cancel only the 10:00 slot, check again'
@@ -6065,6 +6825,9 @@ journeys:
     - US-001
     - US-002
     - US-003
+    - US-026
+    - US-027
+    - US-028
   UJ-03:
     title: Check one slot, with a missing time or an occupied slot
     stories:
@@ -6137,6 +6900,15 @@ ai_capabilities:
     stories:
     - US-001
     - US-003
+    - US-027
+  AI-05:
+    text: 'Plan searches: split a rule question into one to three searches'
+    stories:
+    - US-027
+  AI-06:
+    text: 'Check statements: say if the named passages support each statement of an answer'
+    stories:
+    - US-027
 decisions:
   Q-01:
     question: Is the implementation decisions file (SRC-03) an approved source?
@@ -6150,7 +6922,7 @@ decisions:
     stories: []
   Q-03:
     question: Who writes the answer to a rule question?
-    decision: The LLM composes the answer from the retrieved passages only. This is a second LLM call in the same turn.
+    decision: The LLM composes the answer from the retrieved passages only. This is a second LLM call in the same turn. Q-97 changes the number of the LLM calls.
     recorded_in: SRC-03 §4, SRC-08, D01, D02, D03, D04, D07
     stories: []
   Q-04:
@@ -6227,7 +6999,8 @@ decisions:
     - US-020
   Q-16:
     question: What is the reply to a message that fits no operation, or that names an unknown instrument?
-    decision: 'No operation: the reply says what BorrowBay can do. Unknown instrument: the reply names the three instruments.'
+    decision: 'No operation: the reply says what BorrowBay can do. Unknown instrument: the reply names the three instruments. Q-93 changes the number of the instruments
+      to 12.'
     recorded_in: BR-29
     stories:
     - US-020
@@ -6272,7 +7045,7 @@ decisions:
     - US-022
   Q-22:
     question: How long does the application wait for the LLM? Does Retry have a limit, and does each Retry create a log entry?
-    decision: 30 seconds for each LLM call, as a start value. Retry has no limit. Each Retry creates one log entry.
+    decision: 30 seconds for each LLM call, as a start value. Retry has no limit. Each Retry creates one log entry. Q-102 adds a limit for the full turn.
     recorded_in: BR-32, BR-25
     stories:
     - US-019
@@ -6304,7 +7077,8 @@ decisions:
     - US-022
   Q-26:
     question: How many runs must pass for a check that depends on the LLM? Do U7 to U15 gate the release?
-    decision: Each check runs five times, and all five runs must pass. U7 to U15 gate the release.
+    decision: Each check runs five times, and all five runs must pass. U7 to U15 gate the release. Q-100 gives pass rates to five new criteria. It changes no earlier
+      criterion.
     recorded_in: NFR-11, NFR-12, SR-068, `README.md`
     stories: []
   Q-27:
@@ -6326,7 +7100,8 @@ decisions:
     - US-002
   Q-30:
     question: What is the answer if the passages answer only a part of the question, or if a question needs three sources?
-    decision: The answer gives the supported part. It says that the rest is not in the lab documents. Q-43 covers a question that needs three sources.
+    decision: The answer gives the supported part. It says that the rest is not in the lab documents. Q-43 covers a question that needs three sources. Q-98 changes
+      the answer for three sources.
     recorded_in: BR-24
     stories:
     - US-001
@@ -6418,15 +7193,15 @@ decisions:
     - US-022
   Q-43:
     question: What does the answer say if one question needs three sources?
-    decision: The answer gives the parts that the two cited passages support. It asks the member to send the rest as a new question.
+    decision: The answer gives the parts that the two cited passages support. It asks the member to send the rest as a new question. Changed by Q-98.
     recorded_in: BR-24
     stories:
     - US-001
     - US-003
   Q-44:
     question: How does the LLM know that a third document has an answer, and who selects the citations? (F-02)
-    decision: The search gives a maximum of two passages. The application tells the LLM if more documents match. The LLM names the passages that support its answer,
-      and the application adds their citations.
+    decision: 'The search gives a maximum of two passages. The application tells the LLM if more documents match. The LLM names the passages that support its answer,
+      and the application adds their citations. Changed by Q-98: the limits are higher, and the application no longer tells the LLM about more documents.'
     recorded_in: BR-17, BR-45
     stories:
     - US-001
@@ -6519,21 +7294,23 @@ decisions:
     stories: []
   Q-56:
     question: Which answer applies if the two passages do not answer and more documents match? (R-01)
-    decision: The fixed not-found sentence. For an answer to a part of the question, the text "not in the lab documents" applies only if no more documents match.
+    decision: 'The fixed not-found sentence. For an answer to a part of the question, the text "not in the lab documents" applies only if no more documents match.
+      Changed by Q-98: the text "not in the lab documents" applies to each answer to a part of the question.'
     recorded_in: BR-24, BR-45
     stories:
     - US-001
     - US-003
   Q-57:
     question: What occurs if the LLM names no passage, or a passage that the search did not return? (R-02)
-    decision: The answer is not valid. The application shows the error with Retry. The fixed sentence needs no named passage. This decision changes Q-38.
+    decision: The answer is not valid. The application shows the error with Retry. The fixed sentence needs no named passage. This decision changes Q-38. Q-98 adds
+      conditions.
     recorded_in: BR-41
     stories:
     - US-019
   Q-58:
     question: Which log values apply if the second LLM call fails? (R-03)
     decision: The turn failed and the bookings did not change. The proposed operation is the document search. It is empty if the first call failed. This decision
-      changes Q-50.
+      changes Q-50. After Q-97, this applies to each later LLM call that ends the turn.
     recorded_in: BR-25
     stories:
     - US-024
@@ -6572,6 +7349,476 @@ decisions:
     decision: OpenRouter. The backlog treats the model as a black box. The user has not selected a model.
     recorded_in: ARC-01
     stories: []
+  Q-65:
+    question: Which language, framework and storage does the build use, and what comes first?
+    decision: Python 3.13, FastAPI, SQLite and one static page without a build step (recommended in the plan of 2026-12-27; the user approved the fixes and told us
+      to go on plan by plan). The project base, the test doubles and the fault switches come before the first story.
+    fixes:
+    - R-03
+    recorded_in: '`dependencies.md` "Enabling work", `docs/plan/03-boilerplate-plan.md`'
+    stories: []
+  Q-66:
+    question: What does the first LLM call return, and in which order does the application check it?
+    decision: A structured proposal with raw values, zero or more operations and the missing details. The application checks it in the order of C-01. An unknown instrument
+      comes first, then a broken slot rule, then a missing detail. All details of a cancel request must match.
+    fixes:
+    - R-01
+    - R-27
+    - C-01
+    recorded_in: BR-23, BR-28, BR-29, BR-30, BR-41, BR-46
+    stories:
+    - US-004
+    - US-006
+    - US-007
+    - US-008
+    - US-012
+    - US-015
+    - US-016
+    - US-019
+    - US-020
+  Q-67:
+    question: What does the second LLM call return, and who writes the fixed sentences?
+    decision: 'A structured result: answered, partial or not found, with the source IDs. The application prints the fixed not-found sentence and the sentence about
+      the rest. The two calls have separate prompts. Q-97 changes the number of the calls, and Q-98 changes the output to statements with their sources.'
+    fixes:
+    - R-05
+    - R-33
+    - C-02
+    recorded_in: BR-24, BR-41, BR-45
+    stories:
+    - US-001
+    - US-003
+    - US-019
+  Q-68:
+    question: How long does an open question or an unfinished request last?
+    decision: For the next message only. After an LLM failure or a read failure it stays, so that Retry works. A member switch and a Reset clear it. It never restores
+      a closed review.
+    fixes:
+    - R-02
+    - C-03
+    recorded_in: BR-23
+    stories:
+    - US-004
+    - US-007
+    - US-015
+    - US-016
+  Q-69:
+    question: Which operations set the context?
+    decision: A document search, an availability check, a reservation request and a cancel request. A document search can name one instrument and then sets it. A
+      booking list and a lookup change nothing, as AC-015-14 says.
+    fixes:
+    - R-09
+    - R-26
+    - C-03
+    recorded_in: BR-38
+    stories:
+    - US-015
+    - US-017
+  Q-70:
+    question: What identifies a session, and what protects it from late replies and simultaneous actions?
+    decision: Each page load is one session with a random ID. A counter (the epoch) rises at a member switch and a Reset, and each message turn has its own ID. A
+      reply with an old value is discarded. No lock is held during an LLM call. A Reset ends the reviews of all sessions. The interface still promises nothing about
+      two sessions (Q-27).
+    fixes:
+    - R-04
+    - R-17
+    - C-03
+    - C-04
+    - C-11
+    recorded_in: BR-11, BR-20, BR-31, NFR-02
+    stories:
+    - US-009
+    - US-010
+    - US-011
+    - US-012
+    - US-013
+    - US-014
+    - US-017
+    - US-019
+    - US-021
+    - US-022
+    - US-023
+    - US-024
+  Q-71:
+    question: How does the application answer a repeated Confirm?
+    decision: It keeps the action and the booking ID, not the text, and builds the reply again from the schedule. Confirm and Back stay enabled after the first press.
+    fixes:
+    - R-06
+    - C-05
+    recorded_in: BR-12
+    stories:
+    - US-009
+    - US-013
+    - US-021
+    - US-022
+  Q-72:
+    question: Where does a storage failure appear, and which errors mean that a slot is taken?
+    decision: 'A read failure: an alert in the position of the reply. A failed Confirm: an alert after the open review. A failed Reset: in the open dialog. A slot
+      is taken only if the availability check fails or the unique index for active slots refuses the booking. Each other database error is a storage failure.'
+    fixes:
+    - R-08
+    - R-16
+    - C-05
+    - C-06
+    recorded_in: BR-34, BR-40
+    stories:
+    - US-004
+    - US-005
+    - US-006
+    - US-008
+    - US-009
+    - US-012
+    - US-013
+    - US-019
+    - US-022
+  Q-73:
+    question: What does the member see if the local application does not answer?
+    decision: An alert from the page. Retry sends the same Confirm or Reset again. A message gets no Retry. The alert tells the member to check the bookings and to
+      send the message again.
+    fixes:
+    - R-19
+    - C-06
+    recorded_in: BR-34
+    stories:
+    - US-004
+    - US-005
+    - US-006
+    - US-008
+    - US-009
+    - US-012
+    - US-013
+    - US-019
+    - US-022
+  Q-74:
+    question: With which context does Retry handle a message?
+    decision: With the context and the unfinished request from before the failed attempt. The application restores both first.
+    fixes:
+    - R-11
+    - C-03
+    recorded_in: BR-34
+    stories:
+    - US-004
+    - US-005
+    - US-006
+    - US-008
+    - US-009
+    - US-012
+    - US-013
+    - US-019
+    - US-022
+  Q-75:
+    question: What happens after a page reload or a restart?
+    decision: A reload starts a new session with Maya and the start screen. A restart ends all sessions. The schedule and the log stay. The starting schedule loads
+      only into a database without tables.
+    fixes:
+    - R-18
+    - C-10
+    recorded_in: BR-11, BR-20
+    stories:
+    - US-009
+    - US-010
+    - US-011
+    - US-012
+    - US-013
+    - US-014
+    - US-017
+    - US-019
+    - US-021
+    - US-022
+    - US-023
+    - US-024
+  Q-76:
+    question: How does the document search find and rank passages?
+    decision: 'With the fixed rule in C-08. It searches the words of the member''s message. It adds the instrument name only if the message names no instrument. Changed
+      by Q-95: this keyword search is the first step of the build only.'
+    fixes:
+    - R-10
+    - C-08
+    recorded_in: BR-45, ARC-05
+    stories:
+    - US-001
+  Q-77:
+    question: Where is the request log, who writes it, and which values does it have?
+    decision: 'The log is an append-only JSON Lines file, separate from the schedule. Only the orchestrator writes it, after the schedule transaction. It keeps the
+      five items. The decision has the form "code: detail" with the codes in C-07. The export is `request-log.json` in the project folder, and a new export overwrites
+      it.'
+    fixes:
+    - R-07
+    - R-14
+    - R-32
+    - R-37
+    - C-07
+    recorded_in: BR-25, BR-33, BR-43
+    stories:
+    - US-024
+    - US-025
+  Q-78:
+    question: Which values do the IDs, the clock and the members have?
+    decision: A new booking ID is the letter B and the highest number in the schedule plus one. Review, session, turn and request IDs are random and are never used
+      again. The clock is January 14, 2027, 09:00, America/New_York. The member IDs are `maya` and `leo`.
+    fixes:
+    - R-17
+    - R-34
+    - C-09
+    recorded_in: BR-03, BR-13
+    stories:
+    - US-008
+    - US-009
+    - US-013
+    - US-022
+    - US-023
+  Q-79:
+    question: Which limits apply to an LLM call, and can OpenRouter change the provider?
+    decision: 30 seconds of clock time for the full call, with no automatic retry. One provider is pinned without a fallback. Each evaluation run records the model
+      that served it. Q-102 adds limits for the embedding, the reranking and the full turn.
+    fixes:
+    - R-12
+    - C-09
+    recorded_in: BR-32, ARC-01
+    stories:
+    - US-019
+  Q-80:
+    question: Which data goes to the hosted LLM?
+    decision: Only the inputs in C-01 and C-02. Never a member ID or name from the application, a booking list, the booking IDs of candidates, N1 or an earlier message.
+      Q-96 adds the search texts, the question and the approved passages for the embedding and the reranking.
+    fixes:
+    - R-24
+    - C-01
+    - C-02
+    recorded_in: NFR-03
+    stories: []
+  Q-81:
+    question: Which limits apply to the message input, and what does a provider error show?
+    decision: 1 to 2,000 characters. The page limits the input, and the application checks it. Text with only spaces counts as empty. Each provider error, also a
+      bad key or a rate limit, gives the result in AC-019-01. The cause goes to the server console only.
+    fixes:
+    - R-29
+    - C-09
+    recorded_in: BR-32, BR-42
+    stories:
+    - US-017
+    - US-019
+  Q-82:
+    question: Which keyboard, focus and layout rules apply, and in which browser is the acceptance run?
+    decision: Enter sends, and Shift+Enter adds a line. Enter does not send during the composition of a character. The input does not hide the keyboard focus. The
+      Reset dialog is modal, its first focus is on Keep bookings, and Escape does the same as Keep bookings. Each element ID is unique. The corrections in `docs/plan/03-boilerplate-plan.md`
+      section 3.3 apply. The acceptance runs use the current Chrome.
+    fixes:
+    - R-21
+    - R-22
+    - R-23
+    - R-30
+    - R-31
+    recorded_in: NFR-09, NFR-10, BR-42
+    stories:
+    - US-017
+  Q-83:
+    question: Which texts does the application use?
+    decision: The texts in C-12. The approved screens are the reference for the layout. The application writes the replies for no operation, several operations and
+      an unknown instrument. Q-93 changes the number of the instruments in the texts.
+    fixes:
+    - R-13
+    - R-28
+    - C-12
+    recorded_in: BR-26, BR-28, BR-29, BR-37
+    stories:
+    - US-004
+    - US-008
+    - US-019
+    - US-020
+  Q-84:
+    question: Which corrections does the design of the schedule need?
+    decision: The booking service also finds an own booking in any status, and own active bookings by details. The three primary keys are `NOT NULL`. A connection
+      waits up to 5 seconds for a locked database.
+    fixes:
+    - R-15
+    - R-16
+    - C-01
+    - C-05
+    recorded_in: ARC-04
+    stories: []
+  Q-85:
+    question: Who selects the model, and when?
+    decision: 'The user approves the model after a trial with two candidates. The model needs published weights and a checked licence. The user supplies a temporary
+      sandbox key when the trial needs it. This decision completes Q-64. Working default, not yet confirmed by the user: a third candidate runs only if both fail.'
+    fixes:
+    - R-25
+    recorded_in: ARC-01, NFR-08
+    stories: []
+  Q-86:
+    question: How are the live evaluation runs counted?
+    decision: 'Q-26 stays: five of five, without an exception. The runs use temperature 0 and structured output. No run is deleted. After a failure, the cause is
+      recorded and a change is made before a new batch. AC-001-06 is scored by a person with a checklist. Working default, not yet confirmed by the user: a provider
+      error with no output at all is run again and reported; a timeout or an unusable reply counts as a failure. Q-100 has the rule for the large question set.'
+    fixes:
+    - R-20
+    recorded_in: NFR-11, NFR-12
+    stories: []
+  Q-87:
+    question: How is the full member journey checked?
+    decision: With one end-to-end test of UJ-01 without a Reset. The evaluation runs record the time of each LLM call. No limit for the response time is set. Q-102
+      now sets a limit of 90 seconds for a full turn, and no target.
+    fixes:
+    - R-35
+    recorded_in: '`backlog.md` "Requirements without a story", `non-functional-requirements.md`'
+    stories: []
+  Q-88:
+    question: Which documents are corrected?
+    decision: The story headers name each rule that the text uses. The architecture documents and the UI documents get the approved corrections, and D04, D05 and
+      D07 agree with the contract before the release. The font folder gets a licence after a check of its origin. SRC-01 and SRC-02 stay unchanged, and `docs/prd/PRD-amendments.md`
+      lists what applies instead. For the other sources, this decision replaces the point in Q-55 that the sources do not change.
+    fixes:
+    - R-36
+    - R-38
+    recorded_in: '`source-register.md`, front matter of the stories'
+    stories: []
+  Q-89:
+    question: Can the developers use the test and evaluation data?
+    decision: No. The data is in an isolated repository. The development does not read it or refer to it. An external agent runs it and reports the results. Q-101
+      adds the large question set and the list of facts.
+    fixes:
+    - R-20
+    recorded_in: '`dependencies.md` "Enabling work"'
+    stories: []
+  Q-90:
+    question: Where is the code until the user moves to GitHub?
+    decision: In local branch directories, one for each plan, with the branch name as the directory name. The directory is archived as a zip file at the end of each
+      phase or milestone. The initial state with the approved documents is kept. The user moves the work to GitHub later. The branch name `main` is reserved for the
+      user, and agents never use it.
+    fixes:
+    - R-03
+    recorded_in: '`dependencies.md` "Enabling work"'
+    stories: []
+  Q-91:
+    question: What is the scope of the extension?
+    decision: 'The full RAG extension that the user approved: a document library, a search with embeddings and reranking, checked answers from several documents,
+      the evidence of an answer and a large question set. It replaces "no embeddings" in ARC-05. The rules for bookings and the cases U1 to U15 stay.'
+    fixes:
+    - C-13
+    - C-14
+    - C-15
+    - C-16
+    recorded_in: EPIC-08, ARC-05
+    stories:
+    - US-026
+    - US-027
+    - US-028
+  Q-92:
+    question: Which documents does the library have?
+    decision: '42 documents: five short ones and 37 long ones, as listed in `docs/plan/04-product-data.md` section 6. The texts of P1, P2, P3, M1 and N1 do not change.
+      The gaps that the criteria need stay: taking an instrument home, insurance, opening hours and booking hours.'
+    fixes:
+    - C-13
+    recorded_in: BR-16, BR-47, `business-rules.md`
+    stories:
+    - US-001
+    - US-003
+    - US-026
+  Q-93:
+    question: Which instruments does the lab have?
+    decision: 12 instruments with the same one-hour slots. The names of the nine new ones are a working choice. A reply or a question that lists the instruments,
+      and the start screen, show all 12.
+    fixes:
+    - C-12
+    recorded_in: BR-29, BR-39, `business-rules.md` "Instruments"
+    stories:
+    - US-007
+    - US-016
+    - US-020
+    - US-023
+  Q-94:
+    question: What does the search index contain?
+    decision: Passages with their document, title, section and version. Only documents that are approved and current are in the index. The index and the vectors are
+      local.
+    fixes:
+    - C-13
+    recorded_in: BR-25, BR-47, ARC-02
+    stories:
+    - US-001
+    - US-024
+    - US-026
+  Q-95:
+    question: How does the search find and rank passages?
+    decision: It combines a full-text search and a vector search, and a reranking model sets the order. The LLM receives a maximum of eight passages. If the embedding
+      or the reranking is not available, the search continues without it. This decision replaces the search rule in Q-76 for the final release.
+    fixes:
+    - C-08
+    - C-14
+    recorded_in: BR-45, BR-51, ARC-05
+    stories:
+    - US-001
+    - US-026
+  Q-96:
+    question: Where do the embedding and the reranking run, and which data leaves the application?
+    decision: OpenRouter hosts them. The search texts, the question and approved passages leave the application. The vectors are stored locally. The models have published
+      weights and a checked licence, and the user approves them at A3.
+    fixes:
+    - C-14
+    recorded_in: ARC-02, NFR-03, NFR-08
+    stories:
+    - US-026
+  Q-97:
+    question: How does the application reason about an answer?
+    decision: 'With three LLM calls after the proposal: plan, compose and verify. A rule question has a maximum of four LLM calls, and the number is fixed. A stricter
+      safety rule comes first, then the rule for the instrument, then the later effective date. This decision changes the number of the calls in Q-03 and Q-67.'
+    fixes:
+    - C-15
+    recorded_in: BR-48, BR-49, BR-51, ARC-03
+    stories:
+    - US-018
+    - US-019
+    - US-024
+    - US-027
+  Q-98:
+    question: How many citations does an answer have, and what does a partial answer say?
+    decision: A maximum of four citations. The LLM returns statements, and each names its sources. A partial answer always says "The rest is not in the lab documents."
+      The application no longer tells the LLM that more documents match, and it no longer asks the member for the rest in a new message. This decision replaces these
+      parts of Q-43, Q-44 and Q-56, and the output in Q-67.
+    fixes:
+    - C-02
+    recorded_in: BR-17, BR-24, BR-41, BR-45
+    stories:
+    - US-001
+    - US-002
+    - US-019
+    - US-027
+  Q-99:
+    question: Can the member see how an answer was found?
+    decision: Yes. Each rule answer, also the fixed sentence, has a closed part with the searches, the candidate passages, the sources of each statement, the number
+      of removed statements and each fallback. It ends with the conversation.
+    fixes:
+    - C-16
+    recorded_in: BR-50
+    stories:
+    - US-028
+  Q-100:
+    question: Which pass rule applies to the new probabilistic criteria?
+    decision: 'Q-26 stays for U1 to U15 and for all earlier PROBABILISTIC criteria: five of five. AC-026-09, AC-027-02, AC-027-03, AC-027-04 and AC-027-08 use pass
+      rates on the large question set. The targets in `docs/plan/05-test-strategy.md` section 4 are a working default until the user freezes them at A4.'
+    fixes: []
+    recorded_in: NFR-12, NFR-13, `README.md`
+    stories:
+    - US-026
+    - US-027
+  Q-101:
+    question: Who has the questions and the list of facts of the library?
+    decision: The external evaluator only. The application repository contains neither. The development does not read them or refer to them.
+    fixes: []
+    recorded_in: NFR-13, `dependencies.md` "Enabling work"
+    stories:
+    - US-026
+    - US-027
+  Q-102:
+    question: Which time limits apply?
+    decision: 30 seconds for each LLM call, as before. 10 seconds for the embedding and 10 seconds for the reranking. 90 seconds for a full message turn. The page
+      waits 100 seconds for the local application.
+    fixes:
+    - C-09
+    - C-14
+    recorded_in: BR-32, BR-51, NFR-14
+    stories:
+    - US-026
+    - US-027
 criterion_dependencies:
   AC-004-07:
   - US-009
@@ -6701,4 +7948,26 @@ criterion_dependencies:
   - US-022
   AC-024-17:
   - US-022
+  AC-026-06:
+  - US-028
+  AC-026-07:
+  - US-028
+  AC-027-06:
+  - US-003
+  AC-027-07:
+  - US-019
+  AC-027-09:
+  - US-019
+  AC-028-06:
+  - US-003
+  - US-004
+  - US-005
+  - US-007
+  - US-008
+  - US-019
+  AC-028-07:
+  - US-021
+  - US-022
+  - US-023
+  - US-024
 open_questions: {}

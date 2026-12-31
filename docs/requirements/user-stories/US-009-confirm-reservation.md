@@ -13,7 +13,7 @@ nfrs: [NFR-01, NFR-04, NFR-09, NFR-10]
 constraints: [ARC-03, ARC-04]
 entities: [Member, Instrument, Booking, Session, Pending action]
 transitions: ["Reservation review -> Active booking"]
-screens: [07-saved, 07b-confirm-again, 10d-rebooked]
+screens: [07-saved, 07b-confirm-again, 07d-already-closed, 10d-rebooked, 14b-save-failure, 14e-no-answer-confirm]
 journeys: [UJ-01, UJ-06]
 ai_capabilities: []
 depends_on:

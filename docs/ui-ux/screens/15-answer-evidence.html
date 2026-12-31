@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Answer evidence · BorrowBay</title>
+  <link rel="stylesheet" href="../borrowbay.css">
+  <script src="../mockup.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#message">Skip to message</a>
+
+  <header class="masthead">
+    <h1 class="wordmark">BorrowBay</h1>
+    <div class="member">
+      <label for="member">Demo member</label>
+      <select id="member" aria-describedby="member-help">
+        <option selected>Maya</option>
+        <option>Leo</option>
+      </select>
+      <span class="member-help" id="member-help">Switching clears the chat</span>
+    </div>
+    <button class="reset" type="button">Reset</button>
+  </header>
+
+  <main>
+    <div class="status" role="status"></div>
+    <div role="log" aria-label="Conversation">
+      <ol class="turns">
+        <li class="from-member"><span class="visually-hidden">You: </span>Can I take the thermal camera home overnight?</li>
+        <li class="from-app">
+          <p><span class="visually-hidden">BorrowBay: </span>I couldn’t find that in the lab documents.</p>
+          <details class="evidence">
+            <summary>
+              <span class="source-title">How this answer was found</span>
+              <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            </summary>
+            <div class="passage">
+              <p class="evidence-label">Search</p>
+              <ul>
+                <li>“Can I take the thermal camera home overnight?”</li>
+              </ul>
+              <p class="evidence-label">Passages found, best first</p>
+              <ol class="candidates">
+                <li><span class="candidate-id">P3</span> Camera collection policy <span class="candidate-rank">Sent. By words: 1. By meaning: 4. Score: 0.12.</span></li>
+                <li><span class="candidate-id">P2</span> Booking policy <span class="candidate-rank">Sent. By words: not found. By meaning: 2. Score: 0.10.</span></li>
+                <li><span class="candidate-id">P4#013</span> Lab access and badges, 4.2 Lost badges <span class="candidate-rank">Sent. By words: 5. By meaning: 1. Score: 0.09.</span></li>
+                <li><span class="candidate-id">MAN-CAM-01#003</span> Thermal camera manual, 1.2 Parts in the case <span class="candidate-rank">Sent. By words: 2. By meaning: 6. Score: 0.07.</span></li>
+                <li><span class="candidate-id">P5#006</span> Shared use of equipment, 2.2 After your slot <span class="candidate-rank">Sent. By words: 4. By meaning: 3. Score: 0.06.</span></li>
+                <li><span class="candidate-id">SOP-07#002</span> Thermal measurements, 1.1 Preparation <span class="candidate-rank">Sent. By words: 3. By meaning: 9. Score: 0.04.</span></li>
+                <li><span class="candidate-id">SOP-01#010</span> Start and end of a session, 3.2 Before you leave <span class="candidate-rank">Sent. By words: 8. By meaning: 5. Score: 0.03.</span></li>
+                <li><span class="candidate-id">P1</span> Cancellation policy <span class="candidate-rank">Sent. By words: not found. By meaning: 7. Score: 0.02.</span></li>
+              </ol>
+              <p class="evidence-label">Check</p>
+              <p>No statement was written, because no passage answers the question.</p>
+              <p class="evidence-label">Time</p>
+              <p>Plan 0.8&nbsp;s, search 0.7&nbsp;s, answer 1.1&nbsp;s</p>
+            </div>
+          </details>
+        </li>
+        <li class="from-member"><span class="visually-hidden">You: </span>How do I clean the connectors of the spectrum analyzer, and how often?</li>
+        <li class="from-app">
+          <p><span class="visually-hidden">BorrowBay: </span>Clean an RF connector of the spectrum analyzer <span class="nowrap">(<span class="nowrap">SPA-01</span>)</span> with a dry, lint-free swab, and use isopropyl alcohol only if dirt stays. I couldn’t confirm the rest in the lab documents.</p>
+          <details class="source">
+            <summary>
+              <span class="source-id">SOP-04</span>
+              <span class="source-title">Care of RF connectors</span>
+              <span class="source-section">3.1 Cleaning</span>
+              <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            </summary>
+            <blockquote class="passage">
+              <p>Clean the thread and the contact surface with a dry, lint-free swab. Use isopropyl alcohol only if dirt stays. Let the connector dry for two minutes before you connect a cable.</p>
+              <cite>Procedure <span class="nowrap">SOP-04</span>, section 3.1 Cleaning, version 2</cite>
+            </blockquote>
+          </details>
+          <details class="evidence" open>
+            <summary>
+              <span class="source-title">How this answer was found</span>
+              <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            </summary>
+            <div class="passage">
+              <p class="evidence-label">Searches</p>
+              <ul>
+                <li>“clean RF connector spectrum analyzer”</li>
+                <li>“how often to clean a connector”</li>
+              </ul>
+              <p class="evidence-label">Passages found, best first</p>
+              <p>Each place is the best one of the two searches.</p>
+              <ol class="candidates">
+                <li><span class="candidate-id">SOP-04#008</span> Care of RF connectors, 3.1 Cleaning <span class="candidate-rank">Sent. By words: 1. By meaning: 1. Score: 0.96.</span></li>
+                <li><span class="candidate-id">SOP-04#009</span> Care of RF connectors, 3.2 Inspection <span class="candidate-rank">Sent. By words: 2. By meaning: 2. Score: 0.81.</span></li>
+                <li><span class="candidate-id">MAN-SPA-01#031</span> Spectrum analyzer manual, 7.1 Cleaning <span class="candidate-rank">Sent. By words: 1. By meaning: 3. Score: 0.74.</span></li>
+                <li><span class="candidate-id">SOP-04#003</span> Care of RF connectors, 1.2 Before you connect <span class="candidate-rank">Sent. By words: 4. By meaning: 1. Score: 0.58.</span></li>
+                <li><span class="candidate-id">MAN-VNA-01#034</span> Network analyzer manual, 7.2 Test ports <span class="candidate-rank">Sent. By words: 3. By meaning: 4. Score: 0.47.</span></li>
+                <li><span class="candidate-id">P7#005</span> Care, faults and damage reports, 2.1 Daily care <span class="candidate-rank">Sent. By words: 2. By meaning: 5. Score: 0.39.</span></li>
+                <li><span class="candidate-id">MAN-SIG-01#028</span> Signal generator manual, 6.4 Output connector <span class="candidate-rank">Sent. By words: 5. By meaning: 4. Score: 0.33.</span></li>
+                <li><span class="candidate-id">SOP-04#012</span> Care of RF connectors, 4.1 Adapters <span class="candidate-rank">Sent. By words: 6. By meaning: 3. Score: 0.28.</span></li>
+                <li><span class="candidate-id">MAN-SPA-01#009</span> Spectrum analyzer manual, 2.4 Input connector <span class="candidate-rank">Not sent. By words: 4. By meaning: not found. Score: 0.21.</span></li>
+                <li><span class="candidate-id">P10#007</span> Consumables and spare parts, 2.3 Cleaning material <span class="candidate-rank">Not sent. By words: 5. By meaning: 8. Score: 0.17.</span></li>
+                <li><span class="candidate-id">SOP-01#010</span> Start and end of a session, 3.2 Before you leave <span class="candidate-rank">Not sent. By words: not found. By meaning: 8. Score: 0.09.</span></li>
+                <li><span class="candidate-id">P9#016</span> Calibration and measurement quality, 4.1 Intervals <span class="candidate-rank">Not sent. By words: not found. By meaning: 6. Score: 0.05.</span></li>
+              </ol>
+              <p class="evidence-label">Statements and their sources</p>
+              <ul>
+                <li>Clean an RF connector of the spectrum analyzer <span class="nowrap">(<span class="nowrap">SPA-01</span>)</span> with a dry, lint-free swab, and use isopropyl alcohol only if dirt stays. <span class="candidate-rank">SOP-04#008</span></li>
+              </ul>
+              <p class="evidence-label">Check</p>
+              <p>BorrowBay checked each statement against its sources. 1 statement was removed.</p>
+              <p class="evidence-label">Time</p>
+              <p>Plan 0.9&nbsp;s, search 0.7&nbsp;s, answer 2.1&nbsp;s, check 1.4&nbsp;s</p>
+            </div>
+          </details>
+        </li>
+      </ol>
+    </div>
+
+    <form class="composer">
+      <label class="visually-hidden" for="message">Message</label>
+      <div class="composer-field">
+        <textarea id="message" rows="1" maxlength="2000" autocomplete="off" placeholder="Ask about equipment or manage a booking"></textarea>
+        <button class="send" type="submit">Send</button>
+      </div>
+      <p class="demo-note">Sample data. Today is January 14 on the demo clock.</p>
+    </form>
+  </main>
+</body>
+</html>

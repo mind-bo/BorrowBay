@@ -42,7 +42,7 @@ acceptance_criteria:
   - {id: AC-024-16, title: "Save a confirmed change when the log entry cannot be written", verification: [DETERMINISTIC], covers: [BR-43]}
   - {id: AC-024-17, title: "Create no entry for a Retry of a Reset", verification: [DETERMINISTIC], covers: [BR-25]}
   - {id: AC-024-18, title: "Create one entry for a Retry of a Confirm", verification: [DETERMINISTIC], covers: [BR-25]}
-  - {id: AC-024-19, title: "Name the document search after a failure of the second LLM call", verification: [DETERMINISTIC], covers: [SR-064, BR-25]}
+  - {id: AC-024-19, title: "Name the document search after a failure of a later LLM call", verification: [DETERMINISTIC], covers: [SR-064, BR-25]}
   - {id: AC-024-20, title: "Record a Confirm that cannot save its change", verification: [DETERMINISTIC], covers: [SR-064, BR-25]}
   - {id: AC-024-21, title: "Answer a message when the log entry cannot be written", verification: [DETERMINISTIC], covers: [BR-43]}
   - {id: AC-024-22, title: "Close a review with Back when the log entry cannot be written", verification: [DETERMINISTIC], covers: [BR-43]}
@@ -77,7 +77,9 @@ One of these events is a turn:
 3. A turn that ends in an LLM failure also gets an entry.
 4. A repeated Confirm is also a Confirm and gets its own entry.
 
-A rule question has two LLM calls but it is one turn. A reservation has two or more turns: the messages and the Confirm.
+The source IDs are the IDs of the cited passages. A short document is one passage, and its passage ID is the document ID, for example P3.
+
+A rule question has more than one LLM call but it is one turn. A reservation has two or more turns: the messages and the Confirm.
 
 A member switch and a Reset are not turns. They create no entry. The end of a review by a new message creates no entry in addition to the entry for that message.
 
@@ -167,7 +169,7 @@ Verification: DETERMINISTIC
 - **When** the operator reads the log entry for this message
 - **Then** the source IDs in the entry contain P3
 - **And** the proposed operation in the entry is the document search
-- **And** the log contains only one entry for the two LLM calls
+- **And** the log contains only one entry for all LLM calls of the turn
 - **And** the source IDs in the entry contain only the cited source P3
 
 Verification: DETERMINISTIC
@@ -263,11 +265,11 @@ Verification: DETERMINISTIC
 
 Verification: DETERMINISTIC
 
-### AC-024-19 Name the document search after a failure of the second LLM call
+### AC-024-19 Name the document search after a failure of a later LLM call
 
 - **Given** Maya sent "Where do I collect the thermal camera?"
 - **And** the first LLM call proposed a document search
-- **When** the second LLM call fails, and the operator reads the log entry for this message
+- **When** the LLM call that composes the answer fails, and the operator reads the log entry for this message
 - **Then** the proposed operation in the entry is the document search
 - **And** the decision in the entry says that the turn failed and that the bookings did not change
 - **And** the source IDs in the entry are empty
@@ -306,7 +308,7 @@ Verification: DETERMINISTIC
 
 - The LLM fails: AC-024-04. US-019 gives the error that the member sees.
 - The member selects Confirm or Back while the LLM is not available: the turn still gets one entry (AC-024-02, AC-024-03).
-- The second LLM call of a rule question fails: AC-024-19.
+- A later LLM call of a rule question fails, and the turn ends with an error: AC-024-19.
 - The application cannot save the change of a Confirm: AC-024-20.
 - The application cannot write the log entry: AC-024-16, AC-024-21 and AC-024-22.
 - The member selects Retry after a failure: AC-024-12.
@@ -314,13 +316,13 @@ Verification: DETERMINISTIC
 ## Exclusions
 
 - The export of the log (US-025).
+- The view of how an answer was found (US-028). It is not a part of the log.
 - A log view in the chat pane and an analysis of the log.
 - An entry for each LLM call, for the start of the application or for an expanded citation.
 - Data that SR-064 does not name, for example the member, the time or the text of the message.
 - The exact words of the operation and the decision. The criteria check their meaning.
-- An error type in the entry. The release results report model errors and schedule errors separately (SR-069).
-- The decision in the entry of a turn whose reply the application discards.
-- The exact decision in the entry of a message for which the application cannot read the schedule. No source gives it.
+- A separate item for an error type. The decision code shows it (BR-25). The release results report model errors and schedule errors separately (SR-069).
+- A criterion for the decision of a turn whose reply the application discards, and of a message for which the application cannot read the schedule. BR-25 gives the two codes.
 
 ## Open questions
 

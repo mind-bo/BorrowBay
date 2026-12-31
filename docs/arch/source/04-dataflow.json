@@ -41,25 +41,26 @@
       "label": "Chat pane",
       "sublabel": "turn, Confirm, Back",
       "stage": 0,
-      "row": 1
+      "row": 2
     },
     {
       "id": "prompt",
       "type": "backend",
-      "label": "System prompt",
-      "sublabel": "frozen text",
+      "label": "System prompts",
+      "sublabel": "four, frozen text",
       "icon": "doc",
       "stage": 0,
-      "row": 2
+      "row": 3,
+      "detail": "The prompts are propose, plan, compose and verify."
     },
     {
       "id": "session",
       "type": "database",
       "label": "Session state",
       "sublabel": "context, pending ID",
-      "detail": "Holds the member, last instrument, date, slot and at most one pending action. It is temporary. A member switch or Reset clears it.",
+      "detail": "Holds the session ID, epoch, member, last instrument, date, start time and at most one pending action. It also holds an unfinished request, the last confirmed action and the retry snapshot. It is temporary. A member switch or Reset clears it and raises the epoch.",
       "stage": 1,
-      "row": 0
+      "row": 1
     },
     {
       "id": "orch",
@@ -68,25 +69,37 @@
       "sublabel": "one operation a turn",
       "detail": "Adds the member identity and checks the proposed operation before it acts.",
       "stage": 1,
-      "row": 1
+      "row": 2
     },
     {
       "id": "llm",
       "type": "cloud",
       "label": "Hosted LLM",
-      "sublabel": "proposes, composes",
+      "sublabel": "propose to verify",
       "icon": "ai",
       "stage": 1,
-      "row": 2
+      "row": 3,
+      "detail": "A rule question makes at most four calls: propose, plan, compose and verify."
     },
     {
       "id": "search",
       "type": "backend",
       "label": "Document search",
-      "sublabel": "keyword ranking",
+      "sublabel": "hybrid ranking",
       "icon": "search",
       "stage": 2,
-      "row": 0
+      "row": 1,
+      "detail": "Runs one to three searches in the full text and the vectors. Each one joins its two lists and has its 30 best passages reranked. Two or three searches then give their best passages in turn. It returns at most eight."
+    },
+    {
+      "id": "models",
+      "type": "cloud",
+      "label": "Search models",
+      "sublabel": "embed, rerank",
+      "icon": "ai",
+      "stage": 2,
+      "row": 0,
+      "detail": "Two hosted models. If one fails or takes more than 10 seconds, the search continues without it."
     },
     {
       "id": "booking",
@@ -95,16 +108,26 @@
       "sublabel": "check and save",
       "detail": "Includes the booking tools that the orchestrator calls. The recheck and the write share one transaction.",
       "stage": 2,
-      "row": 1
+      "row": 2
     },
     {
       "id": "index",
       "type": "database",
-      "label": "Document index",
-      "sublabel": "P1–P3, M1, not N1",
-      "detail": "Built from the approved manuals and policies.",
+      "label": "Library index",
+      "sublabel": "full text, vectors",
+      "detail": "An SQLite file of its own, apart from the schedule, and a file with one vector for each passage.",
       "stage": 3,
-      "row": 0
+      "row": 1
+    },
+    {
+      "id": "library",
+      "type": "external",
+      "label": "Library",
+      "sublabel": "35 of 42 indexed",
+      "icon": "doc",
+      "stage": 3,
+      "row": 0,
+      "detail": "Policies, manuals and procedures. Old versions and notes of members, such as N1, are not indexed."
     },
     {
       "id": "schedule",
@@ -113,7 +136,7 @@
       "sublabel": "one active per slot",
       "detail": "A unique index covers equipment ID and start time for active bookings.",
       "stage": 3,
-      "row": 1
+      "row": 2
     },
     {
       "id": "log",
@@ -121,16 +144,17 @@
       "label": "Request log",
       "sublabel": "one entry per turn",
       "stage": 3,
-      "row": 2
+      "row": 3,
+      "detail": "A JSON Lines file, separate from the schedule. Only the orchestrator writes it."
     },
     {
       "id": "cited",
       "type": "frontend",
       "label": "Cited answer",
-      "sublabel": "up to two passages",
-      "detail": "The model composes the answer from the passages. The answer is “I couldn’t find that in the lab documents” when no approved passage answers.",
+      "sublabel": "up to four sources",
+      "detail": "The model writes the statements from the passages and checks them. The app removes an unsupported statement. The app prints “I couldn’t find that in the lab documents.” itself when no passage answers or no statement is left. A closed part shows how the answer was found.",
       "stage": 4,
-      "row": 0
+      "row": 1
     },
     {
       "id": "result",
@@ -139,7 +163,7 @@
       "sublabel": "slot, list or ID",
       "detail": "An occupied slot shows no details about the other member.",
       "stage": 4,
-      "row": 1
+      "row": 2
     },
     {
       "id": "export",
@@ -148,7 +172,8 @@
       "sublabel": "release evidence",
       "icon": "download",
       "stage": 4,
-      "row": 2
+      "row": 3,
+      "detail": "A local command writes all entries to request-log.json."
     }
   ],
   "flows": [
@@ -169,61 +194,82 @@
       "id": "orch-session",
       "from": "orch",
       "to": "session",
-      "label": "new proposal",
-      "detail": "A new proposal replaces the earlier one."
+      "label": "new review",
+      "detail": "Each new message closes the open review at Send. A new review can open after that."
     },
     {
       "id": "session-orch",
       "from": "session",
       "to": "orch",
       "label": "context",
-      "detail": "Confirm must name the pending action ID that the session holds."
+      "detail": "Confirm must name the epoch and the pending action ID that the session holds."
     },
     {
       "id": "orch-llm",
       "from": "orch",
       "to": "llm",
       "label": "prompt, turn",
-      "detail": "For a rule question, a second call sends the approved passages."
+      "detail": "For a rule question, later calls send the selected passages and the statements to check. No call sends a member ID or name from the application, a booking list or an earlier message."
     },
     {
       "id": "llm-orch",
       "from": "llm",
       "to": "orch",
-      "label": "one operation",
-      "detail": "For a rule question, the second reply is the answer text."
+      "label": "reply",
+      "detail": "One operation, none, or more than one. The app runs at most one. If all of them are document searches, they become one search. For a rule question, the later replies are the searches, the statements with their sources, and the check of each statement."
     },
     {
       "id": "orch-search",
       "from": "orch",
       "to": "search",
-      "label": "rule question"
+      "label": "searches"
     },
     {
       "id": "orch-booking",
       "from": "orch",
       "to": "booking",
       "label": "operation",
-      "variant": "emphasis"
+      "variant": "emphasis",
+      "detail": "The booking functions return the result and the IDs of changed bookings to the orchestrator."
     },
     {
       "id": "index-search",
       "from": "index",
       "to": "search",
-      "label": "passages, IDs"
+      "label": "ranked lists"
+    },
+    {
+      "id": "library-index",
+      "from": "library",
+      "to": "index",
+      "label": "passages",
+      "detail": "Only approved and current documents."
+    },
+    {
+      "id": "search-models",
+      "from": "search",
+      "to": "models",
+      "label": "texts, passages",
+      "detail": "The search texts, the question and approved passages. No member data."
+    },
+    {
+      "id": "models-search",
+      "from": "models",
+      "to": "search",
+      "label": "vectors, order"
     },
     {
       "id": "search-orch",
       "from": "search",
       "to": "orch",
-      "label": "ranked passages"
+      "label": "eight passages"
     },
     {
       "id": "orch-cited",
       "from": "orch",
       "to": "cited",
-      "label": "answer, sources",
-      "detail": "The answer text comes from the model. The citations are the ranked passages."
+      "label": "checked answer",
+      "detail": "The statements come from the model. The citations are only the passages that the shown statements name, at most four, in search rank order."
     },
     {
       "id": "booking-schedule",
@@ -252,14 +298,8 @@
       "from": "orch",
       "to": "log",
       "label": "decision",
-      "variant": "dashed"
-    },
-    {
-      "id": "booking-log",
-      "from": "booking",
-      "to": "log",
-      "label": "record IDs",
-      "variant": "dashed"
+      "variant": "dashed",
+      "detail": "Includes the affected record IDs. Written after the schedule transaction and before the reply."
     },
     {
       "id": "log-export",
@@ -275,15 +315,17 @@
       "title": "What persists",
       "items": [
         "The schedule keeps every booking, also the cancelled ones.",
-        "The log keeps request ID, source IDs, proposed operation, decision and affected record IDs."
+        "The log keeps request ID, source IDs, proposed operation, decision and affected record IDs.",
+        "The library index is built from the documents and can be built again. It is not part of the schedule."
       ]
     },
     {
       "dot": "amber",
       "title": "What is temporary",
       "items": [
-        "Session state holds context and at most one pending action.",
-        "The app clears the pending action after a confirmed change, Back, a member switch, Reset or a new request."
+        "Session state holds context, at most one pending action and at most one unfinished request.",
+        "The app clears the pending action after a saved change, a conflict, Back, a member switch, Reset or a new message. It keeps it if the database cannot save.",
+        "The evidence of an answer ends with the conversation. It is not stored or logged."
       ]
     },
     {
@@ -291,7 +333,8 @@
       "title": "What the member never sees",
       "items": [
         "Leo’s name and booking ID stay hidden from Maya. She sees only “Occupied”.",
-        "Member note N1 never enters the approved search set."
+        "Old document versions and notes of members, such as N1, never enter the index, a prompt or the evidence.",
+        "A statement that the check does not support is removed. The evidence gives only the number."
       ]
     }
   ]

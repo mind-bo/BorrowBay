@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BorrowBay</title>
+  <link rel="stylesheet" href="/static/borrowbay.css">
+  <script src="/static/app.js" type="module"></script>
+</head>
+<body>
+  <a class="skip" href="#message">Skip to message</a>
+
+  <header class="masthead">
+    <h1 class="wordmark">BorrowBay</h1>
+    <div class="member">
+      <label for="member">Demo member</label>
+      <select id="member" aria-describedby="member-help" autocomplete="off"></select>
+      <span class="member-help" id="member-help">Switching clears the chat</span>
+    </div>
+    <button class="reset" type="button">Reset</button>
+  </header>
+
+  <main>
+    <div class="status" role="status"></div>
+    <section class="start" aria-labelledby="start-title" hidden>
+      <h2 class="start-title" id="start-title"><time></time></h2>
+      <p class="start-lead">Book lab equipment for tomorrow.</p>
+      <ul class="instruments" aria-label="Equipment you can book"></ul>
+      <p><span class="slot-rule"></span> Nothing changes until you select Confirm.</p>
+      <h3 class="examples-title">You can ask</h3>
+      <ul class="examples"></ul>
+    </section>
+    <div role="log" aria-label="Conversation">
+      <ol class="turns"></ol>
+    </div>
+
+    <form class="composer">
+      <label class="visually-hidden" for="message">Message</label>
+      <div class="composer-field">
+        <textarea id="message" rows="1" maxlength="2000" autocomplete="off" placeholder="Ask about equipment or manage a booking"></textarea>
+        <button class="send" type="submit">Send</button>
+      </div>
+      <p class="demo-note" hidden>Sample data. Today is <time></time> on the demo clock.</p>
+    </form>
+  </main>
+
+  <dialog class="dialog" aria-labelledby="reset-title" aria-describedby="reset-note">
+    <h2 id="reset-title">Reset the demo?</h2>
+    <p id="reset-note">Reset restores the starting bookings, removes all other bookings and clears the chat.</p>
+    <div class="actions">
+      <div class="choices">
+        <button class="button" type="button" autofocus>Keep bookings</button>
+        <button class="button button-primary" type="button">Reset</button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

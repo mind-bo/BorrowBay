@@ -1,0 +1,757 @@
+ROUND 1, 78b1ad0
+78b1ad0145a27e03145a8dea8cb2263da126e137
+$ uv sync --locked
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+Using CPython 3.13.18 interpreter at: /usr/local/bin/python3.13
+Creating virtual environment at: .venv
+Resolved 47 packages in 12ms
+   Building borrowbay @ file:///tmp/eval-a2/check
+      Built borrowbay @ file:///tmp/eval-a2/check
+Prepared 1 package in 16ms
+Installed 44 packages in 57ms
+ + annotated-doc==0.0.7
+ + annotated-types==0.8.0
+ + anyio==4.16.0
+ + ast-serialize==0.13.1
+ + axe-playwright-python==0.1.10
+ + borrowbay==0.1.0 (from file:///tmp/eval-a2/check)
+ + click==8.5.1
+ + coverage==7.18.1
+ + fastapi==0.168.5
+ + greenlet==3.5.6
+ + grimp==3.21
+ + h11==0.16.0
+ + httpcore2==2.18.2
+ + httpx2==2.18.2
+ + idna==3.22
+ + import-linter==2.18
+ + iniconfig==2.3.1
+ + librt==0.17.0
+ + markdown-it-py==4.4.0
+ + mdurl==0.1.2
+ + mypy==2.5.0
+ + mypy-extensions==1.2.0
+ + opentelemetry-api==1.46.2
+ + packaging==26.4
+ + pathspec==1.1.1
+ + playwright==1.66.1
+ + pluggy==1.7.0
+ + pydantic==2.14.4
+ + pydantic-core==2.50.5
+ + pydantic-settings==2.16.4
+ + pygments==2.21.1
+ + pytest==9.2.0
+ + pytest-cov==7.1.0
+ + pytest-playwright==0.10.0
+ + python-dotenv==1.2.5
+ + python-slugify==9.2.1
+ + rich==15.0.0
+ + ruff==0.17.8
+ + starlette==1.11.2
+ + text-unidecode==1.3
+ + truststore==0.10.5
+ + typing-extensions==4.16.0
+ + typing-inspection==0.4.5
+ + uvicorn==0.58.0
+exit 0
+$ uv run python scripts/check.py --browser-channel chrome
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+
+== 1/7 format
+175 files already formatted
+
+== 2/7 lint
+All checks passed!
+
+== 3/7 banned calls
+All checks passed!
+
+== 4/7 types
+Success: no issues found in 100 source files
+
+== 5/7 imports
+
+╔══╗─────────▶╔╗ ╔╗      ╔╗◀───┐
+╚╣╠╝◀─────┐  ╔╝╚╗║║────▶╔╝╚╗   │
+ ║║   ╔══╦══╦╩╗╔╝║║  ╔╦═╩╗╔╝╔═╦══╗
+ ║║╔══╣╔╗║╔╗║╔╣║ ║║ ╔╬╣╔╗║║ ║│║╔═╝
+╔╣╠╣║║║╚╝║╚╝║║║╚╗║╚═╝║║║║║╚╗║═╣║
+╚══╩╩╩╣╔═╩══╩╝╚═╝╚═══╩╩╝╚╩═╩╩═╩╝
+  └──▶║║                    ▲ 
+      ╚╝────────────────────┘
+
+
+---------
+Contracts
+---------
+
+Analyzed 63 files, 239 dependencies.
+------------------------------------
+
+No LLM-facing module reaches a write function KEPT
+Confirm, Back, switch and Reset never import the LLM package KEPT
+
+Contracts: 2 kept, 0 broken.
+
+== 6/7 tests without a browser
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0
+rootdir: /tmp/eval-a2/check
+configfile: pyproject.toml
+plugins: playwright-0.10.0, anyio-4.16.0, cov-7.1.0
+collected 1547 items
+
+tests/api/test_cancellations.py ........................................ [  2%]
+...                                                                      [  2%]
+tests/api/test_cancelled_requests.py .....                               [  3%]
+tests/api/test_decision_turns.py ....................................... [  5%]
+.................                                                        [  6%]
+tests/api/test_hosted_model_turns.py ............                        [  7%]
+tests/api/test_http.py ...............................................   [ 10%]
+tests/api/test_library_questions.py ........................             [ 12%]
+tests/api/test_message_turns.py ...............................          [ 14%]
+tests/api/test_request_log.py ..........                                 [ 14%]
+tests/api/test_reservations.py ......................................... [ 17%]
+...................................................................      [ 21%]
+tests/api/test_rule_turns.py ....................................        [ 24%]
+tests/api/test_schedule_questions.py ................................... [ 26%]
+...................                                                      [ 27%]
+tests/api/test_schedule_turns.py ....................................... [ 30%]
+.....                                                                    [ 30%]
+tests/api/test_session_state.py .......................................  [ 32%]
+tests/api/test_start.py .......                                          [ 33%]
+tests/api/test_turn_limits.py ......                                     [ 33%]
+tests/api/test_two_sessions.py ...                                       [ 33%]
+tests/integration/test_command.py ...                                    [ 34%]
+tests/integration/test_library_index.py ................................ [ 36%]
+....................................                                     [ 38%]
+tests/integration/test_library_search.py ..............................  [ 40%]
+tests/integration/test_llm_client.py ................................... [ 42%]
+.........................................                                [ 45%]
+tests/integration/test_schedule_database.py ............................ [ 47%]
+.                                                                        [ 47%]
+tests/integration/test_schedule_failures.py ............................ [ 49%]
+.                                                                        [ 49%]
+tests/integration/test_schedule_races.py ...                             [ 49%]
+tests/integration/test_schedule_reads.py ............................... [ 51%]
+..                                                                       [ 51%]
+tests/integration/test_schedule_writes.py .............................. [ 53%]
+........                                                                 [ 53%]
+tests/test_architecture.py ......................                        [ 55%]
+tests/unit/test_command_helper.py .                                      [ 55%]
+tests/unit/test_document_search.py ..................................... [ 57%]
+.......................                                                  [ 59%]
+tests/unit/test_documents.py ..                                          [ 59%]
+tests/unit/test_library.py ............................................. [ 62%]
+..............................................                           [ 65%]
+tests/unit/test_library_of_the_product.py ...                            [ 65%]
+tests/unit/test_prompts.py ............                                  [ 66%]
+tests/unit/test_proposal_check.py ...................................... [ 68%]
+........................................................................ [ 73%]
+.........                                                                [ 73%]
+tests/unit/test_reply_parsing.py ....................................... [ 76%]
+........................................................................ [ 81%]
+...............................................................          [ 85%]
+tests/unit/test_reply_schemas.py ..                                      [ 85%]
+tests/unit/test_settings.py ............................................ [ 88%]
+.....................................................                    [ 91%]
+tests/unit/test_slot_rules.py ..............................             [ 93%]
+tests/unit/test_texts.py ............................................... [ 96%]
+....................                                                     [ 97%]
+tests/unit/test_words_in_a_result.py .................................   [100%]
+
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.13.18-final-0 _______________
+
+Name                                      Stmts   Miss Branch BrPart  Cover
+---------------------------------------------------------------------------
+src/borrowbay/__init__.py                     0      0      0      0   100%
+src/borrowbay/__main__.py                    23     23      4      0     0%
+src/borrowbay/app.py                         50      0      0      0   100%
+src/borrowbay/clock.py                       10      0      0      0   100%
+src/borrowbay/documents/__init__.py           0      0      0      0   100%
+src/borrowbay/documents/index.py             54      0      6      0   100%
+src/borrowbay/documents/library.py          206      0     72      0   100%
+src/borrowbay/documents/retrieval.py         51      0      8      0   100%
+src/borrowbay/documents/search.py            55      0     10      0   100%
+src/borrowbay/documents/store.py             12      0      0      0   100%
+src/borrowbay/domain.py                      52      0      0      0   100%
+src/borrowbay/http.py                        85      0      4      0   100%
+src/borrowbay/ids.py                          6      0      0      0   100%
+src/borrowbay/lab.py                          7      0      0      0   100%
+src/borrowbay/llm/__init__.py                 0      0      0      0   100%
+src/borrowbay/llm/openrouter.py             104      0     16      0   100%
+src/borrowbay/llm/port.py                    52      0      4      0   100%
+src/borrowbay/llm/schema.py                  83      0     20      0   100%
+src/borrowbay/replies.py                    144      0      0      0   100%
+src/borrowbay/request_log.py                 29      0      0      0   100%
+src/borrowbay/schedule/__init__.py            0      0      0      0   100%
+src/borrowbay/schedule/reader.py             41      0      0      0   100%
+src/borrowbay/schedule/writer.py            116      0     26      0   100%
+src/borrowbay/session.py                     87      0      2      0   100%
+src/borrowbay/settings.py                   123     16     26      8    84%
+src/borrowbay/slot_rules.py                  25      0     12      0   100%
+src/borrowbay/texts.py                       99      0      8      0   100%
+src/borrowbay/turns/__init__.py               0      0      0      0   100%
+src/borrowbay/turns/decisions.py            173      0     34      0   100%
+src/borrowbay/turns/messages.py             181      0     30      0   100%
+src/borrowbay/turns/proposal_check.py       131      0     40      0   100%
+src/borrowbay/turns/results.py               17      0      0      0   100%
+src/borrowbay/turns/rule_answers.py          20      0      4      0   100%
+src/borrowbay/turns/schedule_answers.py     157      0     48      1    99%
+---------------------------------------------------------------------------
+TOTAL                                      2193     39    374      9    98%
+======================= 1547 passed in 115.22s (0:01:55) =======================
+Name                                    Stmts   Miss Branch BrPart  Cover
+-------------------------------------------------------------------------
+src/borrowbay/schedule/writer.py          116      0     26      0   100%
+src/borrowbay/slot_rules.py                25      0     12      0   100%
+src/borrowbay/turns/decisions.py          173      0     34      0   100%
+src/borrowbay/turns/proposal_check.py     131      0     40      0   100%
+-------------------------------------------------------------------------
+TOTAL                                     445      0    112      0   100%
+
+== 7/7 browser tests
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0
+rootdir: /tmp/eval-a2/check
+configfile: pyproject.toml
+plugins: playwright-0.10.0, anyio-4.16.0, cov-7.1.0
+collected 319 items
+
+tests/browser/test_cancellations.py .................................... [ 11%]
+.................................                                        [ 21%]
+tests/browser/test_page.py .........................                     [ 29%]
+tests/browser/test_reservations.py ..................................... [ 41%]
+........................................................................ [ 63%]
+...........                                                              [ 67%]
+tests/browser/test_rule_answers.py .............................         [ 76%]
+tests/browser/test_schedule_answers.py ................................. [ 86%]
+.........................                                                [ 94%]
+tests/browser/test_start.py ..................                           [100%]
+
+======================= 319 passed in 245.34s (0:04:05) ========================
+
+All steps passed.
+exit 0
+$ uv run pytest tests/meta --browser-channel chrome
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0
+rootdir: /tmp/eval-a2/check
+configfile: pyproject.toml
+plugins: playwright-0.10.0, anyio-4.16.0, cov-7.1.0
+collected 2 items
+
+tests/meta/test_clean_checkout.py ..                                     [100%]
+
+======================== 2 passed in 366.16s (0:06:06) =========================
+exit 0
+
+ROUND 2, 8ab7cbb
+8ab7cbbf3b6ce9cafe6111c245ec292c5bf54da7
+$ uv sync --locked
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+Using CPython 3.13.18 interpreter at: /usr/local/bin/python3.13
+Creating virtual environment at: .venv
+Resolved 47 packages in 1ms
+   Building borrowbay @ file:///tmp/eval-a2r2/check
+      Built borrowbay @ file:///tmp/eval-a2r2/check
+Prepared 1 package in 7ms
+Installed 44 packages in 34ms
+ + annotated-doc==0.0.7
+ + annotated-types==0.8.0
+ + anyio==4.16.0
+ + ast-serialize==0.13.1
+ + axe-playwright-python==0.1.10
+ + borrowbay==0.1.0 (from file:///tmp/eval-a2r2/check)
+ + click==8.5.1
+ + coverage==7.18.1
+ + fastapi==0.168.5
+ + greenlet==3.5.6
+ + grimp==3.21
+ + h11==0.16.0
+ + httpcore2==2.18.2
+ + httpx2==2.18.2
+ + idna==3.22
+ + import-linter==2.18
+ + iniconfig==2.3.1
+ + librt==0.17.0
+ + markdown-it-py==4.4.0
+ + mdurl==0.1.2
+ + mypy==2.5.0
+ + mypy-extensions==1.2.0
+ + opentelemetry-api==1.46.2
+ + packaging==26.4
+ + pathspec==1.1.1
+ + playwright==1.66.1
+ + pluggy==1.7.0
+ + pydantic==2.14.4
+ + pydantic-core==2.50.5
+ + pydantic-settings==2.16.4
+ + pygments==2.21.1
+ + pytest==9.2.0
+ + pytest-cov==7.1.0
+ + pytest-playwright==0.10.0
+ + python-dotenv==1.2.5
+ + python-slugify==9.2.1
+ + rich==15.0.0
+ + ruff==0.17.8
+ + starlette==1.11.2
+ + text-unidecode==1.3
+ + truststore==0.10.5
+ + typing-extensions==4.16.0
+ + typing-inspection==0.4.5
+ + uvicorn==0.58.0
+exit 0
+$ uv run python scripts/check.py --browser-channel chrome
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+
+== 1/7 format
+176 files already formatted
+
+== 2/7 lint
+All checks passed!
+
+== 3/7 banned calls
+All checks passed!
+
+== 4/7 types
+Success: no issues found in 101 source files
+
+== 5/7 imports
+
+╔══╗─────────▶╔╗ ╔╗      ╔╗◀───┐
+╚╣╠╝◀─────┐  ╔╝╚╗║║────▶╔╝╚╗   │
+ ║║   ╔══╦══╦╩╗╔╝║║  ╔╦═╩╗╔╝╔═╦══╗
+ ║║╔══╣╔╗║╔╗║╔╣║ ║║ ╔╬╣╔╗║║ ║│║╔═╝
+╔╣╠╣║║║╚╝║╚╝║║║╚╗║╚═╝║║║║║╚╗║═╣║
+╚══╩╩╩╣╔═╩══╩╝╚═╝╚═══╩╩╝╚╩═╩╩═╩╝
+  └──▶║║                    ▲ 
+      ╚╝────────────────────┘
+
+
+---------
+Contracts
+---------
+
+Analyzed 63 files, 238 dependencies.
+------------------------------------
+
+No LLM-facing module reaches a write function KEPT
+Confirm, Back, switch and Reset never import the LLM package KEPT
+
+Contracts: 2 kept, 0 broken.
+
+== 6/7 tests without a browser
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0
+rootdir: /tmp/eval-a2r2/check
+configfile: pyproject.toml
+plugins: playwright-0.10.0, anyio-4.16.0, cov-7.1.0
+collected 1722 items
+
+tests/api/test_cancellations.py ........................................ [  2%]
+...                                                                      [  2%]
+tests/api/test_cancelled_requests.py .....                               [  2%]
+tests/api/test_decision_turns.py ....................................... [  5%]
+.................                                                        [  6%]
+tests/api/test_hosted_model_turns.py ............                        [  6%]
+tests/api/test_http.py ................................................  [  9%]
+tests/api/test_library_questions.py ..............................       [ 11%]
+tests/api/test_message_turns.py ...............................          [ 13%]
+tests/api/test_request_log.py ..........                                 [ 13%]
+tests/api/test_reservations.py ......................................... [ 16%]
+...................................................................      [ 19%]
+tests/api/test_rule_turns.py ....................................        [ 22%]
+tests/api/test_schedule_questions.py ................................... [ 24%]
+...................                                                      [ 25%]
+tests/api/test_schedule_turns.py ....................................... [ 27%]
+.....                                                                    [ 27%]
+tests/api/test_session_state.py .......................................  [ 29%]
+tests/api/test_start.py .......                                          [ 30%]
+tests/api/test_turn_limits.py ......                                     [ 30%]
+tests/api/test_two_sessions.py ...                                       [ 30%]
+tests/integration/test_command.py ...                                    [ 31%]
+tests/integration/test_library_index.py ................................ [ 32%]
+.......................................                                  [ 35%]
+tests/integration/test_library_search.py ..............................  [ 36%]
+tests/integration/test_llm_client.py ................................... [ 38%]
+.........................................                                [ 41%]
+tests/integration/test_schedule_database.py ............................ [ 42%]
+.                                                                        [ 43%]
+tests/integration/test_schedule_failures.py ............................ [ 44%]
+.                                                                        [ 44%]
+tests/integration/test_schedule_races.py ...                             [ 44%]
+tests/integration/test_schedule_reads.py ............................... [ 46%]
+..                                                                       [ 46%]
+tests/integration/test_schedule_writes.py .............................. [ 48%]
+........                                                                 [ 49%]
+tests/test_architecture.py ......................                        [ 50%]
+tests/unit/test_command_helper.py .                                      [ 50%]
+tests/unit/test_document_search.py ..................................... [ 52%]
+.......................                                                  [ 53%]
+tests/unit/test_documents.py ..                                          [ 53%]
+tests/unit/test_library.py ............................................. [ 56%]
+........................................................................ [ 60%]
+........................................................................ [ 64%]
+..................................................................       [ 68%]
+tests/unit/test_library_of_the_product.py ...                            [ 68%]
+tests/unit/test_prompts.py ............                                  [ 69%]
+tests/unit/test_proposal_check.py ...................................... [ 71%]
+........................................................................ [ 76%]
+.........                                                                [ 76%]
+tests/unit/test_reply_parsing.py ....................................... [ 78%]
+........................................................................ [ 82%]
+...............................................................          [ 86%]
+tests/unit/test_reply_schemas.py ..                                      [ 86%]
+tests/unit/test_settings.py ............................................ [ 89%]
+......................................................                   [ 92%]
+tests/unit/test_slot_rules.py ..............................             [ 94%]
+tests/unit/test_texts.py ............................................... [ 96%]
+....................                                                     [ 98%]
+tests/unit/test_words_in_a_result.py .................................   [100%]
+
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.13.18-final-0 _______________
+
+Name                                      Stmts   Miss Branch BrPart  Cover
+---------------------------------------------------------------------------
+src/borrowbay/__init__.py                     0      0      0      0   100%
+src/borrowbay/__main__.py                    23     23      4      0     0%
+src/borrowbay/app.py                         49      0      0      0   100%
+src/borrowbay/clock.py                       10      0      0      0   100%
+src/borrowbay/documents/__init__.py           0      0      0      0   100%
+src/borrowbay/documents/index.py             73      0     14      0   100%
+src/borrowbay/documents/library.py          238      0     90      0   100%
+src/borrowbay/documents/retrieval.py         51      0      8      0   100%
+src/borrowbay/documents/search.py            55      0     10      0   100%
+src/borrowbay/documents/store.py             12      0      0      0   100%
+src/borrowbay/domain.py                      52      0      0      0   100%
+src/borrowbay/http.py                        85      0      4      0   100%
+src/borrowbay/ids.py                          6      0      0      0   100%
+src/borrowbay/lab.py                          7      0      0      0   100%
+src/borrowbay/llm/__init__.py                 0      0      0      0   100%
+src/borrowbay/llm/openrouter.py             104      0     16      0   100%
+src/borrowbay/llm/port.py                    52      0      4      0   100%
+src/borrowbay/llm/schema.py                  83      0     20      0   100%
+src/borrowbay/replies.py                    144      0      0      0   100%
+src/borrowbay/request_log.py                 29      0      0      0   100%
+src/borrowbay/schedule/__init__.py            0      0      0      0   100%
+src/borrowbay/schedule/reader.py             41      0      0      0   100%
+src/borrowbay/schedule/writer.py            116      0     26      0   100%
+src/borrowbay/session.py                     87      0      2      0   100%
+src/borrowbay/settings.py                   124     16     26      8    84%
+src/borrowbay/slot_rules.py                  25      0     12      0   100%
+src/borrowbay/texts.py                       99      0      8      0   100%
+src/borrowbay/turns/__init__.py               0      0      0      0   100%
+src/borrowbay/turns/decisions.py            173      0     34      0   100%
+src/borrowbay/turns/messages.py             181      0     30      0   100%
+src/borrowbay/turns/proposal_check.py       131      0     40      0   100%
+src/borrowbay/turns/results.py               17      0      0      0   100%
+src/borrowbay/turns/rule_answers.py          20      0      4      0   100%
+src/borrowbay/turns/schedule_answers.py     157      0     48      1    99%
+---------------------------------------------------------------------------
+TOTAL                                      2244     39    400      9    98%
+======================= 1722 passed in 122.41s (0:02:02) =======================
+Name                                    Stmts   Miss Branch BrPart  Cover
+-------------------------------------------------------------------------
+src/borrowbay/schedule/writer.py          116      0     26      0   100%
+src/borrowbay/slot_rules.py                25      0     12      0   100%
+src/borrowbay/turns/decisions.py          173      0     34      0   100%
+src/borrowbay/turns/proposal_check.py     131      0     40      0   100%
+-------------------------------------------------------------------------
+TOTAL                                     445      0    112      0   100%
+
+== 7/7 browser tests
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0
+rootdir: /tmp/eval-a2r2/check
+configfile: pyproject.toml
+plugins: playwright-0.10.0, anyio-4.16.0, cov-7.1.0
+collected 362 items
+
+tests/browser/test_cancellations.py .................................... [  9%]
+.................................                                        [ 19%]
+tests/browser/test_page.py .........................                     [ 25%]
+tests/browser/test_passage.py .......................................... [ 37%]
+.                                                                        [ 37%]
+tests/browser/test_reservations.py ..................................... [ 48%]
+........................................................................ [ 67%]
+...........                                                              [ 70%]
+tests/browser/test_rule_answers.py .............................         [ 79%]
+tests/browser/test_schedule_answers.py ................................. [ 88%]
+.........................                                                [ 95%]
+tests/browser/test_start.py ..................                           [100%]
+
+======================= 362 passed in 278.27s (0:04:38) ========================
+
+All steps passed.
+exit 0
+$ uv run pytest tests/meta --browser-channel chrome
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0
+rootdir: /tmp/eval-a2r2/check
+configfile: pyproject.toml
+plugins: playwright-0.10.0, anyio-4.16.0, cov-7.1.0
+collected 2 items
+
+tests/meta/test_clean_checkout.py ..                                     [100%]
+
+======================== 2 passed in 413.53s (0:06:53) =========================
+exit 0
+
+ROUND 3, f38ee06
+f38ee0601d83ecd1f9bb1998fcfe91772c432086
+$ uv sync --locked
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+Using CPython 3.13.18 interpreter at: /usr/local/bin/python3.13
+Creating virtual environment at: .venv
+Resolved 47 packages in 1ms
+   Building borrowbay @ file:///tmp/eval-a2r3/check
+      Built borrowbay @ file:///tmp/eval-a2r3/check
+Prepared 1 package in 5ms
+Installed 44 packages in 19ms
+ + annotated-doc==0.0.7
+ + annotated-types==0.8.0
+ + anyio==4.16.0
+ + ast-serialize==0.13.1
+ + axe-playwright-python==0.1.10
+ + borrowbay==0.1.0 (from file:///tmp/eval-a2r3/check)
+ + click==8.5.1
+ + coverage==7.18.1
+ + fastapi==0.168.5
+ + greenlet==3.5.6
+ + grimp==3.21
+ + h11==0.16.0
+ + httpcore2==2.18.2
+ + httpx2==2.18.2
+ + idna==3.22
+ + import-linter==2.18
+ + iniconfig==2.3.1
+ + librt==0.17.0
+ + markdown-it-py==4.4.0
+ + mdurl==0.1.2
+ + mypy==2.5.0
+ + mypy-extensions==1.2.0
+ + opentelemetry-api==1.46.2
+ + packaging==26.4
+ + pathspec==1.1.1
+ + playwright==1.66.1
+ + pluggy==1.7.0
+ + pydantic==2.14.4
+ + pydantic-core==2.50.5
+ + pydantic-settings==2.16.4
+ + pygments==2.21.1
+ + pytest==9.2.0
+ + pytest-cov==7.1.0
+ + pytest-playwright==0.10.0
+ + python-dotenv==1.2.5
+ + python-slugify==9.2.1
+ + rich==15.0.0
+ + ruff==0.17.8
+ + starlette==1.11.2
+ + text-unidecode==1.3
+ + truststore==0.10.5
+ + typing-extensions==4.16.0
+ + typing-inspection==0.4.5
+ + uvicorn==0.58.0
+exit 0
+$ uv run python scripts/check.py --browser-channel chrome
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+
+== 1/7 format
+176 files already formatted
+
+== 2/7 lint
+All checks passed!
+
+== 3/7 banned calls
+All checks passed!
+
+== 4/7 types
+Success: no issues found in 101 source files
+
+== 5/7 imports
+
+╔══╗─────────▶╔╗ ╔╗      ╔╗◀───┐
+╚╣╠╝◀─────┐  ╔╝╚╗║║────▶╔╝╚╗   │
+ ║║   ╔══╦══╦╩╗╔╝║║  ╔╦═╩╗╔╝╔═╦══╗
+ ║║╔══╣╔╗║╔╗║╔╣║ ║║ ╔╬╣╔╗║║ ║│║╔═╝
+╔╣╠╣║║║╚╝║╚╝║║║╚╗║╚═╝║║║║║╚╗║═╣║
+╚══╩╩╩╣╔═╩══╩╝╚═╝╚═══╩╩╝╚╩═╩╩═╩╝
+  └──▶║║                    ▲ 
+      ╚╝────────────────────┘
+
+
+---------
+Contracts
+---------
+
+Analyzed 63 files, 238 dependencies.
+------------------------------------
+
+No LLM-facing module reaches a write function KEPT
+Confirm, Back, switch and Reset never import the LLM package KEPT
+
+Contracts: 2 kept, 0 broken.
+
+== 6/7 tests without a browser
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0
+rootdir: /tmp/eval-a2r3/check
+configfile: pyproject.toml
+plugins: playwright-0.10.0, anyio-4.16.0, cov-7.1.0
+collected 1722 items
+
+tests/api/test_cancellations.py ........................................ [  2%]
+...                                                                      [  2%]
+tests/api/test_cancelled_requests.py .....                               [  2%]
+tests/api/test_decision_turns.py ....................................... [  5%]
+.................                                                        [  6%]
+tests/api/test_hosted_model_turns.py ............                        [  6%]
+tests/api/test_http.py ................................................  [  9%]
+tests/api/test_library_questions.py ..............................       [ 11%]
+tests/api/test_message_turns.py ...............................          [ 13%]
+tests/api/test_request_log.py ..........                                 [ 13%]
+tests/api/test_reservations.py ......................................... [ 16%]
+...................................................................      [ 19%]
+tests/api/test_rule_turns.py ....................................        [ 22%]
+tests/api/test_schedule_questions.py ................................... [ 24%]
+...................                                                      [ 25%]
+tests/api/test_schedule_turns.py ....................................... [ 27%]
+.....                                                                    [ 27%]
+tests/api/test_session_state.py .......................................  [ 29%]
+tests/api/test_start.py .......                                          [ 30%]
+tests/api/test_turn_limits.py ......                                     [ 30%]
+tests/api/test_two_sessions.py ...                                       [ 30%]
+tests/integration/test_command.py ...                                    [ 31%]
+tests/integration/test_library_index.py ................................ [ 32%]
+.......................................                                  [ 35%]
+tests/integration/test_library_search.py ..............................  [ 36%]
+tests/integration/test_llm_client.py ................................... [ 38%]
+.........................................                                [ 41%]
+tests/integration/test_schedule_database.py ............................ [ 42%]
+.                                                                        [ 43%]
+tests/integration/test_schedule_failures.py ............................ [ 44%]
+.                                                                        [ 44%]
+tests/integration/test_schedule_races.py ...                             [ 44%]
+tests/integration/test_schedule_reads.py ............................... [ 46%]
+..                                                                       [ 46%]
+tests/integration/test_schedule_writes.py .............................. [ 48%]
+........                                                                 [ 49%]
+tests/test_architecture.py ......................                        [ 50%]
+tests/unit/test_command_helper.py .                                      [ 50%]
+tests/unit/test_document_search.py ..................................... [ 52%]
+.......................                                                  [ 53%]
+tests/unit/test_documents.py ..                                          [ 53%]
+tests/unit/test_library.py ............................................. [ 56%]
+........................................................................ [ 60%]
+........................................................................ [ 64%]
+..................................................................       [ 68%]
+tests/unit/test_library_of_the_product.py ...                            [ 68%]
+tests/unit/test_prompts.py ............                                  [ 69%]
+tests/unit/test_proposal_check.py ...................................... [ 71%]
+........................................................................ [ 76%]
+.........                                                                [ 76%]
+tests/unit/test_reply_parsing.py ....................................... [ 78%]
+........................................................................ [ 82%]
+...............................................................          [ 86%]
+tests/unit/test_reply_schemas.py ..                                      [ 86%]
+tests/unit/test_settings.py ............................................ [ 89%]
+......................................................                   [ 92%]
+tests/unit/test_slot_rules.py ..............................             [ 94%]
+tests/unit/test_texts.py ............................................... [ 96%]
+....................                                                     [ 98%]
+tests/unit/test_words_in_a_result.py .................................   [100%]
+
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.13.18-final-0 _______________
+
+Name                                      Stmts   Miss Branch BrPart  Cover
+---------------------------------------------------------------------------
+src/borrowbay/__init__.py                     0      0      0      0   100%
+src/borrowbay/__main__.py                    23     23      4      0     0%
+src/borrowbay/app.py                         49      0      0      0   100%
+src/borrowbay/clock.py                       10      0      0      0   100%
+src/borrowbay/documents/__init__.py           0      0      0      0   100%
+src/borrowbay/documents/index.py             73      0     14      0   100%
+src/borrowbay/documents/library.py          238      0     90      0   100%
+src/borrowbay/documents/retrieval.py         51      0      8      0   100%
+src/borrowbay/documents/search.py            55      0     10      0   100%
+src/borrowbay/documents/store.py             12      0      0      0   100%
+src/borrowbay/domain.py                      52      0      0      0   100%
+src/borrowbay/http.py                        85      0      4      0   100%
+src/borrowbay/ids.py                          6      0      0      0   100%
+src/borrowbay/lab.py                          7      0      0      0   100%
+src/borrowbay/llm/__init__.py                 0      0      0      0   100%
+src/borrowbay/llm/openrouter.py             104      0     16      0   100%
+src/borrowbay/llm/port.py                    52      0      4      0   100%
+src/borrowbay/llm/schema.py                  83      0     20      0   100%
+src/borrowbay/replies.py                    144      0      0      0   100%
+src/borrowbay/request_log.py                 29      0      0      0   100%
+src/borrowbay/schedule/__init__.py            0      0      0      0   100%
+src/borrowbay/schedule/reader.py             41      0      0      0   100%
+src/borrowbay/schedule/writer.py            116      0     26      0   100%
+src/borrowbay/session.py                     87      0      2      0   100%
+src/borrowbay/settings.py                   124     16     26      8    84%
+src/borrowbay/slot_rules.py                  25      0     12      0   100%
+src/borrowbay/texts.py                       99      0      8      0   100%
+src/borrowbay/turns/__init__.py               0      0      0      0   100%
+src/borrowbay/turns/decisions.py            173      0     34      0   100%
+src/borrowbay/turns/messages.py             181      0     30      0   100%
+src/borrowbay/turns/proposal_check.py       131      0     40      0   100%
+src/borrowbay/turns/results.py               17      0      0      0   100%
+src/borrowbay/turns/rule_answers.py          20      0      4      0   100%
+src/borrowbay/turns/schedule_answers.py     157      0     48      1    99%
+---------------------------------------------------------------------------
+TOTAL                                      2244     39    400      9    98%
+======================= 1722 passed in 112.48s (0:01:52) =======================
+Name                                    Stmts   Miss Branch BrPart  Cover
+-------------------------------------------------------------------------
+src/borrowbay/schedule/writer.py          116      0     26      0   100%
+src/borrowbay/slot_rules.py                25      0     12      0   100%
+src/borrowbay/turns/decisions.py          173      0     34      0   100%
+src/borrowbay/turns/proposal_check.py     131      0     40      0   100%
+-------------------------------------------------------------------------
+TOTAL                                     445      0    112      0   100%
+
+== 7/7 browser tests
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0
+rootdir: /tmp/eval-a2r3/check
+configfile: pyproject.toml
+plugins: playwright-0.10.0, anyio-4.16.0, cov-7.1.0
+collected 366 items
+
+tests/browser/test_cancellations.py .................................... [  9%]
+.................................                                        [ 18%]
+tests/browser/test_page.py .........................                     [ 25%]
+tests/browser/test_passage.py .......................................... [ 37%]
+.....                                                                    [ 38%]
+tests/browser/test_reservations.py ..................................... [ 48%]
+........................................................................ [ 68%]
+...........                                                              [ 71%]
+tests/browser/test_rule_answers.py .............................         [ 79%]
+tests/browser/test_schedule_answers.py ................................. [ 88%]
+.........................                                                [ 95%]
+tests/browser/test_start.py ..................                           [100%]
+
+======================= 366 passed in 276.44s (0:04:36) ========================
+
+All steps passed.
+exit 0
+$ uv run pytest tests/meta --browser-channel chrome
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0
+rootdir: /tmp/eval-a2r3/check
+configfile: pyproject.toml
+plugins: playwright-0.10.0, anyio-4.16.0, cov-7.1.0
+collected 2 items
+
+tests/meta/test_clean_checkout.py ..                                     [100%]
+
+======================== 2 passed in 398.91s (0:06:38) =========================
+exit 0

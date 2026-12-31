@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Booking B101 is not active · BorrowBay</title>
   <link rel="stylesheet" href="../borrowbay.css">
+  <script src="../mockup.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#message">Skip to message</a>
@@ -23,13 +24,14 @@
   </header>
 
   <main>
+    <div class="status" role="status"></div>
     <div role="log" aria-label="Conversation">
       <ol class="turns">
         <li class="from-member"><span class="visually-hidden">You: </span>Cancel booking B101.</li>
         <li>
-          <section class="review is-alert" aria-labelledby="block-title">
-            <h2 id="block-title" tabindex="-1"><span class="visually-hidden">BorrowBay: </span>Booking B101 is not active</h2>
-            <p>Booking B101 was no longer active when you confirmed. Nothing changed. Ask “What have I booked?” to see your active bookings.</p>
+          <section class="review is-alert" aria-labelledby="turn-1-title">
+            <h2 id="turn-1-title" tabindex="-1" aria-describedby="turn-1-note"><span class="visually-hidden">BorrowBay: </span>Booking B101 is not active</h2>
+            <p id="turn-1-note">Booking B101 was no longer active when you confirmed. Nothing changed. Ask “What have I booked?” to see your active bookings.</p>
           </section>
         </li>
       </ol>
@@ -38,8 +40,8 @@
     <form class="composer">
       <label class="visually-hidden" for="message">Message</label>
       <div class="composer-field">
-        <textarea id="message" rows="1" autocomplete="off" placeholder="Ask about equipment or manage a booking"></textarea>
-        <button class="send" type="button">Send</button>
+        <textarea id="message" rows="1" maxlength="2000" autocomplete="off" placeholder="Ask about equipment or manage a booking"></textarea>
+        <button class="send" type="submit">Send</button>
       </div>
       <p class="demo-note">Sample data. Today is January 14 on the demo clock.</p>
     </form>

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "diagram_type": "waterfall",
   "meta": {
-    "title": "Reserve and confirm: illustrative timing",
+    "title": "Reserve, confirm and ask a rule: illustrative timing",
     "locale": "en",
     "output": "10-waterfall.html",
     "quality_profile": "showcase",
@@ -41,7 +41,7 @@
       "start": 60,
       "end": 1440,
       "parent": "turn",
-      "detail": "The only call that leaves the local application."
+      "detail": "The only call of this turn that leaves the local application. It has 30 seconds and no automatic retry."
     },
     {
       "id": "check",
@@ -132,6 +132,98 @@
       "start": 3860,
       "end": 4000,
       "parent": "conf"
+    },
+    {
+      "id": "rule",
+      "name": "Turn: a rule question",
+      "service": "local app",
+      "start": 4000,
+      "end": 11000,
+      "detail": "A new message after the reservation. The turn ends after 90 seconds at the latest."
+    },
+    {
+      "id": "r_prop",
+      "name": "Propose the search",
+      "service": "hosted LLM API",
+      "start": 4040,
+      "end": 5240,
+      "parent": "rule"
+    },
+    {
+      "id": "r_plan",
+      "name": "Plan one to three searches",
+      "service": "hosted LLM API",
+      "start": 5240,
+      "end": 6240,
+      "parent": "rule",
+      "detail": "If this call fails, the app searches with the message of the member."
+    },
+    {
+      "id": "r_find",
+      "name": "Find eight passages",
+      "service": "document search",
+      "start": 6240,
+      "end": 7240,
+      "parent": "rule"
+    },
+    {
+      "id": "r_emb",
+      "name": "Embed the search texts",
+      "service": "search models",
+      "start": 6260,
+      "end": 6560,
+      "parent": "r_find",
+      "detail": "Limit of 10 seconds. If it fails, the app uses full text only."
+    },
+    {
+      "id": "r_rank",
+      "name": "Search and join the lists",
+      "service": "library index",
+      "start": 6560,
+      "end": 6640,
+      "parent": "r_find"
+    },
+    {
+      "id": "r_rer",
+      "name": "Rerank 30 passages",
+      "service": "search models",
+      "start": 6640,
+      "end": 7220,
+      "parent": "r_find",
+      "detail": "Limit of 10 seconds. If it fails, the joined order stays."
+    },
+    {
+      "id": "r_comp",
+      "name": "Write the statements",
+      "service": "hosted LLM API",
+      "start": 7240,
+      "end": 9240,
+      "parent": "rule"
+    },
+    {
+      "id": "r_ver",
+      "name": "Check each statement",
+      "service": "hosted LLM API",
+      "start": 9240,
+      "end": 10840,
+      "parent": "rule",
+      "detail": "If this call fails, the member gets an error with a retry."
+    },
+    {
+      "id": "r_log",
+      "name": "Write log entry",
+      "service": "local app",
+      "start": 10840,
+      "end": 10900,
+      "parent": "rule"
+    },
+    {
+      "id": "r_show",
+      "name": "Show the answer",
+      "service": "local app",
+      "start": 10900,
+      "end": 11000,
+      "parent": "rule"
     }
   ],
   "cards": [
@@ -139,15 +231,15 @@
       "dot": "amber",
       "title": "No measured data exists",
       "items": [
-        "Every duration here is an example. The PRD sets no latency target.",
-        "Replace these numbers with a recorded trace after the app runs."
+        "Every duration here is an example. The limits are 30 seconds for each LLM call, 10 seconds for embedding and for reranking, and 90 seconds for a whole message turn."
       ]
     },
     {
       "dot": "rose",
       "title": "Where the risk is",
       "items": [
-        "The slot stays open to other members while the review is open. This is why Confirm runs a recheck."
+        "The slot stays open to other members while the review is open. This is why Confirm runs a recheck.",
+        "A rule question makes up to four LLM calls, one after the other. This is the longest turn."
       ]
     }
   ]

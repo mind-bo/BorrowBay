@@ -18,24 +18,47 @@
       "sublabel": "Coordinates each turn",
       "methods": [
         {
-          "name": "handleTurn",
-          "parameters": "text: string",
-          "returns": "Reply",
+          "name": "start",
+          "returns": "Session",
+          "visibility": "public"
+        },
+        {
+          "name": "send",
+          "parameters": "text: str",
+          "returns": "TurnResult",
+          "visibility": "public"
+        },
+        {
+          "name": "retry",
+          "returns": "TurnResult",
           "visibility": "public"
         },
         {
           "name": "confirm",
-          "parameters": "id: PendingActionId",
-          "returns": "Reply",
+          "parameters": "action: PendingActionId",
+          "returns": "TurnResult",
           "visibility": "public"
         },
         {
           "name": "back",
-          "parameters": "id: PendingActionId",
-          "returns": "Reply",
+          "parameters": "action: PendingActionId",
+          "returns": "TurnResult",
+          "visibility": "public"
+        },
+        {
+          "name": "switch_member",
+          "parameters": "member: MemberId",
+          "returns": "TurnResult",
+          "visibility": "public"
+        },
+        {
+          "name": "reset",
+          "returns": "TurnResult",
           "visibility": "public"
         }
-      ]
+      ],
+      "row": 4,
+      "col": 1
     },
     {
       "id": "model",
@@ -45,19 +68,35 @@
       "methods": [
         {
           "name": "propose",
-          "parameters": "turn: Turn",
-          "returns": "Operation",
+          "parameters": "request: ProposeRequest",
+          "returns": "Proposal",
+          "visibility": "public",
+          "abstract": true
+        },
+        {
+          "name": "plan",
+          "parameters": "question: str, instruments: Instrument[]",
+          "returns": "str[]",
           "visibility": "public",
           "abstract": true
         },
         {
           "name": "compose",
-          "parameters": "question: string, passages: Passage[]",
-          "returns": "string",
+          "parameters": "request: ComposeRequest",
+          "returns": "ComposedAnswer",
+          "visibility": "public",
+          "abstract": true
+        },
+        {
+          "name": "verify",
+          "parameters": "statements: Statement[], passages: Passage[]",
+          "returns": "bool[]",
           "visibility": "public",
           "abstract": true
         }
-      ]
+      ],
+      "row": 2,
+      "col": 0
     },
     {
       "id": "hosted",
@@ -67,23 +106,93 @@
       "methods": [
         {
           "name": "propose",
-          "parameters": "turn: Turn",
-          "returns": "Operation",
+          "parameters": "request: ProposeRequest",
+          "returns": "Proposal",
+          "visibility": "public"
+        },
+        {
+          "name": "plan",
+          "parameters": "question: str, instruments: Instrument[]",
+          "returns": "str[]",
           "visibility": "public"
         },
         {
           "name": "compose",
-          "parameters": "question: string, passages: Passage[]",
-          "returns": "string",
+          "parameters": "request: ComposeRequest",
+          "returns": "ComposedAnswer",
+          "visibility": "public"
+        },
+        {
+          "name": "verify",
+          "parameters": "statements: Statement[], passages: Passage[]",
+          "returns": "bool[]",
           "visibility": "public"
         }
-      ]
+      ],
+      "row": 3,
+      "col": 1
+    },
+    {
+      "id": "answer",
+      "label": "ComposedAnswer",
+      "kind": "record",
+      "sublabel": "Structured rule answer",
+      "attributes": [
+        {
+          "name": "status",
+          "type": "answered | partial | not_found",
+          "visibility": "public"
+        },
+        {
+          "name": "statements",
+          "type": "Statement[]",
+          "visibility": "public"
+        }
+      ],
+      "row": 3,
+      "col": 0
+    },
+    {
+      "id": "statement",
+      "label": "Statement",
+      "kind": "record",
+      "sublabel": "Complete in itself",
+      "attributes": [
+        {
+          "name": "text",
+          "type": "str",
+          "visibility": "public"
+        },
+        {
+          "name": "source_ids",
+          "type": "str[]",
+          "visibility": "public"
+        }
+      ],
+      "row": 4,
+      "col": 0
+    },
+    {
+      "id": "proposal",
+      "label": "Proposal",
+      "kind": "record",
+      "sublabel": "First reply of the model",
+      "attributes": [
+        {
+          "name": "ProposedOperation | NoOperation"
+        },
+        {
+          "name": "SeveralOperations | SeveralSearches"
+        }
+      ],
+      "row": 1,
+      "col": 0
     },
     {
       "id": "op",
-      "label": "Operation",
+      "label": "ProposedOperation",
       "kind": "record",
-      "sublabel": "One structured proposal",
+      "sublabel": "One raw, unchecked proposal",
       "attributes": [
         {
           "name": "type",
@@ -92,22 +201,32 @@
         },
         {
           "name": "question",
-          "type": "string?",
+          "type": "str?",
           "visibility": "public"
         },
         {
-          "name": "equipmentId",
-          "type": "EquipmentId?",
+          "name": "equipment",
+          "type": "str?",
           "visibility": "public"
         },
         {
-          "name": "slot",
-          "type": "Slot?",
+          "name": "date",
+          "type": "Date?",
           "visibility": "public"
         },
         {
-          "name": "bookingId",
-          "type": "BookingId?",
+          "name": "start_time",
+          "type": "Time?",
+          "visibility": "public"
+        },
+        {
+          "name": "duration_minutes",
+          "type": "int?",
+          "visibility": "public"
+        },
+        {
+          "name": "booking_id",
+          "type": "str?",
           "visibility": "public"
         },
         {
@@ -115,7 +234,9 @@
           "type": "Field[]",
           "visibility": "public"
         }
-      ]
+      ],
+      "row": 0,
+      "col": 0
     },
     {
       "id": "optype",
@@ -137,48 +258,64 @@
         {
           "name": "CANCEL"
         }
-      ]
+      ],
+      "row": 1,
+      "col": 1
     },
     {
       "id": "session",
       "label": "Session",
       "kind": "class",
-      "sublabel": "Context for the selected member",
+      "sublabel": "State of one page load",
       "attributes": [
         {
-          "name": "memberId",
+          "name": "session_id",
+          "type": "SessionId",
+          "visibility": "public"
+        },
+        {
+          "name": "epoch",
+          "type": "int",
+          "visibility": "public"
+        },
+        {
+          "name": "active_turn_id",
+          "type": "TurnId?",
+          "visibility": "public"
+        },
+        {
+          "name": "member_id",
           "type": "MemberId",
           "visibility": "public"
         },
         {
-          "name": "lastInstrument",
-          "type": "EquipmentId?",
+          "name": "context",
+          "type": "Context",
           "visibility": "public"
         },
         {
-          "name": "date",
-          "type": "Date?",
+          "name": "pending_action",
+          "type": "PendingAction?",
           "visibility": "public"
         },
         {
-          "name": "slot",
-          "type": "Slot?",
+          "name": "last_confirmed",
+          "type": "LastConfirmed?",
+          "visibility": "public"
+        },
+        {
+          "name": "continuation",
+          "type": "Continuation?",
+          "visibility": "public"
+        },
+        {
+          "name": "retry",
+          "type": "RetrySnapshot?",
           "visibility": "public"
         }
       ],
-      "methods": [
-        {
-          "name": "switchMember",
-          "parameters": "id: MemberId",
-          "returns": "void",
-          "visibility": "public"
-        },
-        {
-          "name": "clearPending",
-          "returns": "void",
-          "visibility": "public"
-        }
-      ]
+      "row": 5,
+      "col": 0
     },
     {
       "id": "pending",
@@ -187,59 +324,57 @@
       "sublabel": "The change on one review card",
       "attributes": [
         {
-          "name": "id",
+          "name": "pending_action_id",
           "type": "PendingActionId",
           "visibility": "public"
         },
         {
-          "name": "type",
-          "type": "Reserve | Cancel",
-          "visibility": "public"
-        },
-        {
-          "name": "memberId",
+          "name": "member_id",
           "type": "MemberId",
           "visibility": "public"
         },
         {
-          "name": "equipmentId",
-          "type": "EquipmentId?",
-          "visibility": "public"
-        },
-        {
           "name": "slot",
-          "type": "Slot?",
+          "type": "Slot (reserve)",
           "visibility": "public"
         },
         {
-          "name": "bookingId",
-          "type": "BookingId?",
+          "name": "booking_id",
+          "type": "BookingId (cancel)",
           "visibility": "public"
         }
-      ]
+      ],
+      "row": 6,
+      "col": 0
     },
     {
       "id": "service",
-      "label": "BookingService",
+      "label": "ScheduleReader, BookingService",
       "kind": "class",
-      "sublabel": "Validates, saves, cancels and queries",
+      "sublabel": "Reads, saves, cancels and resets",
       "methods": [
         {
-          "name": "isFree",
-          "parameters": "id: EquipmentId, slot: Slot",
-          "returns": "boolean",
+          "name": "active_at",
+          "parameters": "slot: Slot",
+          "returns": "Booking?",
           "visibility": "public"
         },
         {
-          "name": "list",
-          "parameters": "id: MemberId",
+          "name": "list_active",
+          "parameters": "member_id: MemberId",
           "returns": "Booking[]",
           "visibility": "public"
         },
         {
-          "name": "validate",
-          "parameters": "action: PendingAction",
-          "returns": "Check",
+          "name": "find_owned",
+          "parameters": "member_id: MemberId, booking_id: BookingId",
+          "returns": "Booking?",
+          "visibility": "public"
+        },
+        {
+          "name": "match_active",
+          "parameters": "member_id: MemberId, equipment_id: EquipmentId?, start: DateTime?",
+          "returns": "Booking[]",
           "visibility": "public"
         },
         {
@@ -247,36 +382,288 @@
           "parameters": "action: PendingAction",
           "returns": "Outcome",
           "visibility": "public"
+        },
+        {
+          "name": "reset",
+          "returns": "None",
+          "visibility": "public"
+        },
+        {
+          "name": "create_if_empty",
+          "returns": "None",
+          "visibility": "public"
         }
-      ]
+      ],
+      "row": 5,
+      "col": 1
     },
     {
       "id": "search",
-      "label": "DocumentSearch",
+      "label": "LibrarySearch",
       "kind": "class",
-      "sublabel": "Approved passages only",
+      "sublabel": "Approved, current documents",
       "methods": [
         {
-          "name": "search",
-          "parameters": "question: string",
+          "name": "passages",
           "returns": "Passage[]",
           "visibility": "public"
+        },
+        {
+          "name": "search",
+          "parameters": "searches: str[], question: str",
+          "returns": "Retrieval",
+          "visibility": "public"
         }
-      ]
+      ],
+      "attributes": [
+        {
+          "name": "documents",
+          "type": "Passage[]",
+          "visibility": "public"
+        },
+        {
+          "name": "library",
+          "type": "Path",
+          "visibility": "public"
+        },
+        {
+          "name": "index",
+          "type": "Path",
+          "visibility": "public"
+        },
+        {
+          "name": "mode",
+          "type": "RetrievalMode",
+          "visibility": "public"
+        },
+        {
+          "name": "embedder",
+          "type": "Embedder?",
+          "visibility": "public"
+        },
+        {
+          "name": "reranker",
+          "type": "Reranker?",
+          "visibility": "public"
+        },
+        {
+          "name": "embedding_model",
+          "type": "str?",
+          "visibility": "public"
+        }
+      ],
+      "row": 2,
+      "col": 2
+    },
+    {
+      "id": "embedder",
+      "label": "Embedder",
+      "kind": "interface",
+      "sublabel": "Hosted embedding model",
+      "methods": [
+        {
+          "name": "embed",
+          "parameters": "texts: str[]",
+          "returns": "float[][]",
+          "visibility": "public",
+          "abstract": true
+        }
+      ],
+      "row": 3,
+      "col": 2
+    },
+    {
+      "id": "reranker",
+      "label": "Reranker",
+      "kind": "interface",
+      "sublabel": "Hosted reranking model",
+      "methods": [
+        {
+          "name": "rerank",
+          "parameters": "question: str, texts: str[]",
+          "returns": "float[]",
+          "visibility": "public",
+          "abstract": true
+        }
+      ],
+      "row": 2,
+      "col": 1
+    },
+    {
+      "id": "retrieval",
+      "label": "Retrieval",
+      "kind": "record",
+      "sublabel": "Result of a search",
+      "attributes": [
+        {
+          "name": "mode",
+          "type": "RetrievalMode",
+          "visibility": "public"
+        },
+        {
+          "name": "candidates",
+          "type": "PassageCandidate[]",
+          "visibility": "public"
+        },
+        {
+          "name": "fallbacks",
+          "type": "str[]",
+          "visibility": "public"
+        }
+      ],
+      "row": 1,
+      "col": 2
+    },
+    {
+      "id": "candidate",
+      "label": "PassageCandidate",
+      "kind": "record",
+      "sublabel": "One found passage, in the final order",
+      "attributes": [
+        {
+          "name": "passage",
+          "type": "Passage",
+          "visibility": "public"
+        },
+        {
+          "name": "fulltext_rank",
+          "type": "int?",
+          "visibility": "public"
+        },
+        {
+          "name": "vector_rank",
+          "type": "int?",
+          "visibility": "public"
+        },
+        {
+          "name": "rerank_score",
+          "type": "float?",
+          "visibility": "public"
+        },
+        {
+          "name": "sent",
+          "type": "bool",
+          "visibility": "public"
+        }
+      ],
+      "row": 0,
+      "col": 2
+    },
+    {
+      "id": "passage",
+      "label": "Passage",
+      "kind": "record",
+      "sublabel": "Unit of search and citation",
+      "attributes": [
+        {
+          "name": "passage_id",
+          "type": "str",
+          "visibility": "public"
+        },
+        {
+          "name": "document_id",
+          "type": "str",
+          "visibility": "public"
+        },
+        {
+          "name": "source_type",
+          "type": "str",
+          "visibility": "public"
+        },
+        {
+          "name": "title",
+          "type": "str",
+          "visibility": "public"
+        },
+        {
+          "name": "section",
+          "type": "str",
+          "visibility": "public"
+        },
+        {
+          "name": "version",
+          "type": "str",
+          "visibility": "public"
+        },
+        {
+          "name": "scope",
+          "type": "str[]",
+          "visibility": "public"
+        },
+        {
+          "name": "effective_date",
+          "type": "Date",
+          "visibility": "public"
+        },
+        {
+          "name": "text",
+          "type": "str",
+          "visibility": "public"
+        }
+      ],
+      "row": 0,
+      "col": 1
+    },
+    {
+      "id": "evidence",
+      "label": "EvidenceView",
+      "kind": "record",
+      "sublabel": "How an answer was found",
+      "attributes": [
+        {
+          "name": "mode",
+          "type": "RetrievalMode",
+          "visibility": "public"
+        },
+        {
+          "name": "fallbacks",
+          "type": "str[]",
+          "visibility": "public"
+        },
+        {
+          "name": "searches",
+          "type": "str[]",
+          "visibility": "public"
+        },
+        {
+          "name": "candidates",
+          "type": "CandidateView[]",
+          "visibility": "public"
+        },
+        {
+          "name": "statements",
+          "type": "StatementView[]",
+          "visibility": "public"
+        },
+        {
+          "name": "removed_statements",
+          "type": "int",
+          "visibility": "public"
+        },
+        {
+          "name": "milliseconds",
+          "type": "Milliseconds",
+          "visibility": "public"
+        }
+      ],
+      "row": 5,
+      "col": 2
     },
     {
       "id": "logger",
-      "label": "RequestLogger",
+      "label": "FileRequestLog",
       "kind": "class",
       "sublabel": "One entry per turn",
       "methods": [
         {
           "name": "record",
           "parameters": "entry: LogEntry",
-          "returns": "void",
+          "returns": "None",
           "visibility": "public"
         }
-      ]
+      ],
+      "row": 4,
+      "col": 2
     },
     {
       "id": "booking",
@@ -285,28 +672,18 @@
       "sublabel": "Saved in SQLite",
       "attributes": [
         {
-          "name": "id",
+          "name": "booking_id",
           "type": "BookingId",
           "visibility": "public"
         },
         {
-          "name": "memberId",
+          "name": "member_id",
           "type": "MemberId",
           "visibility": "public"
         },
         {
-          "name": "equipmentId",
-          "type": "EquipmentId",
-          "visibility": "public"
-        },
-        {
-          "name": "start",
-          "type": "DateTime",
-          "visibility": "public"
-        },
-        {
-          "name": "end",
-          "type": "DateTime",
+          "name": "slot",
+          "type": "Slot",
           "visibility": "public"
         },
         {
@@ -314,7 +691,9 @@
           "type": "Active | Cancelled",
           "visibility": "public"
         }
-      ]
+      ],
+      "row": 6,
+      "col": 1
     }
   ],
   "relationships": [
@@ -332,11 +711,32 @@
       "kind": "realization"
     },
     {
-      "id": "model-op",
+      "id": "model-proposal",
       "from": "model",
-      "to": "op",
+      "to": "proposal",
       "kind": "dependency",
       "label": "returns"
+    },
+    {
+      "id": "model-answer",
+      "from": "model",
+      "to": "answer",
+      "kind": "dependency",
+      "label": "returns"
+    },
+    {
+      "id": "answer-statement",
+      "from": "answer",
+      "to": "statement",
+      "kind": "composition",
+      "label": "1..8"
+    },
+    {
+      "id": "proposal-op",
+      "from": "proposal",
+      "to": "op",
+      "kind": "association",
+      "label": "0..*"
     },
     {
       "id": "op-optype",
@@ -371,7 +771,19 @@
       "from": "service",
       "to": "pending",
       "kind": "dependency",
-      "label": "commits"
+      "label": "commits",
+      "fromSide": "left",
+      "toSide": "right",
+      "via": [
+        [
+          416,
+          1822
+        ],
+        [
+          416,
+          2145
+        ]
+      ]
     },
     {
       "id": "service-booking",
@@ -388,15 +800,50 @@
       "label": "searches"
     },
     {
-      "id": "orch-logger",
-      "from": "orch",
-      "to": "logger",
+      "id": "search-embedder",
+      "from": "search",
+      "to": "embedder",
       "kind": "dependency",
-      "label": "logs"
+      "label": "asks"
     },
     {
-      "id": "service-logger",
-      "from": "service",
+      "id": "search-reranker",
+      "from": "search",
+      "to": "reranker",
+      "kind": "dependency",
+      "label": "asks"
+    },
+    {
+      "id": "search-retrieval",
+      "from": "search",
+      "to": "retrieval",
+      "kind": "dependency",
+      "label": "returns"
+    },
+    {
+      "id": "retrieval-candidate",
+      "from": "retrieval",
+      "to": "candidate",
+      "kind": "composition",
+      "label": "0..*"
+    },
+    {
+      "id": "candidate-passage",
+      "from": "candidate",
+      "to": "passage",
+      "kind": "association",
+      "label": "passage"
+    },
+    {
+      "id": "orch-evidence",
+      "from": "orch",
+      "to": "evidence",
+      "kind": "dependency",
+      "label": "builds"
+    },
+    {
+      "id": "orch-logger",
+      "from": "orch",
       "to": "logger",
       "kind": "dependency",
       "label": "logs"
@@ -407,18 +854,23 @@
       "dot": "cyan",
       "title": "Who decides what",
       "items": [
-        "LanguageModel returns an Operation, or composes a rule answer from passages. It never saves. The Orchestrator adds the member ID.",
-        "BookingService.commit does the recheck and the write in one transaction.",
-        "A filled “missing” field makes the app ask a question. A missing date or duration is not asked for: the app uses tomorrow and one hour."
+        "LanguageModel proposes, plans, composes and verifies. It never saves. The Orchestrator runs at most one operation, adds the member ID and removes a statement that verify does not support.",
+        "BookingService.commit does the recheck and the write in one transaction. Outcome gives the changed booking. Only the Orchestrator writes to the log.",
+        "A detail that is null or listed in “missing” makes the app ask a question. A missing date or duration is not asked for: the app uses tomorrow and one hour.",
+        "Except for start, each Orchestrator method also takes session_id and epoch."
       ]
     },
     {
       "dot": "amber",
       "title": "How this maps to the architecture",
       "items": [
-        "BookingService covers both Booking tools and Booking functions.",
-        "One PendingAction with a type replaces separate reserve and cancel classes.",
-        "Method names are design choices. The PRD does not name them."
+        "ScheduleReader has active_at, list_active, find_owned and match_active, and it cannot write. BookingService has commit, reset and create_if_empty. Together they are the Booking tools and Booking functions.",
+        "A PendingAction is a PendingReserve with a slot, or a PendingCancel with a booking_id.",
+        "Context holds the instrument, date and start time. Continuation holds an unfinished request. Slot is an instrument with a start and an end.",
+        "The code splits the Orchestrator into SessionStore (start), MessageTurns (send, retry) and DecisionTurns (the other methods). From milestone A2, MessageTurns uses LibrarySearch. The keyword search of the first build, DocumentSearch, stays inside it as a mode.",
+        "plan returns one to three search texts. verify returns one result for each statement. The names are those of the code. docs/contract.md defines the fields.",
+        "An EvidenceView has at most 12 CandidateViews: passage_id, title, section, the two ranks, the score and sent, but no text of a passage.",
+        "FileRequestLog writes the file. It is the RequestLog of the application."
       ]
     }
   ]

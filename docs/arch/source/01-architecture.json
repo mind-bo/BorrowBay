@@ -28,8 +28,8 @@
       "id": "chat",
       "type": "frontend",
       "label": "Chat and review cards",
-      "sublabel": "Selector, citations, Confirm, Back",
-      "detail": "A single chat pane holds the question, the evidence and the decision.",
+      "sublabel": "Citations, evidence, Confirm",
+      "detail": "A single chat pane holds the member selector, the question, the answer with up to four citations, and the review with Confirm and Back. Each rule answer has a closed part that shows how it was found.",
       "pos": [
         400,
         530
@@ -44,7 +44,7 @@
       "type": "backend",
       "label": "LLM orchestrator",
       "sublabel": "Checks each proposed operation",
-      "detail": "Runs in the application. It handles one operation per turn and requires confirmation before a change.",
+      "detail": "Runs in the application. It runs at most one operation per turn and requires confirmation before a change. Each page load is a session with its own ID and epoch. One lock covers each state change and is never held during an LLM call. A rule question makes at most four LLM calls, and a whole message turn ends after 90 seconds.",
       "pos": [
         400,
         360
@@ -57,9 +57,9 @@
     {
       "id": "prompt",
       "type": "backend",
-      "label": "System prompt",
-      "sublabel": "Frozen for v1.0-baseline",
-      "detail": "The release checklist freezes the prompts, documents, clock, configuration and starting records.",
+      "label": "System prompts",
+      "sublabel": "Four prompts, frozen",
+      "detail": "The prompts are propose, plan, compose and verify. They propose the operation, split a rule question into searches, write the answer and check it. The release checklist freezes the prompts, the documents, clock, configuration and starting records.",
       "icon": "doc",
       "pos": [
         790,
@@ -75,7 +75,7 @@
       "type": "cloud",
       "label": "Hosted LLM API",
       "sublabel": "Open-source model, provider-run",
-      "detail": "The provider runs the model. On-device inference is out of scope.",
+      "detail": "One pinned provider runs the model, without fallback. Each call has 30 seconds and no automatic retry. A rule question makes at most four calls: propose, plan, compose and verify. On-device inference is out of scope.",
       "icon": "ai",
       "pos": [
         40,
@@ -87,11 +87,27 @@
       ]
     },
     {
+      "id": "ranker",
+      "type": "cloud",
+      "label": "Search models",
+      "sublabel": "Hosted embedding, reranking",
+      "detail": "Two models with published weights, through the same host and key as the LLM. The user approved them on 2026-12-29. Each call has 10 seconds and no automatic retry. If a call fails, the search continues without it.",
+      "icon": "ai",
+      "pos": [
+        40,
+        200
+      ],
+      "size": [
+        200,
+        80
+      ]
+    },
+    {
       "id": "search",
       "type": "backend",
       "label": "Document search",
-      "sublabel": "Keyword rank, two citations max",
-      "detail": "Ranks matches and returns up to two passages. Each has a source type and ID.",
+      "sublabel": "Hybrid search, eight passages",
+      "detail": "Runs one to three searches. Each one runs in the full-text index and in the vectors, joins its two ranked lists and has its 30 best passages reranked. Two or three searches then give their best passages in turn. The eight best go to the model. Without embedding or reranking it continues with the order that it has. The keyword search over whole documents is the first step of the build.",
       "icon": "search",
       "pos": [
         400,
@@ -105,9 +121,9 @@
     {
       "id": "index",
       "type": "database",
-      "label": "Document index",
-      "sublabel": "P1, P2, P3 and M1 only",
-      "detail": "Member note N1 is outside the approved set.",
+      "label": "Library index",
+      "sublabel": "Full text and vectors",
+      "detail": "The full-text index is an SQLite file of its own, apart from the schedule. It is built from the library. The vectors are a product file and are compared in memory. Only approved and current documents are in it.",
       "pos": [
         790,
         50
@@ -120,9 +136,9 @@
     {
       "id": "docs",
       "type": "external",
-      "label": "Manuals and policies",
-      "sublabel": "Approved lab documents",
-      "detail": "P1 cancellation, P2 booking, P3 camera collection, M1 equipment manual.",
+      "label": "Document library",
+      "sublabel": "Policies, manuals, procedures",
+      "detail": "42 documents. 35 are approved and current, and only these are indexed: P1, P2, P3 and M1, nine more policies, 12 instrument manuals and ten procedures. Old versions and notes of members, such as N1, never reach the index.",
       "icon": "doc",
       "pos": [
         400,
@@ -138,7 +154,7 @@
       "type": "backend",
       "label": "Booking tools",
       "sublabel": "Entry point for schedule work",
-      "detail": "The orchestrator calls these tools for availability, member bookings and changes.",
+      "detail": "The orchestrator calls these tools for availability, member bookings and changes. They return the IDs of changed bookings. They do not write to the log.",
       "icon": "tool",
       "pos": [
         790,
@@ -154,7 +170,7 @@
       "type": "backend",
       "label": "Booking functions",
       "sublabel": "Recheck and save as one step",
-      "detail": "After Confirm, they recheck and save in one database transaction. A unique index allows one active booking per instrument and start time.",
+      "detail": "After Confirm, they recheck and save in one database transaction. A unique index allows one active booking per instrument and start time. A database error is not a conflict: nothing is saved and the review stays open.",
       "pos": [
         1110,
         360
@@ -184,7 +200,7 @@
       "type": "database",
       "label": "Request log",
       "sublabel": "One entry per turn",
-      "detail": "Request ID, source IDs, proposed operation, decision and affected record IDs.",
+      "detail": "A JSON Lines file, separate from the schedule. Only the orchestrator writes it. An entry holds request ID, source IDs, proposed operation, decision and affected record IDs.",
       "pos": [
         790,
         530
@@ -249,20 +265,20 @@
       "from": "orchestrator",
       "to": "llm",
       "label": "Prompt and turn",
-      "detail": "For a rule question, a second call sends the approved passages."
+      "detail": "For a rule question, later calls send the instrument names, the selected passages and the statements to check. No call sends a member ID or name from the application, a booking list, a document that is not approved and current, or an earlier message."
     },
     {
       "id": "llm-orchestrator",
       "from": "llm",
       "to": "orchestrator",
-      "label": "One proposed operation",
-      "detail": "The model proposes. The application checks the proposal before it acts. For a rule question, the second reply is the answer text."
+      "label": "Structured reply",
+      "detail": "The model proposes one operation, none, or more than one. The application checks the proposal and runs at most one. If all of them are document searches, they become one search. For a rule question, the later replies are the searches, the statements with their sources, and the result of the check for each statement."
     },
     {
       "id": "orchestrator-search",
       "from": "orchestrator",
       "to": "search",
-      "label": "Rule question",
+      "label": "Searches, question",
       "fromSide": "top",
       "toSide": "bottom"
     },
@@ -270,21 +286,36 @@
       "id": "search-orchestrator",
       "from": "search",
       "to": "orchestrator",
-      "label": "Passages and IDs",
+      "label": "Eight passages",
       "fromSide": "bottom",
-      "toSide": "top"
+      "toSide": "top",
+      "detail": "At most eight passages, each with ID, type, title, section, scope and effective date."
+    },
+    {
+      "id": "search-ranker",
+      "from": "search",
+      "to": "ranker",
+      "label": "Texts, passages",
+      "detail": "The search texts, the question and approved passages leave the application. No member data does."
+    },
+    {
+      "id": "ranker-search",
+      "from": "ranker",
+      "to": "search",
+      "label": "Vectors, new order"
     },
     {
       "id": "docs-index",
       "from": "docs",
       "to": "index",
-      "label": "Indexed text"
+      "label": "Approved, current",
+      "detail": "Each long document is split at its headings into passages. A passage keeps its document, section and version."
     },
     {
       "id": "index-search",
       "from": "index",
       "to": "search",
-      "label": "Approved passages"
+      "label": "Ranked passages"
     },
     {
       "id": "orchestrator-tools",
@@ -319,14 +350,8 @@
       "from": "orchestrator",
       "to": "log",
       "label": "Turn and decision",
-      "variant": "dashed"
-    },
-    {
-      "id": "tools-log",
-      "from": "tools",
-      "to": "log",
-      "label": "Affected record IDs",
-      "variant": "dashed"
+      "variant": "dashed",
+      "detail": "Written after the schedule transaction and before the reply. A log error changes no result."
     }
   ],
   "cards": [
@@ -334,7 +359,7 @@
       "dot": "cyan",
       "title": "The model proposes, the app decides",
       "items": [
-        "The hosted model proposes one operation per turn. It also composes a rule answer from the approved passages.",
+        "The hosted model proposes an operation, and the app runs at most one per turn. Several document searches become one. The model also plans the searches, writes a rule answer from the passages and checks each statement. The app removes a statement that the check does not support.",
         "The local app checks the member and the slot. It saves a change only after Confirm."
       ]
     },
@@ -342,8 +367,8 @@
       "dot": "emerald",
       "title": "What stays local",
       "items": [
-        "Document search, booking functions, the schedule and the request log are local.",
-        "Only the model runs outside the application."
+        "The document library, its index, the combined ranking, the booking functions, the schedule and the request log are local.",
+        "The LLM and the two search models run outside the application. They get the message or search texts, the question and approved passages. They get no member ID or name from the application and no booking list."
       ]
     }
   ]

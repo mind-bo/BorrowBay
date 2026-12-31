@@ -44,7 +44,7 @@
       "type": "waiting",
       "label": "Cancel review",
       "sublabel": "booking still active",
-      "detail": "The saved status stays Active until Confirm passes its recheck.",
+      "detail": "The saved status stays Active until Confirm passes its recheck. If the booking is no longer active at Confirm, the review ends and the booking stays Cancelled.",
       "step": "04"
     },
     {
@@ -52,7 +52,7 @@
       "type": "neutral",
       "label": "Cancelled",
       "sublabel": "slot is free again",
-      "detail": "The booking keeps its ID and stays in the history.",
+      "detail": "The booking keeps its ID and stays in the history until a Reset.",
       "step": "05",
       "tag": "final"
     },
@@ -61,7 +61,7 @@
       "type": "failure",
       "label": "Not reserved",
       "sublabel": "schedule unchanged",
-      "detail": "The app explains the issue and lets the member try again."
+      "detail": "The review closed without a booking. If the database cannot save, the review does not close: it stays open with a retry."
     }
   ],
   "transitions": [
@@ -95,14 +95,21 @@
       "id": "review-not-saved",
       "from": "review",
       "to": "not_saved",
-      "label": "Back or conflict",
+      "label": "Back, conflict or closed",
       "variant": "security"
     },
     {
       "id": "cancel-review-active",
       "from": "cancel_review",
       "to": "active",
-      "label": "Back"
+      "label": "Back or closed"
+    },
+    {
+      "id": "cancel-review-not-active",
+      "from": "cancel_review",
+      "to": "cancelled",
+      "label": "Confirm, no longer active",
+      "variant": "security"
     }
   ],
   "cards": [
@@ -111,7 +118,7 @@
       "title": "Two saved states only",
       "items": [
         "The database stores Active or Cancelled. Both reviews are temporary and are not stored statuses.",
-        "A member switch, Reset or a new request also closes an open review. A review does not expire."
+        "“Closed” means that a new message, a member switch or Reset ended the review. A review does not expire."
       ]
     },
     {
@@ -119,7 +126,8 @@
       "title": "A cancelled booking never reopens",
       "items": [
         "A later reservation for the same slot gets a new ID.",
-        "If the booking is no longer active at Confirm, the app explains this and changes nothing."
+        "If the booking is no longer active at Confirm, the review ends. The app explains this and changes nothing.",
+        "Reset restores B101, B102 and B201 and removes all other bookings. A removed ID can then appear again."
       ]
     }
   ]

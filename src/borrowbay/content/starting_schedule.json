@@ -1,0 +1,83 @@
+{
+  "status": "Members, bookings and the first three instruments copied from approved sources; the other nine names chosen under Q-93",
+  "members": [
+    {
+      "member_id": "maya",
+      "display_name": "Maya"
+    },
+    {
+      "member_id": "leo",
+      "display_name": "Leo"
+    }
+  ],
+  "instruments": [
+    {
+      "equipment_id": "OSC-01",
+      "name": "Oscilloscope"
+    },
+    {
+      "equipment_id": "CAM-01",
+      "name": "Thermal camera"
+    },
+    {
+      "equipment_id": "LOG-01",
+      "name": "Logic analyzer"
+    },
+    {
+      "equipment_id": "SPA-01",
+      "name": "Spectrum analyzer"
+    },
+    {
+      "equipment_id": "VNA-01",
+      "name": "Network analyzer"
+    },
+    {
+      "equipment_id": "SIG-01",
+      "name": "Signal generator"
+    },
+    {
+      "equipment_id": "PSU-01",
+      "name": "Programmable power supply"
+    },
+    {
+      "equipment_id": "DMM-01",
+      "name": "Bench multimeter"
+    },
+    {
+      "equipment_id": "LCR-01",
+      "name": "LCR meter"
+    },
+    {
+      "equipment_id": "SMU-01",
+      "name": "Source measure unit"
+    },
+    {
+      "equipment_id": "ELD-01",
+      "name": "Electronic load"
+    },
+    {
+      "equipment_id": "ENV-01",
+      "name": "Environmental chamber"
+    }
+  ],
+  "bookings": [
+    {
+      "booking_id": "B101",
+      "member_id": "maya",
+      "equipment_id": "OSC-01",
+      "start_time": "14:00"
+    },
+    {
+      "booking_id": "B102",
+      "member_id": "maya",
+      "equipment_id": "CAM-01",
+      "start_time": "15:00"
+    },
+    {
+      "booking_id": "B201",
+      "member_id": "leo",
+      "equipment_id": "LOG-01",
+      "start_time": "16:00"
+    }
+  ]
+}

@@ -35,6 +35,12 @@
       "sublabel": "One operation per turn"
     },
     {
+      "id": "evid",
+      "label": "Answer evidence",
+      "parent": "chat",
+      "sublabel": "Closed at first"
+    },
+    {
       "id": "card",
       "label": "Review card",
       "parent": "chat",
@@ -50,7 +56,7 @@
       "id": "rules",
       "label": "Equipment rules",
       "parent": "root",
-      "sublabel": "Approved documents only"
+      "sublabel": "Approved, current documents only"
     },
     {
       "id": "p1",
@@ -75,6 +81,24 @@
       "label": "M1 Equipment manual",
       "parent": "rules",
       "sublabel": "Three supported accessories"
+    },
+    {
+      "id": "policies",
+      "label": "P4 to P12 Policies",
+      "parent": "rules",
+      "sublabel": "Rules for the whole lab"
+    },
+    {
+      "id": "manuals",
+      "label": "Instrument manuals",
+      "parent": "rules",
+      "sublabel": "One for each of 12"
+    },
+    {
+      "id": "sops",
+      "label": "SOP-01 to SOP-10",
+      "parent": "rules",
+      "sublabel": "Lab procedures"
     },
     {
       "id": "sched",
@@ -125,6 +149,12 @@
       "sublabel": "Bookings and status"
     },
     {
+      "id": "lindex",
+      "label": "Library index",
+      "parent": "records",
+      "sublabel": "Full text and vectors"
+    },
+    {
       "id": "log",
       "label": "Request log",
       "parent": "records",
@@ -134,7 +164,7 @@
       "id": "reset",
       "label": "Reset",
       "parent": "records",
-      "sublabel": "Restores bookings, clears session"
+      "sublabel": "Restores bookings, clears all sessions"
     }
   ],
   "cards": [
@@ -150,8 +180,8 @@
       "dot": "amber",
       "title": "Fictional content",
       "items": [
-        "The P1 cancellation terms and the M1 accessory list are fictional.",
-        "The implementation decisions file holds the text."
+        "All document text is fictional. The implementation decisions file holds the text of P1 and M1.",
+        "The long documents were written in milestone A1. The product data file lists them."
       ]
     }
   ]

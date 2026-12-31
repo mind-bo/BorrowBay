@@ -1,0 +1,11 @@
+criterion,class,result,runs,passed,batch
+ENB-12,TASK,pass,-,-,batch-01
+ENB-01,TASK,pass,-,-,batch-01
+ENB-02,TASK,pass,-,-,batch-01
+ENB-03,TASK,pass,-,-,batch-01
+ENB-05,TASK,pass,-,-,batch-01
+ENB-06,TASK,pass,-,-,batch-01
+ENB-07,TASK,pass,-,-,batch-01
+ENB-10,TASK,pass,-,-,batch-01
+ENB-14,TASK,pass,-,-,batch-01
+NFR-02,DETERMINISTIC,pass,-,-,batch-01

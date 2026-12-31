@@ -8,12 +8,12 @@ priority: UNASSIGNED
 derivation: mixed
 source_requirements: [SR-006, SR-007, SR-014, SR-042]
 acceptance_cases: [U14]
-business_rules: [BR-11, BR-22, BR-31, BR-32, BR-40, BR-41]
+business_rules: [BR-11, BR-22, BR-28, BR-29, BR-31, BR-32, BR-34, BR-40, BR-41]
 nfrs: [NFR-04, NFR-05, NFR-06, NFR-09, NFR-10]
 constraints: [ARC-01, ARC-02, ARC-03]
 entities: [Member, Booking, Session, Pending action]
 transitions: []
-screens: [13-model-unavailable, 13b-invalid-reply, 13c-retrying]
+screens: [13-model-unavailable, 13b-invalid-reply, 13c-retrying, 14d-no-answer-message]
 journeys: [UJ-07]
 ai_capabilities: []
 depends_on:
@@ -23,14 +23,14 @@ acceptance_criteria:
   - {id: AC-019-01, title: "Show an error and Retry when the LLM is not available", verification: [DETERMINISTIC], covers: [SR-006, NFR-05, U14]}
   - {id: AC-019-02, title: "Show an error and Retry after a timeout", verification: [DETERMINISTIC], covers: [SR-006, NFR-05, BR-32]}
   - {id: AC-019-03, title: "Show an error and Retry for a response that is not valid", verification: [DETERMINISTIC], covers: [SR-007, NFR-05, NFR-06]}
-  - {id: AC-019-04, title: "Show an error and Retry when the second call fails", verification: [DETERMINISTIC], covers: [SR-006, NFR-05]}
+  - {id: AC-019-04, title: "Show an error and Retry when the compose call fails", verification: [DETERMINISTIC], covers: [SR-006, NFR-05]}
   - {id: AC-019-05, title: "Keep the schedule unchanged after a failure", verification: [DETERMINISTIC], covers: [SR-006, SR-007, BR-22, NFR-05, U14]}
   - {id: AC-019-06, title: "Repeat the same message with Retry", verification: [DETERMINISTIC], covers: [SR-006, SR-007]}
   - {id: AC-019-07, title: "Keep the earlier review closed when the new message fails", verification: [DETERMINISTIC], covers: [BR-11, BR-22]}
   - {id: AC-019-08, title: "Confirm a reservation while the LLM is not available", verification: [DETERMINISTIC], covers: [SR-042, NFR-04]}
   - {id: AC-019-09, title: "Confirm a cancellation while the LLM is not available", verification: [DETERMINISTIC], covers: [SR-042, NFR-04]}
   - {id: AC-019-10, title: "Use Back while the LLM is not available", verification: [DETERMINISTIC], covers: [SR-042, BR-22, NFR-04]}
-  - {id: AC-019-11, title: "Show an error for an empty answer from the second call", verification: [DETERMINISTIC], covers: [SR-007, BR-41]}
+  - {id: AC-019-11, title: "Show an error for an empty answer from the compose call", verification: [DETERMINISTIC], covers: [SR-007, BR-41]}
   - {id: AC-019-12, title: "Offer Retry again after a failed Retry", verification: [DETERMINISTIC], covers: [SR-006, BR-32]}
   - {id: AC-019-13, title: "Remove Retry from an earlier error", verification: [DETERMINISTIC], covers: [BR-40]}
   - {id: AC-019-14, title: "Discard a reply that arrives after the timeout", verification: [DETERMINISTIC], covers: [BR-31]}
@@ -65,10 +65,10 @@ One of these events occurs:
 
 1. The application shows an error in the position of the reply.
 2. The error says that the bookings did not change. It offers Retry.
-3. When the member selects Retry, the application handles the same message again. The member does not type it again.
+3. When the member selects Retry, the application handles the same message again, with the context from before the failed attempt (BR-34). The member does not type it again.
 4. During the retry, the pane shows the waiting state (US-018).
 
-This behavior applies to each LLM call. A rule question has two calls. The first call proposes the search, and the second call composes the answer and names its passages. BR-41 says when this answer is not valid.
+This behavior applies to each LLM call. A rule question has more than one call. The first call proposes the search, and the compose call writes the answer and names its passages. BR-41 says when this answer is not valid. A failure of the call that plans the searches is not an error for the member. US-027 gives its behavior, and also the behavior when the check of an answer fails.
 
 Confirm and Back do not use the LLM. They give their usual results while the LLM is not available.
 
@@ -112,11 +112,11 @@ Verification: DETERMINISTIC
 
 Verification: DETERMINISTIC
 
-### AC-019-04 Show an error and Retry when the second call fails
+### AC-019-04 Show an error and Retry when the compose call fails
 
 - **Given** Maya sent "Where do I collect the thermal camera?"
 - **And** the first LLM call proposed a document search
-- **When** the second LLM call times out or the LLM API is not available
+- **When** the compose call times out or the LLM API is not available
 - **Then** the conversation shows an error that offers Retry
 - **And** the error says that the bookings did not change
 - **And** the conversation does not show "I couldn’t find that in the lab documents."
@@ -185,11 +185,11 @@ Verification: DETERMINISTIC
 
 Verification: DETERMINISTIC
 
-### AC-019-11 Show an error for an empty answer from the second call
+### AC-019-11 Show an error for an empty answer from the compose call
 
 - **Given** Maya sent "Where do I collect the thermal camera?"
 - **And** the first LLM call proposed a document search
-- **When** the second LLM call gives an empty answer
+- **When** the compose call gives an empty answer
 - **Then** the conversation shows an error that offers Retry
 - **And** the error says that the bookings did not change
 - **And** the conversation shows no rule answer and no citation
@@ -225,7 +225,7 @@ Verification: DETERMINISTIC
 
 - **Given** Maya sent "Where do I collect the thermal camera?"
 - **And** the search retrieved a passage of P3
-- **When** the second LLM call gives an answer that is not the fixed not-found sentence and names no passage
+- **When** the compose call gives an answer that is not the fixed not-found sentence and names no passage
 - **Then** the conversation shows an error that offers Retry
 - **And** the error says that the bookings did not change
 - **And** the conversation shows no rule answer and no citation
@@ -236,7 +236,7 @@ Verification: DETERMINISTIC
 
 - **Given** Maya sent "Where do I collect the thermal camera?"
 - **And** the search retrieved a passage of P3 and a passage of M1
-- **When** the second LLM call gives an answer that names P3 and P2
+- **When** the compose call gives an answer that names P3 and P2
 - **Then** the conversation shows an error that offers Retry
 - **And** the error says that the bookings did not change
 - **And** the conversation shows no rule answer and no citation
@@ -246,7 +246,7 @@ Verification: DETERMINISTIC
 ### AC-019-17 Accept the fixed sentence without a named passage
 
 - **Given** the search retrieved a passage that does not answer the question of Maya
-- **When** the second LLM call gives the fixed sentence "I couldn’t find that in the lab documents." and names no passage
+- **When** the compose call gives the fixed sentence "I couldn’t find that in the lab documents." and names no passage
 - **Then** the conversation shows the fixed sentence
 - **And** the conversation shows no error
 
@@ -256,7 +256,10 @@ Verification: DETERMINISTIC
 
 - The slot is taken at Confirm while the LLM is not available: US-010.
 - The booking is no longer active at Confirm while the LLM is not available: US-014.
-- The LLM proposes one of the five operations with a value that is not valid: US-020.
+- The LLM proposes one of the five operations with a value that has a correct form but is not permitted, for example an unknown instrument: US-020. A value without a correct form, for example the time 25:00, makes the response not valid (BR-41).
+- The local application does not answer: BR-34.
+- The full turn takes longer than its limit: US-027.
+- The embedding or the reranking is not available: US-026. This is not an LLM failure.
 - The member sends a new message after the error and does not select Retry: US-018 makes Send available.
 
 ## Exclusions

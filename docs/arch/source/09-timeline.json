@@ -112,7 +112,7 @@
       "items": [
         "The booking-day times come from the starting schedule.",
         "The chat times on January 14 are illustrative. The PRD gives their order only.",
-        "The lab time zone is America/New_York. January 15 is the PRD example date. The year is a placeholder."
+        "The lab time zone is America/New_York. The fixed demo clock is January 14, 2027. The booking day is Friday, January 15, 2027."
       ]
     }
   ]

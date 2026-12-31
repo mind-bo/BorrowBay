@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>No answer to Confirm · BorrowBay</title>
+  <link rel="stylesheet" href="../borrowbay.css">
+  <script src="../mockup.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#message">Skip to message</a>
+
+  <header class="masthead">
+    <h1 class="wordmark">BorrowBay</h1>
+    <div class="member">
+      <label for="member">Demo member</label>
+      <select id="member" aria-describedby="member-help">
+        <option selected>Maya</option>
+        <option>Leo</option>
+      </select>
+      <span class="member-help" id="member-help">Switching clears the chat</span>
+    </div>
+    <button class="reset" type="button">Reset</button>
+  </header>
+
+  <main>
+    <div class="status" role="status"></div>
+    <div role="log" aria-label="Conversation">
+      <ol class="turns">
+        <li class="from-member"><span class="visually-hidden">You: </span>Reserve the thermal camera tomorrow at 10 am.</li>
+        <li>
+          <section class="review" aria-labelledby="turn-1-title" aria-describedby="turn-1-note">
+            <h2 id="turn-1-title" tabindex="-1"><span class="visually-hidden">BorrowBay: </span>Review reservation for Maya on January&nbsp;15</h2>
+            <p class="time"><time datetime="2027-01-15T10:00">10:00</time><span aria-hidden="true">–</span><span class="visually-hidden"> to </span><wbr><time datetime="2027-01-15T11:00">11:00</time></p>
+            <p class="what">Thermal camera <span class="instrument-id">(CAM-01)</span>, Eastern time</p>
+            <div class="actions">
+              <p id="turn-1-note"><strong>Not booked yet.</strong> This slot is still available to other members.</p>
+              <div class="choices">
+                <button class="button" type="button">Back</button>
+                <button class="button button-primary" type="button">Confirm</button>
+              </div>
+            </div>
+          </section>
+        </li>
+        <li>
+          <section class="review is-alert" aria-labelledby="turn-2-title">
+            <h2 id="turn-2-title" tabindex="-1" aria-describedby="turn-2-note"><span class="visually-hidden">BorrowBay: </span>No answer</h2>
+            <div class="actions">
+              <p id="turn-2-note">BorrowBay did not answer. The change may be saved. Select Retry to check.</p>
+              <button class="button button-primary" type="button">Retry</button>
+            </div>
+          </section>
+        </li>
+      </ol>
+    </div>
+
+    <form class="composer">
+      <label class="visually-hidden" for="message">Message</label>
+      <div class="composer-field">
+        <textarea id="message" rows="1" maxlength="2000" autocomplete="off" placeholder="Ask about equipment or manage a booking"></textarea>
+        <button class="send" type="submit">Send</button>
+      </div>
+      <p class="demo-note">Sample data. Today is January 14 on the demo clock.</p>
+    </form>
+  </main>
+</body>
+</html>

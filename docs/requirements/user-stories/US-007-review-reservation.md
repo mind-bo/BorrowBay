@@ -8,7 +8,7 @@ priority: UNASSIGNED
 derivation: explicit
 source_requirements: [SR-005, SR-028, SR-031, SR-032, SR-033, SR-076]
 acceptance_cases: [U5]
-business_rules: [BR-02, BR-08, BR-09]
+business_rules: [BR-02, BR-08, BR-09, BR-23]
 nfrs: [NFR-06, NFR-09, NFR-10, NFR-11]
 constraints: [ARC-03]
 entities: [Member, Instrument, Booking, Session, Pending action]
@@ -79,7 +79,7 @@ Verification: PROBABILISTIC
 
 ### AC-007-02 Open a review for each instrument
 
-- **Given** OSC-01, CAM-01 and LOG-01 have no active booking at 10:00
+- **Given** none of the 12 instruments has an active booking at 10:00
 - **When** the application handles a separate request to reserve each instrument tomorrow at 10:00
 - **Then** each request opens a reservation review
 - **And** each review is for the requested instrument from 10:00 to 11:00

@@ -8,12 +8,12 @@ priority: UNASSIGNED
 derivation: mixed
 source_requirements: [SR-059, SR-060, SR-061]
 acceptance_cases: []
-business_rules: [BR-01, BR-11, BR-12, BR-13, BR-20, BR-31, BR-34, BR-36, BR-44]
+business_rules: [BR-01, BR-08, BR-11, BR-12, BR-13, BR-20, BR-31, BR-34, BR-36, BR-44]
 nfrs: [NFR-09, NFR-10]
 constraints: [ARC-04]
 entities: [Member, Booking, Session, Pending action]
 transitions: ["Any saved state -> Starting schedule", "Reservation review -> Review ends"]
-screens: [12c-reset-confirm, 12d-after-reset]
+screens: [12c-reset-confirm, 12d-after-reset, 14c-reset-failure, 14f-no-answer-reset]
 journeys: [UJ-08]
 ai_capabilities: []
 depends_on:
@@ -71,7 +71,7 @@ Reset is the exception to BR-08 and BR-13. A cancelled starting booking becomes 
 After a confirmed Reset:
 
 - The schedule contains exactly B101, B102 and B201 as active bookings.
-- No review is open. The session context contains no instrument, date or slot.
+- No review is open in any session (BR-20). The session context contains no instrument, date or slot.
 - The application does not keep the result of the last confirmed action (SRC-03 §3).
 
 After the operator keeps the bookings, the schedule and the session are the same as before.

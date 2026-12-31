@@ -7568,9 +7568,9 @@ Licensed under the SIL Open Font License, Version 1.1 (full text above).
 free · Free slot — A slot is one instrument for one hour on the lab booking day.
 review · Reserve review — A temporary proposal with its own ID. Nothing is saved yet.
 active · Active — A saved booking with its own ID.
-cancel_review · Cancel review — The saved status stays Active until Confirm passes its recheck.
-cancelled · Cancelled — The booking keeps its ID and stays in the history.
-not_saved · Not reserved — The app explains the issue and lets the member try again.</desc>
+cancel_review · Cancel review — The saved status stays Active until Confirm passes its recheck. If the booking is no longer active at Confirm, the review ends and the booking stays Cancelled.
+cancelled · Cancelled — The booking keeps its ID and stays in the history until a Reset.
+not_saved · Not reserved — The review closed without a booking. If the database cannot save, the review does not close: it stays open with a retry.</desc>
         <!-- Definitions -->
         <defs>
           <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
@@ -7627,11 +7627,15 @@ not_saved · Not reserved — The app explains the issue and lets the member try
         </g>
         <g data-graph-role="automatic-crossover" style="--step:4">
           <path data-graph-role="automatic-crossover-underlay" d="M 385.5 132 L 385.5 224" fill="none" stroke="var(--mask)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="review" data-edge-to="not_saved" data-edge-label="Back or conflict" data-edge-key="4" data-edge-id="review-not-saved" data-composition-points="385.5,132;385.5,224" data-composition-crossover="halo" data-composition-independent="true" d="M 385.5 132 L 385.5 224" class="a-security" data-animate="edge" style="--step:4" stroke-width="1.2" marker-start="url(#edge-port-security)" marker-end="url(#arrowhead-security)"/>
+          <path data-edge-from="review" data-edge-to="not_saved" data-edge-label="Back, conflict or closed" data-edge-key="4" data-edge-id="review-not-saved" data-composition-points="385.5,132;385.5,224" data-composition-crossover="halo" data-composition-independent="true" d="M 385.5 132 L 385.5 224" class="a-security" data-animate="edge" style="--step:4" stroke-width="1.2" marker-start="url(#edge-port-security)" marker-end="url(#arrowhead-security)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:5">
           <path data-graph-role="automatic-crossover-underlay" d="M 916 68 L 916 48 Q 916 36 904 36 L 664 36 Q 652 36 652 48 L 652 68" fill="none" stroke="var(--mask)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="cancel_review" data-edge-to="active" data-edge-label="Back" data-edge-key="5" data-edge-id="cancel-review-active" data-composition-points="916,68;916,36;652,36;652,68" data-composition-crossover="halo" data-composition-independent="true" d="M 916 68 L 916 48 Q 916 36 904 36 L 664 36 Q 652 36 652 48 L 652 68" class="a-default" data-animate="edge" style="--step:5" stroke-width="1.2" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)"/>
+          <path data-edge-from="cancel_review" data-edge-to="active" data-edge-label="Back or closed" data-edge-key="5" data-edge-id="cancel-review-active" data-composition-points="916,68;916,36;652,36;652,68" data-composition-crossover="halo" data-composition-independent="true" d="M 916 68 L 916 48 Q 916 36 904 36 L 664 36 Q 652 36 652 48 L 652 68" class="a-default" data-animate="edge" style="--step:5" stroke-width="1.2" marker-start="url(#edge-port-default)" marker-end="url(#arrowhead)"/>
+        </g>
+        <g data-graph-role="automatic-crossover" style="--step:6">
+          <path data-graph-role="automatic-crossover-underlay" d="M 916 132 L 916 158 Q 916 170 928 170 L 1186 170 Q 1198 170 1198 158 L 1198 132" fill="none" stroke="var(--mask)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+          <path data-edge-from="cancel_review" data-edge-to="cancelled" data-edge-label="Confirm, no longer active" data-edge-key="6" data-edge-id="cancel-review-not-active" data-composition-points="916,132;916,170;1198,170;1198,132" data-composition-crossover="halo" data-composition-independent="true" d="M 916 132 L 916 158 Q 916 170 928 170 L 1186 170 Q 1198 170 1198 158 L 1198 132" class="a-security" data-animate="edge" style="--step:6" stroke-width="1.2" marker-start="url(#edge-port-security)" marker-end="url(#arrowhead-security)"/>
         </g>
 
 
@@ -7671,7 +7675,7 @@ not_saved · Not reserved — The app explains the issue and lets the member try
           <text data-detail="context" x="619" y="112" class="t-muted" font-size="10" text-anchor="start" data-card-width="98">slot is occupied</text>
         </g>
 
-        <g id="node-cancel_review" data-node-id="cancel_review" data-node-detail="The saved status stays Active until Confirm passes its recheck." data-node-label="Cancel review" tabindex="0" role="button" aria-label="Focus Cancel review, booking still active, Lifecycle state" aria-pressed="false" data-node-kind="waiting" data-node-sublabel="booking still active" data-node-context="Lifecycle state" data-node-card="">
+        <g id="node-cancel_review" data-node-id="cancel_review" data-node-detail="The saved status stays Active until Confirm passes its recheck. If the booking is no longer active at Confirm, the review ends and the booking stays Cancelled." data-node-label="Cancel review" tabindex="0" role="button" aria-label="Focus Cancel review, booking still active, Lifecycle state" aria-pressed="false" data-node-kind="waiting" data-node-sublabel="booking still active" data-node-context="Lifecycle state" data-node-card="">
           <title>Cancel review · booking still active · Lifecycle state</title>
           <rect x="833" y="68" width="166" height="64" rx="8" class="c-mask"/>
           <rect x="833" y="68" width="166" height="64" rx="8" class="c-cloud" data-animate="node" style="--step:3" stroke-width="1.5"/>
@@ -7683,7 +7687,7 @@ not_saved · Not reserved — The app explains the issue and lets the member try
           <text data-detail="context" x="871" y="112" class="t-muted" font-size="10" text-anchor="start" data-card-width="122">booking still active</text>
         </g>
 
-        <g id="node-cancelled" data-node-id="cancelled" data-node-detail="The booking keeps its ID and stays in the history." data-node-label="Cancelled" tabindex="0" role="button" aria-label="Focus Cancelled, slot is free again, Lifecycle state" aria-pressed="false" data-node-kind="neutral" data-node-sublabel="slot is free again" data-node-tag="final" data-node-context="Lifecycle state" data-node-card="">
+        <g id="node-cancelled" data-node-id="cancelled" data-node-detail="The booking keeps its ID and stays in the history until a Reset." data-node-label="Cancelled" tabindex="0" role="button" aria-label="Focus Cancelled, slot is free again, Lifecycle state" aria-pressed="false" data-node-kind="neutral" data-node-sublabel="slot is free again" data-node-tag="final" data-node-context="Lifecycle state" data-node-card="">
           <title>Cancelled · slot is free again · Lifecycle state · final</title>
           <rect x="1121" y="68" width="154" height="64" rx="8" class="c-mask"/>
           <rect x="1121" y="68" width="154" height="64" rx="8" class="c-external" data-animate="node" style="--step:4" stroke-width="1.5"/>
@@ -7698,7 +7702,7 @@ not_saved · Not reserved — The app explains the issue and lets the member try
           <text data-detail="fine" x="1159" y="119.5" class="t-muted" font-size="10" text-anchor="start" data-card-width="110">final</text>
         </g>
 
-        <g id="node-not_saved" data-node-id="not_saved" data-node-detail="The app explains the issue and lets the member try again." data-node-label="Not reserved" tabindex="0" role="button" aria-label="Focus Not reserved, schedule unchanged, Lifecycle state" aria-pressed="false" data-node-kind="failure" data-node-sublabel="schedule unchanged" data-node-context="Lifecycle state" data-node-card="">
+        <g id="node-not_saved" data-node-id="not_saved" data-node-detail="The review closed without a booking. If the database cannot save, the review does not close: it stays open with a retry." data-node-label="Not reserved" tabindex="0" role="button" aria-label="Focus Not reserved, schedule unchanged, Lifecycle state" aria-pressed="false" data-node-kind="failure" data-node-sublabel="schedule unchanged" data-node-context="Lifecycle state" data-node-card="">
           <title>Not reserved · schedule unchanged · Lifecycle state</title>
           <rect x="324" y="224" width="123" height="64" rx="8" class="c-mask"/>
           <rect x="324" y="224" width="123" height="64" rx="8" class="c-security" data-animate="node" style="--step:5" stroke-width="1.5"/>
@@ -7728,13 +7732,17 @@ not_saved · Not reserved — The app explains the issue and lets the member try
           <rect x="1012" y="64.7" width="96" height="28" rx="14" class="c-mask c-pill c-pill-emphasis"/>
           <text x="1060" y="76.2" class="t-edge-emphasis" font-size="10" text-anchor="middle"><tspan x="1060" dy="0">Confirm, </tspan><tspan x="1060" dy="12">recheck passes</tspan></text>
         </g>
-        <g data-detail="context" data-edge-from="review" data-edge-to="not_saved" data-edge-label="Back or conflict" data-edge-key="4" data-edge-id="review-not-saved">
-          <rect x="319.5" y="164" width="60" height="28" rx="14" class="c-mask c-pill c-pill-security"/>
-          <text x="349.5" y="175.5" class="t-edge-security" font-size="10" text-anchor="middle"><tspan x="349.5" dy="0">Back or </tspan><tspan x="349.5" dy="12">conflict</tspan></text>
+        <g data-detail="context" data-edge-from="review" data-edge-to="not_saved" data-edge-label="Back, conflict or closed" data-edge-key="4" data-edge-id="review-not-saved">
+          <rect x="275.5" y="164" width="104" height="28" rx="14" class="c-mask c-pill c-pill-security"/>
+          <text x="327.5" y="175.5" class="t-edge-security" font-size="10" text-anchor="middle"><tspan x="327.5" dy="0">Back, conflict </tspan><tspan x="327.5" dy="12">or closed</tspan></text>
         </g>
-        <g data-detail="context" data-edge-from="cancel_review" data-edge-to="active" data-edge-label="Back" data-edge-key="5" data-edge-id="cancel-review-active">
-          <rect x="766" y="28" width="36" height="16" rx="8" class="c-mask c-pill c-pill-default"/>
-          <text x="784" y="39.5" class="t-muted" font-size="10" text-anchor="middle">Back</text>
+        <g data-detail="context" data-edge-from="cancel_review" data-edge-to="active" data-edge-label="Back or closed" data-edge-key="5" data-edge-id="cancel-review-active">
+          <rect x="736.0" y="28" width="96" height="16" rx="8" class="c-mask c-pill c-pill-default"/>
+          <text x="784.0" y="39.5" class="t-muted" font-size="10" text-anchor="middle">Back or closed</text>
+        </g>
+        <g data-detail="context" data-edge-from="cancel_review" data-edge-to="cancelled" data-edge-label="Confirm, no longer active" data-edge-key="6" data-edge-id="cancel-review-not-active">
+          <rect x="976" y="162" width="162" height="16" rx="8" class="c-mask c-pill c-pill-security"/>
+          <text x="1057" y="173.5" class="t-edge-security" font-size="10" text-anchor="middle">Confirm, no longer active</text>
         </g>
 
         <!-- Legend -->
@@ -7986,7 +7994,7 @@ not_saved · Not reserved — The app explains the issue and lets the member try
         </div>
         <ul>
           <li>The database stores Active or Cancelled. Both reviews are temporary and are not stored statuses.</li>
-          <li>A member switch, Reset or a new request also closes an open review. A review does not expire.</li>
+          <li>“Closed” means that a new message, a member switch or Reset ended the review. A review does not expire.</li>
         </ul>
       </div>
 
@@ -7997,7 +8005,8 @@ not_saved · Not reserved — The app explains the issue and lets the member try
         </div>
         <ul>
           <li>A later reservation for the same slot gets a new ID.</li>
-          <li>If the booking is no longer active at Confirm, the app explains this and changes nothing.</li>
+          <li>If the booking is no longer active at Confirm, the review ends. The app explains this and changes nothing.</li>
+          <li>Reset restores B101, B102 and B201 and removes all other bookings. A removed ID can then appear again.</li>
         </ul>
       </div>
     </div>

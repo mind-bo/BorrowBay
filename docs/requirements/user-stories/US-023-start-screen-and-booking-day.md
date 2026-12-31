@@ -8,12 +8,12 @@ priority: UNASSIGNED
 derivation: mixed
 source_requirements: [SR-058, SR-062, SR-076]
 acceptance_cases: []
-business_rules: [BR-03, BR-04]
+business_rules: [BR-03, BR-04, BR-20]
 nfrs: [NFR-08, NFR-09, NFR-10]
 constraints: []
 entities: [Instrument, Session]
 transitions: []
-screens: [02-start, 12b-member-switch, 12d-after-reset]
+screens: [02-start, 12b-member-switch, 12d-after-reset, 12e-chat-ended]
 journeys: [UJ-08]
 ai_capabilities: []
 depends_on: []
@@ -47,14 +47,14 @@ The member knows the limits of a booking before the first request. The fixed clo
 
 One of these events occurs:
 
-- The application starts.
+- The application starts, or the member loads the page again. BR-20 gives the effect of a reload.
 - The demo operator changes the member (US-021).
 - The demo operator confirms a Reset (US-022).
 
 ## Expected behavior
 
 1. The pane shows the booking date. This date is the day after the date of the demo clock.
-2. The pane shows the name and the ID of each instrument that a member can book.
+2. The pane shows the name and the ID of each of the 12 instruments that a member can book.
 3. The pane shows the slot rule in BR-04 and the lab time zone.
 4. The pane shows examples of questions.
 5. The pane says that the data is sample data. It gives the date of the demo clock as today.
@@ -87,8 +87,9 @@ Verification: DETERMINISTIC
 
 - **Given** the conversation is empty
 - **When** the pane shows the start content
-- **Then** the start content shows exactly three instruments
-- **And** they are the oscilloscope with OSC-01, the thermal camera with CAM-01 and the logic analyzer with LOG-01
+- **Then** the start content shows exactly the 12 instruments in the data of the application, each with its name and its ID
+- **And** they are in the order of the data
+- **And** they include the oscilloscope with OSC-01, the thermal camera with CAM-01 and the logic analyzer with LOG-01
 
 Verification: DETERMINISTIC
 

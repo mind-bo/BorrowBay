@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Demo reset · BorrowBay</title>
   <link rel="stylesheet" href="../borrowbay.css">
+  <script src="../mockup.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#message">Skip to message</a>
@@ -23,14 +24,23 @@
   </header>
 
   <main>
+    <div class="status" role="status"><p class="notice">Demo reset. The three starting bookings are active again.</p></div>
     <section class="start" aria-labelledby="start-title">
-      <p class="notice" role="status">Demo reset. The three starting bookings are active again.</p>
       <h2 class="start-title" id="start-title"><time datetime="2027-01-15">January 15</time></h2>
       <p class="start-lead">Book lab equipment for tomorrow.</p>
       <ul class="instruments" aria-label="Equipment you can book">
         <li>Oscilloscope <span class="nowrap">(OSC-01)</span></li>
         <li>Thermal camera <span class="nowrap">(CAM-01)</span></li>
         <li>Logic analyzer <span class="nowrap">(LOG-01)</span></li>
+        <li>Spectrum analyzer <span class="nowrap">(SPA-01)</span></li>
+        <li>Network analyzer <span class="nowrap">(VNA-01)</span></li>
+        <li>Signal generator <span class="nowrap">(SIG-01)</span></li>
+        <li>Programmable power supply <span class="nowrap">(PSU-01)</span></li>
+        <li>Bench multimeter <span class="nowrap">(DMM-01)</span></li>
+        <li>LCR meter <span class="nowrap">(LCR-01)</span></li>
+        <li>Source measure unit <span class="nowrap">(SMU-01)</span></li>
+        <li>Electronic load <span class="nowrap">(ELD-01)</span></li>
+        <li>Environmental chamber <span class="nowrap">(ENV-01)</span></li>
       </ul>
       <p>Each slot is one hour and starts on the hour, from 08:00 to 17:00 Eastern time. Nothing changes until you select Confirm.</p>
       <h3 class="examples-title">You can ask</h3>
@@ -49,8 +59,8 @@
     <form class="composer">
       <label class="visually-hidden" for="message">Message</label>
       <div class="composer-field">
-        <textarea id="message" rows="1" autocomplete="off" placeholder="Ask about equipment or manage a booking"></textarea>
-        <button class="send" type="button">Send</button>
+        <textarea id="message" rows="1" maxlength="2000" autocomplete="off" placeholder="Ask about equipment or manage a booking"></textarea>
+        <button class="send" type="submit">Send</button>
       </div>
       <p class="demo-note">Sample data. Today is January 14 on the demo clock.</p>
     </form>

@@ -48,7 +48,7 @@ The demo operator runs the local export command.
 
 ## Expected behavior
 
-1. The command writes the entries of the request log as a JSON file to the project folder.
+1. The command writes the entries of the request log as a JSON file to the project folder. The file is `request-log.json` (BR-33).
 2. Each entry in the export has the request ID, source IDs, proposed operation, decision and affected record IDs.
 3. The export does not change the bookings. It is not a turn, and thus it creates no log entry.
 
@@ -124,7 +124,7 @@ Verification: DETERMINISTIC
 - A format other than JSON.
 - An import, an analysis or a filter of the log.
 - The other release evidence: the results of the acceptance cases, the diagram and the recording (SR-069).
-- The name of the command, the name of the file and the treatment of a file from an earlier export.
+- The name of the command. A criterion for the name of the file and for a file from an earlier export. BR-33 gives both.
 
 ## Open questions
 

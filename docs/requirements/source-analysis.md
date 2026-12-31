@@ -1,12 +1,12 @@
 # Source analysis and epics
 
-Status: supporting record of the backlog. The user approved the answers to Q-01 to Q-64 on 2026-12-24. The "Question" references in the tables name the decision for the item. The user approved the epic structure on the same date.
+Status: supporting record of the backlog. The user approved the answers to Q-01 to Q-64 on 2026-12-24 and the fixes R-01 to R-38 on 2026-12-27. Q-65 to Q-90 write out the fixes. On 2026-12-27 the user also approved the full RAG extension (Q-91), and Q-92 to Q-102 write it out. The "Question" references in the tables name the decision for the item. The user approved the structure of EPIC-01 to EPIC-07 on 2026-12-24.
 
 Read this file with [source-register.md](source-register.md), [business-rules.md](business-rules.md), [non-functional-requirements.md](non-functional-requirements.md) and [open-questions.md](open-questions.md).
 
 ## 1. Product summary
 
-BorrowBay is a local chat application for shared lab equipment. A lab member checks a rule, checks a free hour and manages reservations in one conversation. The LLM proposes one operation per turn and composes rule answers from approved passages. The schedule changes only after the member selects Confirm and the application checks the change again.
+BorrowBay is a local chat application for shared lab equipment. A lab member checks a rule, checks a free hour and manages reservations in one conversation. The lab has 12 instruments and a library of 42 documents. The LLM proposes one operation per turn and composes rule answers from approved passages. The application checks each statement before it shows the answer. The schedule changes only after the member selects Confirm and the application checks the change again.
 
 ## 2. Actors
 
@@ -14,7 +14,8 @@ BorrowBay is a local chat application for shared lab equipment. A lab member che
 |---|---|---|
 | Lab member (Maya, Leo) | Asks questions, reviews a change, selects Confirm or Back | SRC-01, SRC-02 |
 | Demo operator | Selects the demo member, resets the demo, collects the release evidence | SRC-08 names the role. SRC-01 gives the tasks but no actor |
-| Hosted LLM (external system) | Proposes one operation or names the missing details. Composes rule answers | SRC-01, SRC-03 §4 |
+| Hosted LLM (external system) | Proposes one operation or names the missing details. Plans the searches, composes rule answers and checks their statements | SRC-01, SRC-03 §4, Q-97 |
+| Hosted embedding and reranking (external system) | Give the vector of a search text and the order of the candidate passages | Q-95, Q-96 |
 | BorrowBay application (system) | Checks each proposal, reads and changes the schedule, writes the log | SRC-01, D01 |
 
 Lab staff are not an actor. Staff approvals are excluded.
@@ -48,8 +49,8 @@ Classes:
 
 | ID | Requirement | Source | Class | Gate |
 |---|---|---|---|---|
-| SR-011 | The application searches the four approved documents by keyword. | SRC-01 "Lab documents" | E | - |
-| SR-012 | The application ranks the matches and shows a maximum of two expandable citations below the answer. | SRC-01 "Lab documents" | E | - |
+| SR-011 | The application searches the approved and current documents. | SRC-01 "Lab documents", changed by Q-92 and Q-95 | E+Q | Q-91 |
+| SR-012 | The application ranks the matches and shows a maximum of four expandable citations below the answer. | SRC-01 "Lab documents", changed by Q-98 | E+Q | Q-91 |
 | SR-013 | Each citation includes the source type, the source ID and the passage. | SRC-01 "Lab documents" | E | - |
 | SR-014 | If no approved passage answers the question, the answer is "I couldn’t find that in the lab documents." | SRC-01 "Lab documents" | E | - |
 | SR-015 | Member note N1 is outside the approved set. | SRC-01 "Lab documents" | E | Q-12 |
@@ -77,7 +78,7 @@ Classes:
 
 | ID | Requirement | Source | Class | Gate |
 |---|---|---|---|---|
-| SR-028 | A member can reserve OSC-01, CAM-01 or LOG-01 for one hour tomorrow. | SRC-01 "What the first release covers" | E | Q-09 |
+| SR-028 | A member can reserve each of the 12 instruments for one hour tomorrow. | SRC-01 "What the first release covers", changed by Q-93 | E+Q | Q-09 |
 | SR-029 | A reservation obeys the start hours in BR-04. | SRC-03 §1, U12 | E | - |
 | SR-030 | For another date or duration, the application explains that only one-hour slots for tomorrow are available. | SRC-01 "Checks before review and at confirmation" | E | - |
 | SR-031 | Before a reservation review, the application verifies the member and that the instrument is free for the full hour. | SRC-01 "Checks before review and at confirmation" | E | - |
@@ -156,12 +157,14 @@ No proposed (P) requirement is in this list. The recommendations in the open que
 | Member | Member ID, display name | Saved | SRC-02 image 1, D06 |
 | Instrument | Equipment ID, name | Saved | SRC-02 image 1, D06 |
 | Booking | Booking ID, member ID, equipment ID, start, end, status | Saved | SRC-02 image 1, D06 |
-| Lab document | Document ID, type, text, approval status | Local | SRC-02 "Supporting information", D06 |
+| Lab document | Document ID, type, title, text, approval status, version, status (current or replaced), effective date, scope | Local | SRC-02 "Supporting information", D06, Q-94 |
+| Passage | Passage ID, document ID, title, section, version, text. It also has a stored vector | Local, in the search index | Q-94 |
+| Answer evidence | Searches, candidate passages, statements with their sources, number of removed statements, fallbacks | Temporary, ends with the conversation | Q-99 |
 | Request log entry | Request ID, source IDs, proposed operation, decision, affected record IDs | Saved | SRC-02 "Supporting information", D06 |
-| Session | Selected member, last instrument, date, slot, pending action | Temporary | SRC-02 "Supporting information", D06 |
+| Session | Session ID, counter for switches and Resets, selected member, last instrument, date, slot, pending action, last confirmed action, unfinished request, Retry data | Temporary | SRC-02 "Supporting information", D06, Q-68, Q-70, Q-71, Q-74 |
 | Pending action | Pending action ID, action type, member, instrument and slot, or booking ID | Temporary | SRC-02 "Supporting information", SRC-03 §3 |
 
-Relationships: a member owns zero or more bookings. A booking uses one instrument. A session selects one member and holds zero or one pending action.
+Relationships: a member owns zero or more bookings. A booking uses one instrument. A session selects one member and holds zero or one pending action. A lab document that is approved and current has one or more passages. Each rule answer has one answer evidence.
 
 A slot is an instrument and a one-hour interval on the booking day. It is a value, not a saved record.
 
@@ -177,7 +180,8 @@ A slot is an instrument and a one-hour interval on the booking day. It is a valu
 | Cancellation review | Confirm, and the second check passes | Cancelled | Final. The slot is free |
 | Cancellation review | Back, member switch, new message or Reset | Active booking | No change. A Reset restores the starting schedule |
 | Cancellation review | Confirm, and the booking is not active | Review ends | No change |
-| Any saved state | Reset | Starting schedule | Exception to BR-13 |
+| Any saved state | Reset | Starting schedule | Exception to BR-13. The reviews of all sessions end |
+| Any review | Page reload or restart of the application | Review ends | Schedule and log unchanged (BR-20) |
 
 Not permitted: Cancelled to Active outside Reset, any saved change without Confirm, and a Confirm of a closed review.
 
@@ -188,15 +192,15 @@ A review does not expire (Q-05).
 | ID | Journey | Screens | Source |
 |---|---|---|---|
 | UJ-01 | Main journey: collection rule, availability, reserve, list, cancel only the 10:00 slot, check again | `01-reservation-review`, `07-saved`, `08-my-bookings`, `09-cancel-review`, `09b-cancelled` | SRC-01 page 1, D03 |
-| UJ-02 | Check a rule and open its source | `04-citations`, `05-rule-answers` | SRC-01 |
-| UJ-03 | Check one slot, with a missing time or an occupied slot | `06-availability` | SRC-01 |
-| UJ-04 | Leave a review: Back, new message or member switch | `07c-back`, `09c-cancel-back`, `12-replaced-review`, `12b-member-switch` | SRC-01, SRC-03 |
-| UJ-05 | Recover from a conflict or a refusal | `10-occupied`, `10b-taken-at-confirm`, `10c-no-longer-active`, `11-refusals` | SRC-01, SRC-03 |
+| UJ-02 | Check a rule and open its source | `04-citations`, `04b-library-citations`, `05-rule-answers`, `05b-checked-answer`, `15-answer-evidence`, `15b-answer-evidence-fallback` | SRC-01, Q-91 |
+| UJ-03 | Check one slot, with a missing time or an occupied slot | `06-availability`, `06b-missing-details` | SRC-01 |
+| UJ-04 | Leave a review: Back, new message or member switch | `07c-back`, `07d-already-closed`, `09c-cancel-back`, `12-replaced-review`, `12b-member-switch` | SRC-01, SRC-03 |
+| UJ-05 | Recover from a conflict or a refusal | `10-occupied`, `10b-taken-at-confirm`, `10c-no-longer-active`, `10e-no-active-match`, `11-refusals`, `11b-slot-rules` | SRC-01, SRC-03 |
 | UJ-06 | Book a released slot again | `10d-rebooked` | SRC-02, SRC-03 U15 |
 | UJ-07 | Retry after an LLM failure | `13-model-unavailable`, `13b-invalid-reply`, `13c-retrying` | SRC-01, SRC-03 |
-| UJ-08 | Start or reset the demo | `02-start`, `12c-reset-confirm`, `12d-after-reset` | SRC-01, SRC-05 |
+| UJ-08 | Start or reset the demo | `02-start`, `12c-reset-confirm`, `12d-after-reset`, `12e-chat-ended`, `14c-reset-failure`, `14f-no-answer-reset` | SRC-01, SRC-05 |
 
-No screen exists for the log export, a cancel request with no match, an empty booking list, a storage failure or an availability question outside the slot rules.
+The 25 approved screens do not show the log export, a cancel request with no match, an empty booking list, a storage failure or an availability question outside the slot rules. The UI documents of 2026-12-27 add screens for these cases, except for the log export, which has no screen (BR-33). `docs/ui-ux/SCREENS.md` lists them. The other seven of the 14 new screens belong to stories and to no journey: `08b-no-bookings`, `09d-which-instrument`, `11c-not-run`, `14-read-failure`, `14b-save-failure`, `14d-no-answer-message` and `14e-no-answer-confirm`. `traceability/requirements-traceability.yaml` gives the stories of each screen. The extension adds four more screens, and they belong to UJ-02. BR-34 and C-06 of the contract give the place of a storage failure, and C-12 gives the texts.
 
 ## 7. Authorization and ownership
 
@@ -207,10 +211,11 @@ No screen exists for the log export, a cancel request with no match, an empty bo
 
 ## 8. Boundaries and dependencies
 
-- One external dependency: the hosted LLM API (ARC-01). Only this part leaves the local application.
-- Content dependency: the text of P1, P2, P3, M1 and N1.
+- One external host: OpenRouter. It runs the LLM (ARC-01), the embedding and the reranking (ARC-02). Only these parts leave the local application.
+- Data that leaves the application: the inputs of the LLM calls, the search texts, the question and approved passages (NFR-03).
+- Content dependency: the text of P1, P2, P3, M1 and N1, and the text of the 37 long documents of the library.
 - Configuration dependency: the demo clock date and the lab time zone.
-- Excluded: staff approvals, live calendars, payments, maintenance, uploads, cloud hosting of the application, on-device inference, MCP integrations and additional agents (SRC-01 "Release checklist").
+- Excluded: staff approvals, live calendars, payments, maintenance, uploads, cloud hosting of the application, on-device inference, MCP integrations and additional agents (SRC-01 "Release checklist"). The extension does not change this list. The number of LLM calls for a rule question is fixed, and no agent searches in a loop.
 - Outside the product: physical pickup and return (SRC-01 "What the first release covers").
 
 ## 9. AI capabilities
@@ -220,7 +225,9 @@ No screen exists for the log export, a cancel request with no match, an empty bo
 | AI-01 | Select one of five operations for a message | PROBABILISTIC | A maximum of one checked operation runs in each turn |
 | AI-02 | Find the instrument, the date and the time, also from a reference such as "it" | PROBABILISTIC | The application checks each value. The review card shows the exact values |
 | AI-03 | Name the missing details | PROBABILISTIC | No lookup and no review while a required detail is missing |
-| AI-04 | Compose a rule answer from the passages, or find that they do not answer the question | PROBABILISTIC | A maximum of two citations, approved sources only |
+| AI-04 | Compose a rule answer from the passages, or find that they do not answer the question | PROBABILISTIC | A maximum of four citations, approved and current sources only |
+| AI-05 | Plan searches: split a rule question into one to three searches | PROBABILISTIC | A maximum of three searches. If the plan fails, one search with the question |
+| AI-06 | Check statements: say if the named passages support each statement of an answer | PROBABILISTIC | The application removes a statement without support. Without a check, it shows no answer |
 
 A wrong proposal can open a wrong review. It cannot change the schedule without Confirm (BR-08).
 
@@ -230,7 +237,7 @@ The first analysis found seven contradictions. The decisions Q-01 and Q-03 to Q-
 
 One textual difference stays on purpose. SRC-01 lists the pending action as reusable context. SRC-03 has precedence and removes it.
 
-The decisions Q-09 to Q-64 close the omissions and ambiguities.
+The decisions Q-09 to Q-64 close the omissions and ambiguities. The review of 2026-12-27 found 38 more issues between the sources, and Q-65 to Q-90 close them. The extension of the same day changes some points of the sources and of earlier decisions. `open-questions.md` lists them after Q-102.
 
 ## 11. Approved epics
 
@@ -245,18 +252,20 @@ The epics follow member outcomes, not technical layers. Each file in `epics/` ho
 | EPIC-05 | Conversation continuity | A member continues one conversation through references, missing details, replaced reviews and LLM failures | SR-001 to SR-010, SR-042 to SR-045 | 6 |
 | EPIC-06 | Demo members and state | A demo operator changes the member and restores the starting schedule, with no data left from the earlier state | SR-054 to SR-062, SR-071 | 3 |
 | EPIC-07 | Request evidence | A demo operator can trace each turn and export the record | SR-064 to SR-066 | 2 |
+| EPIC-08 | Document library, retrieval and evidence | A member gets a checked answer from a large document library, also when it needs several documents, and can see how the application found it | None of its own. The source is Q-91. The stories extend SR-001, SR-011 to SR-015 and SR-074 | 3 |
 
-Total: 25 stories. The estimate was 24. EPIC-05 has one more story, because the check of each operation needs its own acceptance criteria.
+Total: 28 stories. EPIC-01 to EPIC-07 have 25 stories. The estimate for them was 24. EPIC-05 has one more story, because the check of each operation needs its own acceptance criteria.
 
 ### Boundary decisions in this structure
 
 - The review card belongs to EPIC-03 and EPIC-04, because each action has its own checks. The events that end a review for both actions belong to EPIC-05.
 - Availability and own bookings share EPIC-02. SRC-01 and D08 group both under schedule answers.
+- EPIC-01 has the answer to a rule question for each document. EPIC-08 has what the large library adds: the search, the plan, the check and the evidence (Q-91).
 - Release obligations SR-067 to SR-070 stay outside the epics as verification obligations.
 - Accessibility and visual consistency stay cross-cutting (NFR-09, NFR-10).
 
 ## 12. Next stages
 
-The user approved Stage B and the 25 stories on 2026-12-24.
+The user approved Stage B and the first 25 stories on 2026-12-24.
 
-The first independent verification had the result FAIL. The author corrected the backlog. `reviews/resolution-log.md` gives each correction. The independent re-verification had the result PASS_WITH_MINOR_FINDINGS, and the author corrected those findings also. The user then approved all 25 stories. The next stages are test design, evaluation design and technical planning.
+The first independent verification had the result FAIL. The author corrected the backlog. `reviews/resolution-log.md` gives each correction. The independent re-verification had the result PASS_WITH_MINOR_FINDINGS, and the author corrected those findings also. The user then approved these 25 stories. On 2026-12-27, the user approved the fixes R-01 to R-38 of the review in `docs/plan/02-review.md`. The contract writes them out. On the same day the user approved the full RAG extension, which adds EPIC-08 with three stories. `docs/plan/` has the plans for the build, the tests and the evaluation.

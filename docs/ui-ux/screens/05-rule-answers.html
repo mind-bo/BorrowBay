@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Rule answers · BorrowBay</title>
   <link rel="stylesheet" href="../borrowbay.css">
+  <script src="../mockup.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#message">Skip to message</a>
@@ -23,11 +24,12 @@
   </header>
 
   <main>
+    <div class="status" role="status"></div>
     <div role="log" aria-label="Conversation">
       <ol class="turns">
         <li class="from-member"><span class="visually-hidden">You: </span>What is the cancellation policy?</li>
         <li class="from-app">
-          <p><span class="visually-hidden">BorrowBay: </span>You can cancel at any time before the slot starts. There is no penalty, and the slot becomes available immediately.</p>
+          <p><span class="visually-hidden">BorrowBay: </span>You can cancel at any time before the slot starts. There is no penalty, and the slot becomes available immediately. Only the member who made the booking can cancel it.</p>
           <details class="source">
             <summary>
               <span class="source-id">P1</span>
@@ -36,7 +38,7 @@
             </summary>
             <blockquote class="passage">
               <p>A member can cancel a booking at any time before the slot starts. There is no penalty. The slot becomes available immediately. Only the member who made the booking can cancel it.</p>
-              <cite>Policy P1</cite>
+              <cite>Policy P1, version 1</cite>
             </blockquote>
           </details>
         </li>
@@ -51,7 +53,7 @@
             </summary>
             <blockquote class="passage">
               <p>An oscilloscope booking can last up to two hours. The booking interface offers one-hour reservations only.</p>
-              <cite>Policy P2</cite>
+              <cite>Policy P2, version 1</cite>
             </blockquote>
           </details>
         </li>
@@ -66,7 +68,7 @@
             </summary>
             <blockquote class="passage">
               <p>The thermal camera <span class="nowrap">CAM-01</span> supports three accessories: a tripod mount, a <span class="nowrap">USB-C</span> cable and a close-up lens.</p>
-              <cite>Manual M1</cite>
+              <cite>Manual M1, version 1</cite>
             </blockquote>
           </details>
         </li>
@@ -80,8 +82,8 @@
     <form class="composer">
       <label class="visually-hidden" for="message">Message</label>
       <div class="composer-field">
-        <textarea id="message" rows="1" autocomplete="off" placeholder="Ask about equipment or manage a booking"></textarea>
-        <button class="send" type="button">Send</button>
+        <textarea id="message" rows="1" maxlength="2000" autocomplete="off" placeholder="Ask about equipment or manage a booking"></textarea>
+        <button class="send" type="submit">Send</button>
       </div>
       <p class="demo-note">Sample data. Today is January 14 on the demo clock.</p>
     </form>

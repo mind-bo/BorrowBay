@@ -67,7 +67,7 @@ The member sends a message with a reference, for example "Is it free now?" or "R
 5. If the message has no clear reference, the application does not use an old value from the context. It asks for the detail (US-016).
 6. The question, the evidence and the decision stay together in one chat pane.
 
-The context contains no other earlier value. An open review is not context (US-017).
+The context contains no other earlier value. An open review is not context (US-017). An unfinished request is not context either. It is a separate value for the next message only (US-016, BR-23).
 
 ## Postconditions
 

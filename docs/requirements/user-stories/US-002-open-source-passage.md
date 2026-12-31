@@ -38,7 +38,7 @@ The LLM composes the answer. The passage is the approved text, so the member can
 
 ## Preconditions
 
-- The conversation contains a rule answer with one or two citations.
+- The conversation contains a rule answer with one to four citations.
 
 ## Trigger
 
@@ -98,6 +98,7 @@ Verification: DETERMINISTIC
 ## Exclusions
 
 - The number, the rank and the identification of the citations (US-001).
+- The title, the section and the version in an open citation (US-027).
 - A view of the full document. The citation shows the passage only.
 
 ## Open questions

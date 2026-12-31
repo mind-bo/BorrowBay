@@ -15,6 +15,19 @@ Status: supporting record of the backlog. Other files cite sources by the IDs in
 | SRC-07 | `docs/ui-ux/DESIGN.md` | Visual system and component behavior | None | Components, Layout, Do's and Don'ts | Approved by the user on 2026-12-24 (Q-53) |
 | SRC-08 | `docs/ui-ux/PRODUCT.md` | Product context for the design work | Schema 1 | Constraints, Principles, Accessibility | None |
 
+## Documents for the build
+
+These documents are not sources of product behavior. They complete the backlog. If one of them and this folder differ, this folder applies.
+
+| Path | Purpose | Approval evidence |
+|---|---|---|
+| `docs/contract.md` | Names, values, order and texts for the build, C-01 to C-16 | The user approved the fixes R-01 to R-38 on 2026-12-27; the contract writes them out. The user approved the full RAG extension on the same day (Q-91); C-13 to C-16 write it out with working choices |
+| `docs/plan/02-review.md` | The issues R-01 to R-38 between the sources, and their fixes | The user approved all fixes on 2026-12-27 (Q-65 to Q-90) |
+| `docs/plan/03-boilerplate-plan.md` | Stack, project base, enabling tasks and milestones | Stack: recommended in the plan of 2026-12-27; the user approved the fixes and told us to go on plan by plan (Q-65) |
+| `docs/plan/04-product-data.md` | The instruments, the short documents and the list of the 42 documents of the library | The number 12 and the size of the library: approved by the user on 2026-12-27 (Q-91). The nine new names and the list of the documents: working choices (Q-92, Q-93) |
+| `docs/plan/07-rag-design.md` | Reasons and measurements for the search and the checked answers | Working choices under Q-91 |
+| `docs/prd/PRD-amendments.md` | The points of SRC-01 and SRC-02 that a later decision replaces or completes | Lists approved decisions only |
+
 ## Diagram and screen keys
 
 - D01 architecture, D02 workflow, D03 sequence, D04 data flow, D05 lifecycle.
@@ -52,6 +65,16 @@ The user asked for these changes so that the sources agree with the decisions Q-
 
 SRC-01, SRC-02, D06, D08, D09, D10 and the 25 screen files did not change.
 
+## Changes to the sources on 2026-12-27
+
+The user approved the fixes R-01 to R-38 (Q-65 to Q-90) and the full RAG extension (Q-91). Q-92 to Q-102 write out the extension as working choices.
+
+| File | Change |
+|---|---|
+| SRC-01, SRC-02 | No change. `docs/prd/PRD-amendments.md` lists what applies |
+| SRC-03 to SRC-08 | These documents get the approved corrections (Q-88). New screens show the cases that the 25 approved screens omit. The counts and checks of the screens in this file describe the approved set of 2026-12-24. The Git tag `docs-original` holds the documents as received |
+| SRC-03 to SRC-08, for the extension | The architecture and the UI documents get the library, the search, the check of an answer and the evidence. Four new screens: `04b-library-citations`, `05b-checked-answer`, `15-answer-evidence` and `15b-answer-evidence-fallback` |
+
 ## Missing or incomplete content
 
 | ID | Item | Effect | Question |
@@ -60,6 +83,7 @@ SRC-01, SRC-02, D06, D08, D09, D10 and the 25 screen files did not change.
 | GAP-02 | SRC-01 to SRC-08 give no approved passage text of P2 and P3 | Closed. `business-rules.md` has the approved text | Q-11 |
 | GAP-03 | SRC-01 to SRC-08 give no text of member note N1 | Closed. `business-rules.md` has the text | Q-12 |
 | GAP-04 | The date metadata of both Word files is a template default (2013) | The real revision date is unknown. The hash in the "Sources" table identifies the approved revision | Q-28 |
+| GAP-05 | The library has 37 long documents that are not written | The five pass-rate criteria and most checks of US-026 to US-028 need them. The milestone A1 writes them | Q-92 |
 
 ## Out-of-scope folders
 

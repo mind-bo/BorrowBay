@@ -1,0 +1,115 @@
+[project]
+name = "borrowbay"
+version = "0.1.0"
+description = "A chat page for the bookings and rules of a small lab"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi==0.168.5",
+  "httpx2==2.18.2",
+  "numpy==2.5.5",
+  "pydantic==2.14.4",
+  "pydantic-settings==2.16.4",
+  "uvicorn==0.58.0",
+]
+
+[project.scripts]
+borrowbay = "borrowbay.__main__:main"
+
+[dependency-groups]
+dev = [
+  "axe-playwright-python==0.1.10",
+  "import-linter==2.18",
+  "mypy==2.5.0",
+  "playwright==1.66.1",
+  "pytest==9.2.0",
+  "pytest-cov==7.1.0",
+  "pytest-playwright==0.10.0",
+  "ruff==0.17.8",
+]
+
+[build-system]
+requires = ["uv_build==0.11.32"]
+build-backend = "uv_build"
+
+[tool.ruff]
+extend-exclude = ["docs"]
+
+[tool.ruff.lint]
+select = [
+  "E", "F", "I", "B", "UP", "ASYNC", "S", "SIM", "RUF", "T20", "TID251", "C901",
+  "PLR0912", "PLR0913", "PLR0915", "ERA001", "FIX", "TD", "ARG", "BLE",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]
+"scripts/**" = ["T20"]
+"src/borrowbay/__main__.py" = ["T20"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.ruff.lint.pylint]
+max-args = 7
+max-branches = 12
+max-statements = 30
+
+[tool.ruff.lint.flake8-tidy-imports.banned-api]
+"importlib.import_module".msg = "import-linter does not see a dynamic import"
+"datetime.datetime.now".msg = "Use Clock"
+"datetime.date.today".msg = "Use Clock"
+"time.time".msg = "Use Clock"
+
+[tool.mypy]
+files = ["src", "tests", "scripts"]
+strict = true
+warn_unreachable = true
+enable_error_code = ["exhaustive-match", "ignore-without-code"]
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = "axe_playwright_python.*"
+ignore_missing_imports = true
+
+[tool.importlinter]
+root_package = "borrowbay"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+id = "llm-no-writes"
+name = "No LLM-facing module reaches a write function"
+type = "forbidden"
+source_modules = [
+  "borrowbay.llm",
+  "borrowbay.documents",
+  "borrowbay.turns.messages",
+  "borrowbay.turns.proposal_check",
+]
+forbidden_modules = ["borrowbay.schedule.writer", "borrowbay.turns.decisions"]
+
+[[tool.importlinter.contracts]]
+id = "confirm-without-llm"
+name = "Confirm, Back, switch and Reset never import the LLM package"
+type = "forbidden"
+source_modules = ["borrowbay.turns.decisions"]
+forbidden_modules = ["borrowbay.llm"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers --import-mode=importlib"
+pythonpath = ["."]
+markers = [
+  "ac(*ids): acceptance criteria that the test checks",
+  "task(*ids): tasks and requirements that the test checks",
+]
+filterwarnings = [
+  "error",
+  "ignore::pytest.PytestRemovedIn10Warning",
+]
+
+[tool.coverage.run]
+branch = true
+source_pkgs = ["borrowbay"]
+
+[tool.coverage.report]
+exclude_also = ["raise NotImplementedError"]

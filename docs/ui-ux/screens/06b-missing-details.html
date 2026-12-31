@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Missing details · BorrowBay</title>
+  <link rel="stylesheet" href="../borrowbay.css">
+  <script src="../mockup.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#message">Skip to message</a>
+
+  <header class="masthead">
+    <h1 class="wordmark">BorrowBay</h1>
+    <div class="member">
+      <label for="member">Demo member</label>
+      <select id="member" aria-describedby="member-help">
+        <option selected>Maya</option>
+        <option>Leo</option>
+      </select>
+      <span class="member-help" id="member-help">Switching clears the chat</span>
+    </div>
+    <button class="reset" type="button">Reset</button>
+  </header>
+
+  <main>
+    <div class="status" role="status"></div>
+    <div role="log" aria-label="Conversation">
+      <ol class="turns">
+        <li class="from-member"><span class="visually-hidden">You: </span>Is it free tomorrow at 10 am?</li>
+        <li class="from-app">
+          <p><span class="visually-hidden">BorrowBay: </span>Which instrument?</p>
+          <ul class="instruments" aria-label="Instruments">
+            <li>Oscilloscope <span class="nowrap">(OSC-01)</span></li>
+            <li>Thermal camera <span class="nowrap">(CAM-01)</span></li>
+            <li>Logic analyzer <span class="nowrap">(LOG-01)</span></li>
+            <li>Spectrum analyzer <span class="nowrap">(SPA-01)</span></li>
+            <li>Network analyzer <span class="nowrap">(VNA-01)</span></li>
+            <li>Signal generator <span class="nowrap">(SIG-01)</span></li>
+            <li>Programmable power supply <span class="nowrap">(PSU-01)</span></li>
+            <li>Bench multimeter <span class="nowrap">(DMM-01)</span></li>
+            <li>LCR meter <span class="nowrap">(LCR-01)</span></li>
+            <li>Source measure unit <span class="nowrap">(SMU-01)</span></li>
+            <li>Electronic load <span class="nowrap">(ELD-01)</span></li>
+            <li>Environmental chamber <span class="nowrap">(ENV-01)</span></li>
+          </ul>
+        </li>
+        <li class="from-member"><span class="visually-hidden">You: </span>The oscilloscope</li>
+        <li class="from-app">
+          <p><span class="visually-hidden">BorrowBay: </span><strong>Free.</strong> Oscilloscope <span class="nowrap">(OSC-01)</span>, January&nbsp;15, from 10:00 to 11:00 Eastern time.</p>
+        </li>
+        <li class="from-member"><span class="visually-hidden">You: </span>Reserve a different slot.</li>
+        <li class="from-app">
+          <p><span class="visually-hidden">BorrowBay: </span>Which instrument and what time? Slots start on the hour, from 08:00 to 17:00 Eastern time.</p>
+          <ul class="instruments" aria-label="Instruments">
+            <li>Oscilloscope <span class="nowrap">(OSC-01)</span></li>
+            <li>Thermal camera <span class="nowrap">(CAM-01)</span></li>
+            <li>Logic analyzer <span class="nowrap">(LOG-01)</span></li>
+            <li>Spectrum analyzer <span class="nowrap">(SPA-01)</span></li>
+            <li>Network analyzer <span class="nowrap">(VNA-01)</span></li>
+            <li>Signal generator <span class="nowrap">(SIG-01)</span></li>
+            <li>Programmable power supply <span class="nowrap">(PSU-01)</span></li>
+            <li>Bench multimeter <span class="nowrap">(DMM-01)</span></li>
+            <li>LCR meter <span class="nowrap">(LCR-01)</span></li>
+            <li>Source measure unit <span class="nowrap">(SMU-01)</span></li>
+            <li>Electronic load <span class="nowrap">(ELD-01)</span></li>
+            <li>Environmental chamber <span class="nowrap">(ENV-01)</span></li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <form class="composer">
+      <label class="visually-hidden" for="message">Message</label>
+      <div class="composer-field">
+        <textarea id="message" rows="1" maxlength="2000" autocomplete="off" placeholder="Ask about equipment or manage a booking"></textarea>
+        <button class="send" type="submit">Send</button>
+      </div>
+      <p class="demo-note">Sample data. Today is January 14 on the demo clock.</p>
+    </form>
+  </main>
+</body>
+</html>

@@ -1,0 +1,14 @@
+criterion,class,result,runs,passed,batch
+AC-027-01,DETERMINISTIC,pass,-,-,batch-02
+AC-027-02,PROBABILISTIC,pass,4,3,batch-02
+AC-027-03,PROBABILISTIC,pass,4,4,batch-02
+AC-027-04,PROBABILISTIC,pass,4,4,batch-02
+AC-027-05,DETERMINISTIC,pass,-,-,batch-02
+AC-027-06,DETERMINISTIC,pass,-,-,batch-02
+AC-027-07,DETERMINISTIC,pass,-,-,batch-02
+AC-027-08,PROBABILISTIC,pass,40,37,batch-02
+AC-027-09,DETERMINISTIC,pass,-,-,batch-02
+AC-027-10,DETERMINISTIC,pass,-,-,batch-02
+NFR-14,DETERMINISTIC,pass,-,-,batch-02
+AC-026-09,PROBABILISTIC,pass,100,97,batch-02
+ENB-02,DETERMINISTIC,pass,-,-,batch-02

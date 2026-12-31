@@ -12,6 +12,7 @@ for name in ('hanken-grotesk-latin.woff2', 'hanken-grotesk-latin-ext.woff2'):
     data = base64.b64encode((D / 'fonts' / name).read_bytes()).decode()
     assert f'url("fonts/{name}")' in css
     css = css.replace(f'url("fonts/{name}")', f'url(data:font/woff2;base64,{data})')
+js = (D / 'mockup.js').read_text(encoding='utf-8')
 font_faces = ''.join(re.findall(r'@font-face\s*{[^}]*}', css))
 
 # caption for each screen file, grouped by the checklist item number
@@ -20,27 +21,45 @@ SCREENS = {
     '02-start': 'Empty conversation',
     '03-waiting': 'Reply pending',
     '04-citations': 'Sources open and closed',
+    '04b-library-citations': 'Four sources from the library',
     '05-rule-answers': 'Rule answers and no approved answer',
+    '05b-checked-answer': 'Instrument rule first, removed statement, one part only',
     '06-availability': 'Free, occupied, own booking, missing time',
+    '06b-missing-details': 'Missing instrument, missing instrument and time',
     '07-saved': 'Saved booking',
     '07b-confirm-again': 'Second Confirm',
     '07c-back': 'Back from the review',
+    '07d-already-closed': 'Second Back, or a late Confirm',
     '08-my-bookings': 'List, lookup, no match',
+    '08b-no-bookings': 'Empty list, lookup of a cancelled booking',
     '09-cancel-review': 'Which booking, then cancel review',
     '09b-cancelled': 'Cancelled, slot free again',
     '09c-cancel-back': 'Back from the cancel review',
+    '09d-which-instrument': 'Which booking, different instruments',
     '10-occupied': 'Slot taken before the review',
     '10b-taken-at-confirm': 'Slot taken at Confirm',
     '10c-no-longer-active': 'Booking not active at Confirm',
     '10d-rebooked': 'Booked again after cancel',
+    '10e-no-active-match': 'No active booking to cancel',
     '11-refusals': 'Requests outside the rules',
-    '12-replaced-review': 'Review replaced by a new request',
+    '11b-slot-rules': 'Availability outside the rules, two reasons',
+    '11c-not-run': 'Unknown instrument, two requests, no matching request',
+    '12-replaced-review': 'Review closed by a new message',
     '12b-member-switch': 'Member switched',
     '12c-reset-confirm': 'Reset confirmation',
     '12d-after-reset': 'After Reset',
+    '12e-chat-ended': 'Chat ended after a restart',
     '13-model-unavailable': 'Model unavailable',
     '13b-invalid-reply': 'Invalid reply',
     '13c-retrying': 'Retrying',
+    '14-read-failure': 'Schedule cannot be read',
+    '14b-save-failure': 'Confirm not saved, review still open',
+    '14c-reset-failure': 'Reset not saved',
+    '14d-no-answer-message': 'No answer to a message',
+    '14e-no-answer-confirm': 'No answer to Confirm',
+    '14f-no-answer-reset': 'No answer to Reset',
+    '15-answer-evidence': 'Evidence closed and open',
+    '15b-answer-evidence-fallback': 'Evidence with a fallback',
 }
 found = sorted(p.stem for p in SRC.glob('[0-1]*.html'))
 assert found == sorted(SCREENS), set(found) ^ set(SCREENS)
@@ -52,6 +71,11 @@ FLOWS = {
     '12c-reset-confirm': {'Keep bookings': '07-saved', 'Reset': '12d-after-reset'},
     '13-model-unavailable': {'Retry': '13c-retrying'},
     '13b-invalid-reply': {'Retry': '13c-retrying'},
+    '14-read-failure': {'Retry': '13c-retrying'},
+    '14b-save-failure': {'Confirm': '07-saved', 'Back': '07c-back', 'Retry': '07-saved'},
+    '14c-reset-failure': {'Keep bookings': '07-saved', 'Retry': '12d-after-reset'},
+    '14e-no-answer-confirm': {'Confirm': '07-saved', 'Back': '07c-back', 'Retry': '07-saved'},
+    '14f-no-answer-reset': {'Keep bookings': '07-saved', 'Retry': '12d-after-reset'},
 }
 
 screens = {}
@@ -77,7 +101,7 @@ groups = []
 for num, name, rest in re.findall(r'^- \[x\] \*\*(\d+)\. (.+?)\.\*\* (.*?) Files?: ', md, re.M):
     keys = [k for k in SCREENS if int(k[:2]) == int(num)]
     groups.append({'n': int(num), 'name': name, 'note': rest, 'keys': keys})
-assert [g['n'] for g in groups] == list(range(1, 14))
+assert [g['n'] for g in groups] == list(range(1, 16))
 
 def section(title):
     return re.search(rf'^## {title}\n(.*?)(?=^## |\Z)', md, re.M | re.S).group(1).strip()
@@ -172,7 +196,7 @@ iframe { display: block; border: 0; transform-origin: 0 0; }
 <body>
 <header class="top">
   <h1>BorrowBay screen catalog</h1>
-  <p>@@COUNT@@ screens in 13 groups. Sample data. Each frame is live: open sources, type, and use the buttons listed under a screen.</p>
+  <p>@@COUNT@@ screens in 15 groups. Sample data. Each frame is live: open sources, type, and use the buttons listed under a screen.</p>
   <div class="bar">
     <button type="button" class="btn" data-open="01-reservation-review">Start the reservation flow</button>
     <button type="button" class="btn" data-open="09-cancel-review">Start the cancel flow</button>
@@ -183,7 +207,7 @@ iframe { display: block; border: 0; transform-origin: 0 0; }
 @@SECTIONS@@
 <section class="notes" id="notes" aria-labelledby="h-notes">
   <h2 id="h-notes">Decisions and open points</h2>
-  <p>Buttons that change screens in this catalog: Confirm and Back on screens 1 and 9, Retry on 13, the Reset dialog, and on every screen Reset and the member selector. Send has no result screen. Second Confirm, the conflicts, the refusals and the other variants have no control that leads to them.</p>
+  <p>Buttons that change screens in this catalog: Confirm and Back on screens 1, 9, 14b and 14e, Retry on 13 and 14, the Reset dialog, and on every screen Reset and the member selector. Send has no result screen. Second Confirm, the conflicts, the refusals and the other variants have no control that leads to them.</p>
   @@NOTES@@
 </section>
 </main>
@@ -198,9 +222,11 @@ iframe { display: block; border: 0; transform-origin: 0 0; }
   <div class="stage"><div class="shot"><iframe data-player></iframe></div></div>
 </dialog>
 <script type="application/json" id="css">@@CSS@@</script>
+<script type="application/json" id="js">@@JS@@</script>
 <script type="application/json" id="screens">@@DATA@@</script>
 <script>
 const CSS = JSON.parse(document.getElementById('css').textContent);
+const JS = JSON.parse(document.getElementById('js').textContent);
 const SCREENS = JSON.parse(document.getElementById('screens').textContent);
 const KEYS = Object.keys(SCREENS);
 const SIZE = [1440, 900]; // desktop window
@@ -211,7 +237,7 @@ let current = KEYS[0];
 function documentFor(key) {
   return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><base href="about:srcdoc">' +
     '<meta name="viewport" content="width=device-width, initial-scale=1"><style>' + CSS + '</style></head><body>' +
-    SCREENS[key].body + '</body></html>';
+    SCREENS[key].body + '<script>{' + JS + '}<\\/script></body></html>';
 }
 
 /* Size the frame to the screen's full height, then scale it to the space. */
@@ -254,7 +280,12 @@ function wire(frame) {
 
 function load(frame, key) {
   frame.dataset.key = key;
-  frame.onload = () => { wire(frame); fit(frame); };
+  frame.onload = () => {
+    wire(frame);
+    fit(frame);
+    /* An open dialog in a card must not take the focus of the catalog. */
+    if (frame !== stageFrame && document.activeElement === frame) frame.blur();
+  };
   frame.srcdoc = documentFor(key);
 }
 
@@ -289,7 +320,7 @@ for (const frame of document.querySelectorAll('.card iframe')) load(frame, frame
 </html>
 '''
 for token, value in {'@@FONTS@@': font_faces, '@@COUNT@@': str(len(screens)), '@@NAV@@': nav, '@@SECTIONS@@': sections,
-                     '@@NOTES@@': notes, '@@CSS@@': js_json(css), '@@DATA@@': js_json(screens)}.items():
+                     '@@NOTES@@': notes, '@@CSS@@': js_json(css), '@@JS@@': js_json(js), '@@DATA@@': js_json(screens)}.items():
     assert token in page, token
     page = page.replace(token, value)
 (D / 'catalog.html').write_text(page, encoding='utf-8', newline='\n')

@@ -8,7 +8,7 @@ priority: UNASSIGNED
 derivation: mixed
 source_requirements: [SR-011, SR-012, SR-013, SR-014, SR-016, SR-017, SR-018, SR-019, SR-020, SR-074]
 acceptance_cases: [U1, U4]
-business_rules: [BR-16, BR-17, BR-18, BR-21, BR-24, BR-45]
+business_rules: [BR-16, BR-17, BR-18, BR-21, BR-24, BR-45, BR-47]
 nfrs: [NFR-09, NFR-10, NFR-11, NFR-12]
 constraints: [ARC-02, ARC-03, ARC-05]
 entities: [Lab document, Booking]
@@ -25,16 +25,16 @@ acceptance_criteria:
   - {id: AC-001-04, title: "List only the supported camera accessories", verification: [PROBABILISTIC], covers: [SR-019]}
   - {id: AC-001-05, title: "Answer two rule topics in one message", verification: [PROBABILISTIC], covers: [SR-018, SR-019]}
   - {id: AC-001-06, title: "Support each statement with the retrieved passages", verification: [PROBABILISTIC], covers: [SR-074, BR-24, NFR-12]}
-  - {id: AC-001-07, title: "Search only the approved documents", verification: [DETERMINISTIC], covers: [SR-011, SR-074, BR-16, ARC-05]}
-  - {id: AC-001-08, title: "Show a maximum of two ranked citations", verification: [DETERMINISTIC], covers: [SR-012, BR-17]}
+  - {id: AC-001-07, title: "Search only the approved documents", verification: [DETERMINISTIC], covers: [SR-011, SR-074, BR-16, ARC-05, BR-47]}
+  - {id: AC-001-08, title: "Show a maximum of four ranked citations", verification: [DETERMINISTIC], covers: [SR-012, BR-17]}
   - {id: AC-001-09, title: "Identify the source of each citation", verification: [DETERMINISTIC], covers: [SR-013, BR-17]}
   - {id: AC-001-10, title: "Keep the schedule unchanged", verification: [DETERMINISTIC], covers: [SR-020, U4]}
   - {id: AC-001-11, title: "Cite only the passages that support the answer", verification: [PROBABILISTIC], covers: [SR-012, BR-17]}
   - {id: AC-001-12, title: "Answer the supported part of a question", verification: [PROBABILISTIC], covers: [BR-24, NFR-12, BR-45]}
-  - {id: AC-001-13, title: "Answer two parts of a question that needs three sources", verification: [PROBABILISTIC], covers: [BR-17, BR-24, NFR-12, BR-45]}
-  - {id: AC-001-14, title: "Give the LLM two passages and tell it that more documents match", verification: [DETERMINISTIC], covers: [SR-012, BR-45]}
+  - {id: AC-001-13, title: "Answer all parts of a question that needs three sources", verification: [PROBABILISTIC], covers: [BR-17, BR-24, NFR-12, BR-45]}
+  - {id: AC-001-14, title: "Give the LLM only the selected passages", verification: [DETERMINISTIC], covers: [SR-012, BR-45]}
   - {id: AC-001-15, title: "Show citations only for the passages that the LLM names", verification: [DETERMINISTIC], covers: [SR-012, BR-17]}
-  - {id: AC-001-16, title: "Give the fixed sentence when the passages do not answer and more documents match", verification: [PROBABILISTIC], covers: [SR-014, BR-24]}
+  - {id: AC-001-16, title: "Give the fixed sentence when passages match but do not answer", verification: [PROBABILISTIC], covers: [SR-014, BR-24]}
 ---
 
 # US-001 Get a cited answer to a rule question
@@ -50,18 +50,20 @@ The member gets the rule and its evidence in the same conversation. The member d
 ## Preconditions
 
 - The member selector shows a member.
-- The approved documents P1, P2, P3 and M1 are available to the application.
+- The approved and current documents are available to the application. P1, P2, P3 and M1 are four of them (BR-16, BR-47).
 
 ## Trigger
 
-The member sends a question about cancellation, booking length, camera collection or camera accessories.
+The member sends a question about a lab rule or an instrument, for example about cancellation, booking length, camera collection or camera accessories.
 
 ## Expected behavior
 
 1. The LLM proposes a document search for the question.
-2. The application searches the approved documents by keyword and ranks the matches.
-3. The LLM composes the answer from the retrieved passages only. It names the passages that support the answer.
-4. The application shows the answer with one or two citations below it.
+2. The application searches the approved and current documents, and ranks the matching passages (BR-45, BR-47).
+3. The LLM composes the answer from the retrieved passages only. It writes statements, and it names the passages that support each statement.
+4. The application shows the answer with one to four citations below it (BR-17).
+
+The four topics in the table have one source each. US-026 and US-027 give the behavior for the other documents and for a question that needs several documents.
 
 | Topic | Expected content | Source |
 |---|---|---|
@@ -141,18 +143,18 @@ Verification: PROBABILISTIC
 
 - **Given** the LLM proposed a document search for a rule question
 - **When** the application searches the documents
-- **Then** each retrieved passage comes from P1, P2, P3 or M1
-- **And** each retrieved passage matches one or more keywords of the question
+- **Then** each retrieved passage comes from an approved and current document
 - **And** the LLM receives no document text except the retrieved passages
 
 Verification: DETERMINISTIC
 
-### AC-001-08 Show a maximum of two ranked citations
+### AC-001-08 Show a maximum of four ranked citations
 
-- **Given** more than two approved passages match the question
+- **Given** the LLM composed an answer whose statements name passages
 - **When** the application shows the answer
-- **Then** a maximum of two citations is below the answer
-- **And** each citation is one of the two matches with the highest rank
+- **Then** a maximum of four citations is below the answer
+- **And** the citations are in the order of the search
+- **And** each citation belongs to a statement that the answer shows
 
 Verification: DETERMINISTIC
 
@@ -187,7 +189,6 @@ Verification: PROBABILISTIC
 ### AC-001-12 Answer the supported part of a question
 
 - **Given** the approved documents give the collection point and do not say if a member can take a camera home
-- **And** no more than two approved documents match the question
 - **When** Maya asks "Where do I collect the thermal camera, and can I take it home overnight?"
 - **Then** the answer names the front desk and the lab badge
 - **And** the answer says that the rest is not in the lab documents
@@ -195,23 +196,24 @@ Verification: PROBABILISTIC
 
 Verification: PROBABILISTIC
 
-### AC-001-13 Answer two parts of a question that needs three sources
+### AC-001-13 Answer all parts of a question that needs three sources
 
 - **Given** P1, P3 and M1 each answer one part of a question
 - **When** Maya asks "What is the cancellation policy, where do I collect the thermal camera, and which accessories does it support?"
-- **Then** the answer has a maximum of two citations
-- **And** the answer gives only the parts that the cited passages support
-- **And** the answer asks Maya to send the remaining part as a new question
-- **And** the answer does not say that the remaining part is not in the lab documents
+- **Then** the answer gives the cancellation terms of P1
+- **And** the answer names the collection point of P3
+- **And** the answer lists the accessories of M1
+- **And** the answer has a citation of P1, a citation of P3 and a citation of M1
+- **And** the answer does not ask Maya to send a part of the question again
 
 Verification: PROBABILISTIC
 
-### AC-001-14 Give the LLM two passages and tell it that more documents match
+### AC-001-14 Give the LLM only the selected passages
 
-- **Given** passages of P1, P3 and M1 match the keywords of a question
+- **Given** more than eight approved passages match a question
 - **When** the application completes the document search
-- **Then** the LLM receives the text of the two passages with the highest rank only
-- **And** the LLM receives the information that more approved documents match
+- **Then** the LLM receives the text of the eight passages with the highest rank only
+- **And** the LLM receives the ID, the source type, the title, the section, the scope and the effective date of each of these passages
 
 Verification: DETERMINISTIC
 
@@ -224,9 +226,9 @@ Verification: DETERMINISTIC
 
 Verification: DETERMINISTIC
 
-### AC-001-16 Give the fixed sentence when the passages do not answer and more documents match
+### AC-001-16 Give the fixed sentence when passages match but do not answer
 
-- **Given** passages of P1, P3 and M1 match the keywords of a question, and no approved document answers it
+- **Given** passages of P1, P3 and M1 match the question, and none of them answers it
 - **When** Maya asks "Can I cancel the insurance for the thermal camera and its accessories at the front desk?"
 - **Then** the answer is "I couldn’t find that in the lab documents."
 - **And** the answer does not ask Maya to send a new question
@@ -236,7 +238,8 @@ Verification: PROBABILISTIC
 ## Failure and exception scenarios
 
 - No approved passage answers the question: US-003.
-- The LLM is not available, or its response is not valid, in one of the two calls: US-019.
+- The LLM is not available, or its response is not valid, in one of the calls of the turn: US-019. A failure of the check of an answer: US-027.
+- The embedding or the reranking is not available: US-026.
 - The question refers to the last instrument, for example "Where do I collect it?": US-015.
 
 ## Exclusions
@@ -244,6 +247,7 @@ Verification: PROBABILISTIC
 - The passage text below a citation (US-002).
 - Bookings of two hours. An answer from P2 does not change the one-hour offer (BR-18).
 - Answers from member note N1 (US-003).
+- The search in the full library (US-026), the check of each statement (US-027) and the view of how an answer was found (US-028).
 
 ## Open questions
 

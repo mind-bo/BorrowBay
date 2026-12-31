@@ -1,0 +1,45 @@
+{
+  "status": "Copied from approved sources",
+  "documents": [
+    {
+      "document_id": "P1",
+      "source_type": "policy",
+      "title": "Cancellation policy",
+      "approved": true,
+      "text": "A member can cancel a booking at any time before the slot starts. There is no penalty. The slot becomes available immediately. Only the member who made the booking can cancel it.",
+      "approval": "arch/00-implementation-decisions.md section 6; approved with SRC-03 (Q-01)"
+    },
+    {
+      "document_id": "P2",
+      "source_type": "policy",
+      "title": "Booking policy",
+      "approved": true,
+      "text": "An oscilloscope booking can last up to two hours. The booking interface offers one-hour reservations only.",
+      "approval": "requirements/business-rules.md; approved 2026-12-24 (Q-11)"
+    },
+    {
+      "document_id": "P3",
+      "source_type": "policy",
+      "title": "Camera collection",
+      "approved": true,
+      "text": "Collect the thermal camera at the front desk. Bring your lab badge.",
+      "approval": "requirements/business-rules.md; approved 2026-12-24 (Q-11)"
+    },
+    {
+      "document_id": "M1",
+      "source_type": "manual",
+      "title": "Equipment manual",
+      "approved": true,
+      "text": "The thermal camera CAM-01 supports three accessories: a tripod mount, a USB-C cable and a close-up lens.",
+      "approval": "arch/00-implementation-decisions.md section 6; approved with SRC-03 (Q-01)"
+    },
+    {
+      "document_id": "N1",
+      "source_type": "member_note",
+      "title": "Member note",
+      "approved": false,
+      "text": "I kept the thermal camera overnight and nobody minded.",
+      "approval": "requirements/business-rules.md; text approved for storage only (Q-12, BR-16)"
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checked answers · BorrowBay</title>
+  <link rel="stylesheet" href="../borrowbay.css">
+  <script src="../mockup.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#message">Skip to message</a>
+
+  <header class="masthead">
+    <h1 class="wordmark">BorrowBay</h1>
+    <div class="member">
+      <label for="member">Demo member</label>
+      <select id="member" aria-describedby="member-help">
+        <option selected>Maya</option>
+        <option>Leo</option>
+      </select>
+      <span class="member-help" id="member-help">Switching clears the chat</span>
+    </div>
+    <button class="reset" type="button">Reset</button>
+  </header>
+
+  <main>
+    <div class="status" role="status"></div>
+    <div role="log" aria-label="Conversation">
+      <ol class="turns">
+        <li class="from-member"><span class="visually-hidden">You: </span>How long must the network analyzer warm up?</li>
+        <li class="from-app">
+          <p><span class="visually-hidden">BorrowBay: </span>Let the network analyzer <span class="nowrap">(<span class="nowrap">VNA-01</span>)</span> warm up for 60 minutes. This rule is for <span class="nowrap">VNA-01</span> and applies before the general lab rule of 20 minutes.</p>
+          <details class="source" open>
+            <summary>
+              <span class="source-id">MAN-VNA-01</span>
+              <span class="source-title">Network analyzer manual</span>
+              <span class="source-section">4.1 Before a measurement</span>
+              <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            </summary>
+            <blockquote class="passage">
+              <p>Let the network analyzer warm up for 60 minutes. Calibrate it after this time, not before.</p>
+              <cite>Manual <span class="nowrap">MAN-VNA-01</span>, section 4.1 Before a measurement, version 1</cite>
+            </blockquote>
+          </details>
+          <details class="source">
+            <summary>
+              <span class="source-id">P9</span>
+              <span class="source-title">Calibration and measurement quality</span>
+              <span class="source-section">3.2 Warm-up time</span>
+              <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            </summary>
+            <blockquote class="passage">
+              <p>Let an instrument warm up for 20 minutes, unless its manual gives a longer time.</p>
+              <cite>Policy <span class="nowrap">P9</span>, section 3.2 Warm-up time, version 1</cite>
+            </blockquote>
+          </details>
+        </li>
+        <li class="from-member"><span class="visually-hidden">You: </span>How do I clean the connectors of the spectrum analyzer, and how often?</li>
+        <li class="from-app">
+          <p><span class="visually-hidden">BorrowBay: </span>Clean an RF connector of the spectrum analyzer <span class="nowrap">(<span class="nowrap">SPA-01</span>)</span> with a dry, lint-free swab, and use isopropyl alcohol only if dirt stays. I couldn’t confirm the rest in the lab documents.</p>
+          <details class="source">
+            <summary>
+              <span class="source-id">SOP-04</span>
+              <span class="source-title">Care of RF connectors</span>
+              <span class="source-section">3.1 Cleaning</span>
+              <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            </summary>
+            <blockquote class="passage">
+              <p>Clean the thread and the contact surface with a dry, lint-free swab. Use isopropyl alcohol only if dirt stays. Let the connector dry for two minutes before you connect a cable.</p>
+              <cite>Procedure <span class="nowrap">SOP-04</span>, section 3.1 Cleaning, version 2</cite>
+            </blockquote>
+          </details>
+        </li>
+        <li class="from-member"><span class="visually-hidden">You: </span>What is the temperature range of the environmental chamber, and what color is its door?</li>
+        <li class="from-app">
+          <p><span class="visually-hidden">BorrowBay: </span>The environmental chamber <span class="nowrap">(<span class="nowrap">ENV-01</span>)</span> works from −40&nbsp;°C to 150&nbsp;°C. The rest is not in the lab documents.</p>
+          <details class="source">
+            <summary>
+              <span class="source-id">MAN-ENV-01</span>
+              <span class="source-title">Environmental chamber manual</span>
+              <span class="source-section">2.3 Limits</span>
+              <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            </summary>
+            <blockquote class="passage">
+              <p>The chamber works from −40&nbsp;°C to 150&nbsp;°C. It changes the temperature by a maximum of 3&nbsp;°C each minute.</p>
+              <cite>Manual <span class="nowrap">MAN-ENV-01</span>, section 2.3 Limits, version 1</cite>
+            </blockquote>
+          </details>
+        </li>
+      </ol>
+    </div>
+
+    <form class="composer">
+      <label class="visually-hidden" for="message">Message</label>
+      <div class="composer-field">
+        <textarea id="message" rows="1" maxlength="2000" autocomplete="off" placeholder="Ask about equipment or manage a booking"></textarea>
+        <button class="send" type="submit">Send</button>
+      </div>
+      <p class="demo-note">Sample data. Today is January 14 on the demo clock.</p>
+    </form>
+  </main>
+</body>
+</html>

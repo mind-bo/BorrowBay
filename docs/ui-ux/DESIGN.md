@@ -165,7 +165,7 @@ The interface follows a 1970s research institute poster program. Flat color area
 
 The chat pane stays quiet until a booking is about to change, has changed or could not change. Then a flat block states the result. The block fill names the state: yellow for pending, blue for booked, white for a closed record, red for a failure. A pending or booked slot shows a very large hour. The empty start screen uses the same display size for the booking date, without a fill. The design rejects a white assistant card with a blue button.
 
-This document records the built screens 1 to 13 in `docs/ui-ux/` (25 HTML files, `screens/01-reservation-review.html` to `screens/13c-retrying.html`), with `borrowbay.css`. `SCREENS.md` lists the files. The data on the screens is sample data. Rules marked "not yet built" have no evidence on a screen.
+This document records the built screens 1 to 15 in `docs/ui-ux/` (43 HTML files, `screens/01-reservation-review.html` to `screens/15b-answer-evidence-fallback.html`), with `borrowbay.css` and `mockup.js`. `SCREENS.md` lists the files. The data on the screens is sample data. Rules marked "not yet built" have no evidence on a screen.
 
 **Key Characteristics:**
 - Flat color areas separate content.
@@ -185,19 +185,19 @@ The palette is one ultramarine, one poster yellow, one vermilion, near-black ink
 - **Poster Yellow** (#ffd21f): the pending review block fill.
 
 ### Tertiary
-- **Vermilion** (#b8300f): the alert block fill and the text of the button on that block. It reports a conflict at Confirm or a model failure.
+- **Vermilion** (#b8300f): the alert block fill and the text of the button on that block. It reports a conflict at Confirm, a model failure, a storage failure or no answer from the application.
 
 ### Neutral
 - **Ink** (#101014): text, primary button fill, source ID chip, skip link, text selection, dialog border. The dialog scrim is Ink at 60% opacity.
-- **Soft Ink** (#474a5c): placeholder, policy citation line, demo note, table column labels, disabled Send text.
+- **Soft Ink** (#474a5c): placeholder, citation line, rank line and source line in the evidence, demo note, table column labels, disabled Send text.
 - **Slate Line** (#5a5d70): composer border and scrollbar thumb.
 - **Cool Ground** (#f5f6f8): page background, composer backing, table row rules and disabled Send fill.
-- **White Surface** (#ffffff): composer field, expanded passage, member selector, booking table, record block, notice, dialog, text on ultramarine, vermilion and ink.
+- **White Surface** (#ffffff): composer field, expanded passage, open evidence, member selector, booking table, record block, notice, dialog, text on ultramarine, vermilion and ink.
 - **Ultramarine Tint** (#dfe3fb): member message fill and Send hover.
 
 ### Named Rules
 
-**The Fill Names the State Rule.** Yellow is pending. Ultramarine is booked. White is a closed record. Vermilion is a conflict at Confirm or a model failure. Do not use one fill for a different state.
+**The Fill Names the State Rule.** Yellow is pending. Ultramarine is booked. White is a closed record. Vermilion is a conflict at Confirm or a failure of the model, the storage or the connection. Do not use one fill for a different state.
 
 **The Yellow Means Pending Rule.** The review block uses Poster Yellow for a change that the member did not confirm. The built screens use yellow for nothing else.
 
@@ -205,14 +205,14 @@ The palette is one ultramarine, one poster yellow, one vermilion, near-black ink
 
 ## Typography
 
-**Font:** Hanken Grotesk (variable, self-hosted in `docs/ui-ux/fonts/`, fallback system-ui and sans-serif). One family serves every role. Weight and size carry the hierarchy.
+**Font:** Hanken Grotesk (variable, self-hosted in `docs/ui-ux/fonts/`, fallback system-ui and sans-serif). The files are version 3.013 under the SIL Open Font License 1.1, with the license text in `fonts/OFL.txt`. One family serves every role. Weight and size carry the hierarchy.
 
 ### Hierarchy
 - **Display** (800, clamp 2.5rem to 6rem, 1.05, -0.035em): the hour range on the review and booked blocks, and the booking date on the start screen.
 - **Wordmark** (800, 2.25rem, 1.1, -0.02em): "BorrowBay" in the masthead. It is 1.75rem at 36rem width and below.
 - **Headline** (800, 1.375rem, 1.25): block headings, the dialog heading, the start lead line and the start "You can ask" heading. The instrument line and booking ID line on a block use the same size at weight 700.
 - **Body** (400, 1.125rem, 1.45): messages, notes, table cells and the message input. Answers have a measure of 68ch or less.
-- **Label** (700, 1.125rem): member label, source line, Reset, waiting line, table caption, table row header, notice, start equipment list. Buttons and Send use weight 800. A disabled Send and table column labels use weight 400.
+- **Label** (700, 1.125rem): member label, source line (the section on it has weight 400), evidence line, labels and passage IDs in the evidence, Reset, waiting line, table caption, table row header, notice, start equipment list. Buttons and Send use weight 800. A disabled Send and table column labels use weight 400.
 
 ### Named Rules
 
@@ -234,6 +234,8 @@ Large text must not push content outside the window. These rules apply to all sc
 - The member label, selector and help text wrap.
 - The composer field wraps. Send moves to its own row and stays at the right.
 - The input grows with its text to 8 lines, then it scrolls.
+- Reset stays at the right edge when it wraps to its own row.
+- Back and Confirm wrap together.
 - Dialog button labels wrap.
 
 At 40rem width and above, the booking table has fixed column widths, so the list table and the lookup table align.
@@ -251,9 +253,11 @@ At 22rem width and below, a block uses `min(0.5rem, 2.5vw)` inline padding.
 
 At 32rem window height and below, the composer is also static.
 
+The page keeps a scroll padding at the bottom: the measured height of the sticky composer plus 1rem, or 1rem when the composer is static.
+
 ## Elevation & Depth
 
-The system has no shadows and no gradients. Flat fills give the depth order: Cool Ground, then White Surface or Ultramarine Tint, then the saturated blocks. The sticky composer has a solid Cool Ground backing. The Reset dialog sits above a flat scrim with a 2px Ink border.
+The system has no shadows and no gradients. Flat fills give the depth order: Cool Ground, then White Surface or Ultramarine Tint, then the saturated blocks. The sticky composer has a solid Cool Ground backing. The Reset dialog sits above a flat scrim (`::backdrop`) with a 2px Ink border.
 
 ### Named Rules
 
@@ -267,16 +271,16 @@ All corners are square (0px). The stylesheet sets radius 0 on buttons, inputs an
 
 ### Buttons
 Square, heavy, flat.
-- **Secondary (Back, Keep bookings):** transparent fill, 2px Ink border, weight 800, 3rem high or more, 7.5rem wide or more. Hover fills with White Surface.
-- **Primary (Confirm, Reset in the dialog):** Ink fill, white text. Hover changes fill and border to Ultramarine.
+- **Secondary (Back, Keep bookings):** transparent fill, 2px Ink border, weight 800, 3rem high or more, 7.5rem wide or more. Hover fills with White Surface, or with Ultramarine Tint in the white dialog.
+- **Primary (Confirm, Reset and Retry in the dialog):** Ink fill, white text. Hover changes fill and border to Ultramarine.
 - **On the alert block (Retry):** White fill and border, Vermilion text. Hover changes fill and border to Ink with white text.
 - **Active:** all move down 1px.
 - **Order:** the safe choice comes first, then the action, at the lower right. Back comes before Confirm. Keep bookings comes before Reset.
 - **Reset (masthead):** transparent with a 2px white border, 2.75rem high or more. Hover inverts to white with Ultramarine text.
-- **Disabled:** not yet built for these buttons. Send has a disabled state (see Composer).
+- **Disabled:** these buttons have no disabled state. Confirm and Back stay active after the first press. Send has a disabled state (see Composer).
 
 ### Focus
-The focus ring is 3px solid with a 3px offset. It is Ultramarine on light areas. It is white in the masthead and on the booked and alert blocks. It is Ink on the review block, the record block and the dialog. The composer field uses a 2px offset and an Ultramarine border. A block heading can receive focus from a script (`tabindex="-1"`).
+The focus ring is 3px solid with a 3px offset. It is Ultramarine on light areas. It is white in the masthead and on the booked and alert blocks. It is Ink on the review block, the record block and the dialog. The composer field uses a 2px offset and an Ultramarine border. A block heading can receive focus from a script (`tabindex="-1"`). The sticky composer never hides the focus.
 
 ### Masthead
 A solid Ultramarine band. It holds the wordmark at the left, then the member label, selector and help text, then Reset.
@@ -285,44 +289,63 @@ A solid Ultramarine band. It holds the wordmark at the left, then the member lab
 White fill, 2px white border, weight 700, 2.75rem high or more. The help text "Switching clears the chat" is visible beside it.
 
 ### Messages
-A member message is a Tint block. An answer is plain text on the ground with no container. Each turn has a hidden speaker name for screen readers.
+A member message is a Tint block. An answer is plain text on the ground with no container. A member message keeps its line breaks. Each turn has a hidden speaker name for screen readers.
 
 ### Citation
-A disclosure line shows an Ink chip with the source ID, the source title and a chevron. Hover underlines the title. When open, the chevron turns 180 degrees and a white passage block shows the quoted text and its citation.
+A disclosure line (`details` and `summary`) shows an Ink chip with the document ID, the title, the section and a chevron. The section has weight 400. A short document has no section. Hover underlines the title. When open, the chevron turns 180 degrees and a white passage block shows the quoted text and its citation: type, document ID, section and version, for example "Manual MAN-CAM-01, section 3.2 Warm-up, version 2".
 
-Two source lines on one answer stack with a 0.25rem gap. After an open source, the next source line has a 0.75rem gap. Each source opens independently.
+An answer has four source lines or fewer. They stack with a 0.25rem gap. On a narrow window, the chip, the title and the section wrap to rows with the same gap. After an open source, the next source line has a 0.75rem gap. Each source opens independently.
+
+A table in an open source looks like the booking table: column labels in Soft Ink at weight 400 and rows with a 2px Cool Ground rule. It stays a table on a narrow window and scrolls inside the white block. A list keeps its numbers. A warning stands in its own paragraph, with "Warning:" at weight 700; it has no fill, because yellow and vermilion belong to reviews and errors.
+
+### Evidence
+A disclosure line below the source lines of a rule answer, closed at first: "How this answer was found" and a chevron. It has the look and the behavior of a source line, without a chip. The fixed sentence has it too. No other reply has it.
+
+When open, one white area shows these parts, in this order. A label at weight 700 starts each part. A fallback note at weight 700 has no label.
+1. A note for each fallback, only if there was one.
+2. The search texts, in quotation marks.
+3. The passages found, as a numbered list of 12 or fewer. Each item has the passage ID at weight 700, title and section. A Soft Ink line says "Sent" or "Not sent", then the place by words, the place by meaning and the score. With several searches, a place is the best one over all of them. A sentence above the list then says so. The line says "not found" for a passage that one of the searches did not return. It leaves out a value if that step did not run.
+4. Each shown statement with its passage IDs in Soft Ink.
+5. The result of the check, with the number of removed statements. Their text is never shown.
+6. The time of each step.
+
+### Instrument List
+The 12 instruments, one name and ID on each line, with no bullet, chip or fill. The list uses as many columns as fit: two in a wide window, one at 320 px. On the start screen it has weight 700. In an answer it has weight 400 and follows the question or the sentence with a 0.375rem gap. An answer uses it when the instrument is missing or unknown.
 
 ### Start Screen
 Plain text on the ground, shown when the conversation is empty. Order:
-1. A notice, only after a member switch or a Reset.
+1. A notice, only after a member switch, a Reset or the end of a chat.
 2. The booking date at display size.
 3. A lead line at headline size.
-4. The equipment list: one instrument name and ID on each line, weight 700, with no bullet, chip or fill. The Ink chip stays a source ID.
+4. The instrument list at weight 700. The Ink chip stays a source ID.
 5. The slot rule and the Confirm statement in body text.
 6. A "You can ask" heading and three quoted example questions as plain text. They are not controls.
 
 ### Notice
-A white band with body text at weight 700 and `role="status"`. It states what was cleared or restored.
+A white band with body text at weight 700. It states what was cleared or restored, or why the chat ended. It sits in one status region (`role="status"`) that is always on the page and is empty without a notice.
 
 ### Waiting Indicator
 Three square Ultramarine marks (0.625rem, 0.25rem gap) and a line at weight 700, in the answer position. The line is "Working on your request", or "Trying again" after Retry. The marks pulse to 20% opacity for four cycles of 1.1s, with a 0.2s offset between marks. The motion ends within 5s. Under reduced motion, the marks are static. The marks are hidden from screen readers.
 
 ### Availability Answer
-A plain answer with a bold state lead, then the instrument name and ID, the date, the time range and the time zone in plain text. The three leads are "Free.", "Occupied." and "Occupied by your booking B102." (the ID is the member's own booking). An occupied slot shows no data about another member. When a detail is missing, the answer asks for it in plain text with no bold lead.
+A plain answer with a bold state lead, then the instrument name and ID, the date, the time range and the time zone in plain text. The three leads are "Free.", "Occupied." and "Occupied by your booking B102." (the ID is the member's own booking). An occupied slot shows no data about another member. When a detail is missing, the answer asks for it in plain text with no bold lead. One question covers a missing instrument and time. The instrument list follows a question about the instrument. A slot outside the rules gets the slot rule in plain text.
 
 ### Refusal Answer
-A plain answer with no block. It states the reason. "Not booked." leads a request outside the booking rules. "Occupied." leads a request for a taken slot, and the answer says that no review opened. "Already cancelled." leads a cancel request for an inactive booking.
+A plain answer with no block. It states the reason. "Not booked." leads a request outside the booking rules. "Occupied." leads a request for a taken slot, and the answer says that no review opened. "Already cancelled." leads a cancel request for an inactive booking. "Nothing was done." leads a message with two or more requests. Two broken slot rules give one "Not booked." and the two reasons. An unknown instrument and a message that fits no operation get a plain answer with no bold lead. For an unknown instrument, the instrument list follows.
+
+### Rule Answer
+Plain text with its source lines and, after them, the evidence line. If a rule for one instrument applies before a general rule, the answer says so and cites both. If the documents answer only a part, the last sentence is "The rest is not in the lab documents." If the check removed a statement, the last sentence is "I couldn’t confirm the rest in the lab documents." These sentences have the style of the answer. They are not errors, so they have no fill.
 
 ### Not-found Answer
-A plain answer with no source line: "I couldn’t find that in the lab documents." For a booking lookup: "You have no booking with ID B201."
+A plain answer with no source line: "I couldn’t find that in the lab documents." For a booking lookup: "You have no booking with ID B201." For an own cancelled booking: "You have no active booking with ID B101." For an empty list: "You have no active bookings."
 
 ### Blocks (signature)
 A flat area with no border, in the answer position. One structure, four fills. Each heading has a hidden "BorrowBay:" prefix.
 
 - **Review (Poster Yellow, pending):** a heading that names the action (reservation or cancellation), the member and the day. The hour range at display size. The instrument name, ID and time zone. A booking ID line for a cancellation. A note that states "Not booked yet." or "Not cancelled yet.", then Back and Confirm.
 - **Booked (Ultramarine):** heading "Booked for" the member and the day, the hour range at display size, the instrument line and the booking ID. No buttons. A second Confirm adds "Already booked." and one sentence below the ID.
-- **Record (White Surface):** a heading ("Review closed" or "Booking B103 cancelled") and body text. No display time and no buttons. A review closed by Back or by a new request is a record.
-- **Alert (Vermilion):** a heading and body text that states that nothing changed. A conflict at Confirm has no button. A model failure has Retry.
+- **Record (White Surface):** a heading ("Review closed" or "Booking B103 cancelled") and body text. No display time and no buttons. A review closed by Back or by a new message is a record. If the message closed a cancellation, the text is "You sent a new message. Booking B101 is still active." A later Confirm or Back on the closed review adds one sentence below.
+- **Alert (Vermilion):** a heading and body text that states that nothing changed. If the application did not answer, the text says how to check. A conflict at Confirm has no button. A model failure and a read failure have Retry. After a Confirm that was not saved or not answered, the yellow review stays above the alert, and the alert has Retry. No answer to a message has no Retry.
 
 A review does not expire. Thus there is no time-expired variant.
 
@@ -330,10 +353,10 @@ A review does not expire. Thus there is no time-expired variant.
 A full-width table for the booking list and for a lookup by ID. The caption names the content and the time zone at weight 700. The header and body are White Surface. Column labels are Soft Ink at weight 400. Rows have a 2px Cool Ground rule. Columns are Booking, Instrument, Date, Start, End and Status. The stacked layout keeps the table roles.
 
 ### Reset Dialog
-A white box, 32rem wide or less, with a 2px Ink border, over the scrim. It holds a headline, one sentence that states the effect, then Keep bookings (focus on open) and Reset. Buttons share the width and their labels wrap. The page behind is inert. The mockup uses a static open dialog. The application must open it with `showModal()`.
+A white box, 32rem wide or less, with a 2px Ink border, over the scrim. It holds a headline, one sentence that states the effect, then Keep bookings (focus on open) and Reset. Buttons share the width and their labels wrap. A script opens it with `showModal()`, so the page behind is inert. Escape does the same as Keep bookings. If the Reset is not saved or not answered, the dialog stays open. A Vermilion area above the buttons (`role="alert"`) gives the error, and Reset becomes Retry.
 
 ### Composer
-A white field with a 2px Slate Line border. It holds the text area and a borderless Send button in Ultramarine, 3rem high or more. The text area grows to 8 lines, then it scrolls. Send wraps below it when the field is too narrow for both. Send hover uses the Tint. While the member waits for a reply, Send is disabled (`aria-disabled`): Soft Ink text at weight 400 on Cool Ground, with a default cursor and no hover fill. A demo note in Soft Ink sits below. A skip link to the message input appears on focus.
+A white field with a 2px Slate Line border. It holds the text area and a borderless Send button in Ultramarine, 3rem high or more. The text area grows to 8 lines, then it scrolls. Enter sends and Shift+Enter adds a line. Send wraps below the text area when the field is too narrow for both. Send hover uses the Tint. While the member waits for a reply, Send is disabled (`aria-disabled`): Soft Ink text at weight 400 on Cool Ground, with a default cursor and no hover fill. A demo note in Soft Ink sits below. A skip link to the message input appears on focus.
 
 ## Do's and Don'ts
 
@@ -342,9 +365,10 @@ A white field with a 2px Slate Line border. It holds the text area and a borderl
 - **Do** keep corners at 0px.
 - **Do** keep control heights at 2.75rem or more, and block, dialog and Send buttons at 3rem or more. The source disclosure line is 2rem or more.
 - **Do** show the source beside the answer that uses it.
+- **Do** keep the evidence closed until the member opens it.
 - **Do** name the member and the day in the review and booked headings.
 - **Do** pair each instrument name with its ID.
-- **Do** state that nothing changed on an alert block.
+- **Do** state that nothing changed on an alert block, if that is known.
 - **Do** remove the buttons from a review that is closed or saved.
 
 ### Don't:
@@ -355,3 +379,4 @@ A white field with a 2px Slate Line border. It holds the text area and a borderl
 - **Don't** use a block for a refusal before a review opens.
 - **Don't** add a fourth text size below the wordmark.
 - **Don't** add a calendar or a slot picker.
+- **Don't** show the text of a removed statement, or a passage of an unapproved or old document.

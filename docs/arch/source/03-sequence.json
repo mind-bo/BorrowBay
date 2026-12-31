@@ -26,15 +26,24 @@
       "id": "llm",
       "type": "cloud",
       "label": "Hosted LLM",
-      "sublabel": "proposes, composes",
+      "sublabel": "propose to verify",
       "icon": "ai"
     },
     {
       "id": "search",
       "type": "backend",
       "label": "Document search",
-      "sublabel": "approved sources only",
-      "icon": "search"
+      "sublabel": "library index",
+      "icon": "search",
+      "detail": "Holds only approved and current documents. It joins the full-text list and the vector list."
+    },
+    {
+      "id": "models",
+      "type": "cloud",
+      "label": "Search models",
+      "sublabel": "embedding, reranking",
+      "icon": "ai",
+      "detail": "Two hosted models. If one is not available, the search continues without it."
     },
     {
       "id": "sched",
@@ -46,32 +55,32 @@
   "segments": [
     {
       "from": 154,
-      "to": 404,
+      "to": 644,
       "label": "1. Pickup rule"
     },
     {
-      "from": 426,
-      "to": 616,
+      "from": 666,
+      "to": 856,
       "label": "2. Availability"
     },
     {
-      "from": 638,
-      "to": 986,
+      "from": 878,
+      "to": 1226,
       "label": "3. Reserve"
     },
     {
-      "from": 1008,
-      "to": 1198,
+      "from": 1248,
+      "to": 1438,
       "label": "4. View bookings"
     },
     {
-      "from": 1220,
-      "to": 1536,
+      "from": 1460,
+      "to": 1776,
       "label": "5. Cancel only the 10:00 slot"
     },
     {
-      "from": 1558,
-      "to": 1748,
+      "from": 1798,
+      "to": 1988,
       "label": "6. Check again"
     }
   ],
@@ -88,7 +97,8 @@
       "from": "app",
       "to": "llm",
       "y": 210,
-      "label": "Prompt and turn"
+      "label": "Prompt and turn",
+      "detail": "The model receives no member ID or name from the application, no booking list and no earlier message."
     },
     {
       "id": "m3",
@@ -96,66 +106,135 @@
       "to": "app",
       "y": 240,
       "label": "SEARCH_DOCUMENTS",
-      "variant": "return"
+      "variant": "return",
+      "detail": "The proposal also names CAM-01. This sets the last instrument, so the next question can leave it out."
+    },
+    {
+      "id": "m3a",
+      "from": "app",
+      "to": "llm",
+      "y": 270,
+      "label": "Plan the searches",
+      "detail": "The model gets the question and the names and IDs of the instruments."
+    },
+    {
+      "id": "m3b",
+      "from": "llm",
+      "to": "app",
+      "y": 300,
+      "label": "One search text",
+      "variant": "return",
+      "detail": "One to three texts, one for each part of the question. If this call fails, the app searches with the message of the member."
     },
     {
       "id": "m4",
       "from": "app",
       "to": "search",
-      "y": 270,
-      "label": "Keyword search"
+      "y": 330,
+      "label": "Search text, question",
+      "detail": "The search runs in the full-text index and in the vectors, and joins the two ranked lists."
+    },
+    {
+      "id": "m4a",
+      "from": "search",
+      "to": "models",
+      "y": 360,
+      "label": "Embed the text"
+    },
+    {
+      "id": "m4b",
+      "from": "models",
+      "to": "search",
+      "y": 390,
+      "label": "Vector",
+      "variant": "return"
+    },
+    {
+      "id": "m4c",
+      "from": "search",
+      "to": "models",
+      "y": 420,
+      "label": "Rerank 30 passages",
+      "detail": "The 30 best passages of the joined full-text and vector lists, with the question."
+    },
+    {
+      "id": "m4d",
+      "from": "models",
+      "to": "search",
+      "y": 450,
+      "label": "New order",
+      "variant": "return"
     },
     {
       "id": "m5",
       "from": "search",
       "to": "app",
-      "y": 300,
-      "label": "P3 passage",
-      "variant": "return"
+      "y": 480,
+      "label": "Eight passages, P3 first",
+      "variant": "return",
+      "detail": "At most eight passages go to the model."
     },
     {
       "id": "m5a",
       "from": "app",
       "to": "llm",
-      "y": 330,
-      "label": "Question, passage",
-      "detail": "The model composes the answer only from the approved passages."
+      "y": 510,
+      "label": "Question, passages",
+      "detail": "The model writes the answer only from these passages."
     },
     {
       "id": "m5b",
       "from": "llm",
       "to": "app",
-      "y": 360,
-      "label": "Answer text",
-      "variant": "return"
+      "y": 540,
+      "label": "Statement [P3]",
+      "variant": "return",
+      "detail": "A structured result: status, and statements with the IDs of the passages that support them. The app shows only these sources, at most four."
+    },
+    {
+      "id": "m5c",
+      "from": "app",
+      "to": "llm",
+      "y": 570,
+      "label": "Check statement",
+      "detail": "The model gets each statement with the passages that it names: ID, type, title, section, scope, effective date and text. It does not get the question."
+    },
+    {
+      "id": "m5d",
+      "from": "llm",
+      "to": "app",
+      "y": 600,
+      "label": "Supported",
+      "variant": "return",
+      "detail": "The app removes a statement that is not supported, with its citation. If this call fails, the app shows an error with a retry and never the unchecked answer."
     },
     {
       "id": "m6",
       "from": "app",
       "to": "maya",
-      "y": 390,
-      "label": "Front desk, badge [P3]",
+      "y": 630,
+      "label": "Front desk [P3]",
       "variant": "return"
     },
     {
       "id": "m7",
       "from": "maya",
       "to": "app",
-      "y": 452,
+      "y": 692,
       "label": "Free tomorrow at 10?"
     },
     {
       "id": "m8",
       "from": "app",
       "to": "llm",
-      "y": 482,
+      "y": 722,
       "label": "Prompt and turn"
     },
     {
       "id": "m9",
       "from": "llm",
       "to": "app",
-      "y": 512,
+      "y": 752,
       "label": "CHECK_AVAILABILITY",
       "variant": "return"
     },
@@ -163,14 +242,14 @@
       "id": "m10",
       "from": "app",
       "to": "sched",
-      "y": 542,
+      "y": 782,
       "label": "Check CAM-01 at 10:00"
     },
     {
       "id": "m11",
       "from": "sched",
       "to": "app",
-      "y": 572,
+      "y": 812,
       "label": "Free",
       "variant": "return"
     },
@@ -178,7 +257,7 @@
       "id": "m12",
       "from": "app",
       "to": "maya",
-      "y": 602,
+      "y": 842,
       "label": "Free, 10:00 to 11:00",
       "variant": "return"
     },
@@ -186,21 +265,21 @@
       "id": "m13",
       "from": "maya",
       "to": "app",
-      "y": 664,
+      "y": 904,
       "label": "Reserve it for one hour"
     },
     {
       "id": "m14",
       "from": "app",
       "to": "llm",
-      "y": 694,
+      "y": 934,
       "label": "Prompt and turn"
     },
     {
       "id": "m15",
       "from": "llm",
       "to": "app",
-      "y": 724,
+      "y": 964,
       "label": "RESERVE",
       "variant": "return"
     },
@@ -208,14 +287,14 @@
       "id": "m16",
       "from": "app",
       "to": "sched",
-      "y": 754,
-      "label": "Check slot rules and schedule"
+      "y": 994,
+      "label": "Check CAM-01 at 10:00"
     },
     {
       "id": "m17",
       "from": "sched",
       "to": "app",
-      "y": 784,
+      "y": 1024,
       "label": "Free",
       "variant": "return"
     },
@@ -223,7 +302,7 @@
       "id": "m18",
       "from": "app",
       "to": "maya",
-      "y": 814,
+      "y": 1054,
       "label": "Review R1, not held",
       "variant": "return",
       "detail": "R1 stands for the unique ID of this pending action."
@@ -232,7 +311,7 @@
       "id": "m19",
       "from": "maya",
       "to": "app",
-      "y": 850,
+      "y": 1090,
       "label": "Confirm R1",
       "variant": "emphasis",
       "detail": "The app handles Confirm directly. It does not call the model."
@@ -241,17 +320,17 @@
       "id": "m20",
       "from": "app",
       "to": "sched",
-      "y": 880,
+      "y": 1120,
       "label": "Recheck and save in one transaction",
       "variant": "emphasis",
       "note": "Slot taken: nothing is saved",
-      "detail": "If another member took the slot, the app explains the conflict and leaves the schedule unchanged."
+      "detail": "If another member took the slot, the app explains the conflict and leaves the schedule unchanged. If the database cannot save, nothing changes and the review stays open with a retry."
     },
     {
       "id": "m21",
       "from": "sched",
       "to": "app",
-      "y": 942,
+      "y": 1182,
       "label": "Active booking and new ID",
       "variant": "return"
     },
@@ -259,29 +338,29 @@
       "id": "m22",
       "from": "app",
       "to": "maya",
-      "y": 972,
-      "label": "Confirmed with new ID",
+      "y": 1212,
+      "label": "Confirmed, new ID",
       "variant": "return"
     },
     {
       "id": "m23",
       "from": "maya",
       "to": "app",
-      "y": 1034,
+      "y": 1274,
       "label": "What have I booked?"
     },
     {
       "id": "m24",
       "from": "app",
       "to": "llm",
-      "y": 1064,
+      "y": 1304,
       "label": "Prompt and turn"
     },
     {
       "id": "m25",
       "from": "llm",
       "to": "app",
-      "y": 1094,
+      "y": 1334,
       "label": "LIST_BOOKINGS",
       "variant": "return"
     },
@@ -289,14 +368,14 @@
       "id": "m26",
       "from": "app",
       "to": "sched",
-      "y": 1124,
+      "y": 1364,
       "label": "Read active bookings for Maya"
     },
     {
       "id": "m27",
       "from": "sched",
       "to": "app",
-      "y": 1154,
+      "y": 1394,
       "label": "B101, B102 and the new ID",
       "variant": "return"
     },
@@ -304,7 +383,7 @@
       "id": "m28",
       "from": "app",
       "to": "maya",
-      "y": 1184,
+      "y": 1424,
       "label": "List of 3 bookings",
       "variant": "return"
     },
@@ -312,21 +391,21 @@
       "id": "m29",
       "from": "maya",
       "to": "app",
-      "y": 1246,
+      "y": 1486,
       "label": "Cancel my 10 am slot"
     },
     {
       "id": "m30",
       "from": "app",
       "to": "llm",
-      "y": 1276,
+      "y": 1516,
       "label": "Prompt and turn"
     },
     {
       "id": "m31",
       "from": "llm",
       "to": "app",
-      "y": 1306,
+      "y": 1546,
       "label": "CANCEL",
       "variant": "return"
     },
@@ -334,14 +413,14 @@
       "id": "m32",
       "from": "app",
       "to": "sched",
-      "y": 1336,
+      "y": 1576,
       "label": "Match her active booking"
     },
     {
       "id": "m33",
       "from": "sched",
       "to": "app",
-      "y": 1366,
+      "y": 1606,
       "label": "One match: the new ID",
       "variant": "return"
     },
@@ -349,15 +428,15 @@
       "id": "m34",
       "from": "app",
       "to": "maya",
-      "y": 1396,
-      "label": "Review R2, booking ID",
+      "y": 1636,
+      "label": "Review R2, its ID",
       "variant": "return"
     },
     {
       "id": "m35",
       "from": "maya",
       "to": "app",
-      "y": 1432,
+      "y": 1672,
       "label": "Confirm R2",
       "variant": "emphasis"
     },
@@ -365,7 +444,7 @@
       "id": "m36",
       "from": "app",
       "to": "sched",
-      "y": 1462,
+      "y": 1702,
       "label": "Recheck and cancel only that ID",
       "variant": "emphasis"
     },
@@ -373,7 +452,7 @@
       "id": "m37",
       "from": "sched",
       "to": "app",
-      "y": 1492,
+      "y": 1732,
       "label": "Cancelled, B102 still active",
       "variant": "return"
     },
@@ -381,7 +460,7 @@
       "id": "m38",
       "from": "app",
       "to": "maya",
-      "y": 1522,
+      "y": 1762,
       "label": "10:00 slot cancelled",
       "variant": "return"
     },
@@ -389,21 +468,21 @@
       "id": "m39",
       "from": "maya",
       "to": "app",
-      "y": 1584,
+      "y": 1824,
       "label": "Is it free now?"
     },
     {
       "id": "m40",
       "from": "app",
       "to": "llm",
-      "y": 1614,
+      "y": 1854,
       "label": "Prompt and turn"
     },
     {
       "id": "m41",
       "from": "llm",
       "to": "app",
-      "y": 1644,
+      "y": 1884,
       "label": "CHECK_AVAILABILITY",
       "variant": "return"
     },
@@ -411,14 +490,14 @@
       "id": "m42",
       "from": "app",
       "to": "sched",
-      "y": 1674,
+      "y": 1914,
       "label": "Check CAM-01 at 10:00"
     },
     {
       "id": "m43",
       "from": "sched",
       "to": "app",
-      "y": 1704,
+      "y": 1944,
       "label": "Free",
       "variant": "return"
     },
@@ -426,7 +505,7 @@
       "id": "m44",
       "from": "app",
       "to": "maya",
-      "y": 1734,
+      "y": 1974,
       "label": "Yes, 10:00 is free",
       "variant": "return"
     }
@@ -435,7 +514,7 @@
     {
       "participant": "app",
       "from": 180,
-      "to": 390
+      "to": 630
     },
     {
       "participant": "llm",
@@ -443,99 +522,114 @@
       "to": 240
     },
     {
-      "participant": "search",
+      "participant": "llm",
       "from": 270,
       "to": 300
     },
     {
-      "participant": "llm",
+      "participant": "search",
       "from": 330,
-      "to": 360
+      "to": 480
     },
     {
-      "participant": "app",
-      "from": 452,
-      "to": 602
+      "participant": "models",
+      "from": 360,
+      "to": 390
     },
     {
-      "participant": "llm",
-      "from": 482,
-      "to": 512
-    },
-    {
-      "participant": "sched",
-      "from": 542,
-      "to": 572
-    },
-    {
-      "participant": "app",
-      "from": 664,
-      "to": 972
+      "participant": "models",
+      "from": 420,
+      "to": 450
     },
     {
       "participant": "llm",
-      "from": 694,
-      "to": 724
-    },
-    {
-      "participant": "sched",
-      "from": 754,
-      "to": 784
-    },
-    {
-      "participant": "sched",
-      "from": 880,
-      "to": 942
-    },
-    {
-      "participant": "app",
-      "from": 1034,
-      "to": 1184
+      "from": 510,
+      "to": 540
     },
     {
       "participant": "llm",
-      "from": 1064,
-      "to": 1094
-    },
-    {
-      "participant": "sched",
-      "from": 1124,
-      "to": 1154
-    },
-    {
-      "participant": "app",
-      "from": 1246,
-      "to": 1522
+      "from": 570,
+      "to": 600
     },
     {
       "participant": "llm",
-      "from": 1276,
-      "to": 1306
+      "from": 722,
+      "to": 752
     },
     {
       "participant": "sched",
-      "from": 1336,
-      "to": 1366
-    },
-    {
-      "participant": "sched",
-      "from": 1462,
-      "to": 1492
+      "from": 782,
+      "to": 812
     },
     {
       "participant": "app",
-      "from": 1584,
-      "to": 1734
+      "from": 904,
+      "to": 1212
     },
     {
       "participant": "llm",
-      "from": 1614,
-      "to": 1644
+      "from": 934,
+      "to": 964
     },
     {
       "participant": "sched",
-      "from": 1674,
-      "to": 1704
+      "from": 994,
+      "to": 1024
+    },
+    {
+      "participant": "sched",
+      "from": 1120,
+      "to": 1182
+    },
+    {
+      "participant": "app",
+      "from": 1274,
+      "to": 1424
+    },
+    {
+      "participant": "llm",
+      "from": 1304,
+      "to": 1334
+    },
+    {
+      "participant": "sched",
+      "from": 1364,
+      "to": 1394
+    },
+    {
+      "participant": "app",
+      "from": 1486,
+      "to": 1762
+    },
+    {
+      "participant": "llm",
+      "from": 1516,
+      "to": 1546
+    },
+    {
+      "participant": "sched",
+      "from": 1576,
+      "to": 1606
+    },
+    {
+      "participant": "sched",
+      "from": 1702,
+      "to": 1732
+    },
+    {
+      "participant": "app",
+      "from": 1824,
+      "to": 1974
+    },
+    {
+      "participant": "llm",
+      "from": 1854,
+      "to": 1884
+    },
+    {
+      "participant": "sched",
+      "from": 1914,
+      "to": 1944
     }
   ],
   "cards": [
@@ -545,14 +639,15 @@
       "items": [
         "R1 and R2 are the IDs of the two review cards. Confirm always names one of them.",
         "Confirm and Back go to the app directly. They never call the model.",
-        "A rule question calls the model twice: to propose the search, then to compose the answer."
+        "A rule question calls the LLM at most four times: to propose the search, to plan it, to write the answer and to check it."
       ]
     },
     {
       "dot": "slate",
       "title": "Left out",
       "items": [
-        "Request log writes are in the architecture and data flow views."
+        "Request log writes are in the architecture and data flow views.",
+        "The library index is built before the first question. Its vectors are a product file."
       ]
     }
   ]

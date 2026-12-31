@@ -30,20 +30,69 @@
       "tag": "evidence",
       "row": 0,
       "col": 0,
-      "detail": "P1, P2, P3 and M1 are approved. Member note N1 is excluded.",
+      "detail": "42 documents. Only approved and current documents are indexed. Old versions and notes of members, such as N1, are excluded.",
       "attributes": [
         {
           "name": "Document ID",
           "key": "pk"
         },
         {
+          "name": "Title"
+        },
+        {
           "name": "Type"
+        },
+        {
+          "name": "Version"
+        },
+        {
+          "name": "Status"
+        },
+        {
+          "name": "Approval status"
+        },
+        {
+          "name": "Effective date"
+        },
+        {
+          "name": "Scope"
+        },
+        {
+          "name": "Replaces"
+        },
+        {
+          "name": "Text"
+        }
+      ]
+    },
+    {
+      "id": "passage",
+      "label": "Passage",
+      "tag": "evidence",
+      "row": 0,
+      "col": 1,
+      "detail": "The unit of search and citation, in the library index and not in the schedule database. A short document is one passage with the ID of the document. A long document is split at its headings.",
+      "attributes": [
+        {
+          "name": "Passage ID",
+          "key": "pk"
+        },
+        {
+          "name": "Document ID",
+          "key": "fk",
+          "references": "document.Document ID"
+        },
+        {
+          "name": "Section"
         },
         {
           "name": "Text"
         },
         {
-          "name": "Approval status"
+          "name": "Indexed text"
+        },
+        {
+          "name": "Vector"
         }
       ]
     },
@@ -52,8 +101,8 @@
       "label": "Request log",
       "tag": "evidence",
       "row": 0,
-      "col": 1,
-      "detail": "One entry per turn.",
+      "col": 2,
+      "detail": "One entry per turn, in a JSON Lines file. It is not a table in the schedule database.",
       "attributes": [
         {
           "name": "Request ID",
@@ -149,8 +198,18 @@
       "tag": "temporary",
       "row": 2,
       "col": 0,
-      "detail": "A member switch clears the last instrument, date, slot and pending action.",
+      "detail": "One page load is one session, in memory only. A member switch or Reset clears the context, the pending action, the unfinished request, the last confirmed action and the retry snapshot, and raises the epoch.",
       "attributes": [
+        {
+          "name": "Session ID",
+          "key": "pk"
+        },
+        {
+          "name": "Epoch"
+        },
+        {
+          "name": "Active turn ID"
+        },
         {
           "name": "Selected member"
         },
@@ -161,10 +220,19 @@
           "name": "Date"
         },
         {
-          "name": "Slot"
+          "name": "Start time"
         },
         {
           "name": "Pending action ID"
+        },
+        {
+          "name": "Unfinished request"
+        },
+        {
+          "name": "Last confirmed action"
+        },
+        {
+          "name": "Retry snapshot"
         }
       ]
     },
@@ -218,9 +286,21 @@
       "toCardinality": "one"
     },
     {
+      "id": "splits",
+      "from": "document",
+      "to": "passage",
+      "label": "split into",
+      "fromCardinality": "one",
+      "toCardinality": "many",
+      "toOptional": true,
+      "identifying": false,
+      "variant": "dashed",
+      "detail": "Only an approved and current document has passages."
+    },
+    {
       "id": "cites",
       "from": "log",
-      "to": "document",
+      "to": "passage",
       "label": "cites",
       "fromCardinality": "many",
       "fromOptional": true,
@@ -228,7 +308,7 @@
       "toOptional": true,
       "identifying": false,
       "variant": "dashed",
-      "detail": "Logical reference through Source IDs."
+      "detail": "Logical reference through Source IDs. They are passage IDs."
     },
     {
       "id": "affects",
@@ -241,7 +321,9 @@
       "toOptional": true,
       "identifying": false,
       "variant": "dashed",
-      "detail": "Logical reference through Affected record IDs."
+      "detail": "Logical reference through Affected record IDs.",
+      "fromSide": "bottom",
+      "toSide": "top"
     },
     {
       "id": "selects",
@@ -288,7 +370,9 @@
       "toCardinality": "one",
       "toOptional": true,
       "identifying": false,
-      "variant": "dashed"
+      "variant": "dashed",
+      "fromSide": "right",
+      "toSide": "bottom"
     }
   ],
   "cards": [
@@ -296,7 +380,7 @@
       "dot": "cyan",
       "title": "Solid and dashed links",
       "items": [
-        "Solid links connect the three core entities from the domain model. Dashed links are logical references.",
+        "Solid links connect the three core entities from the domain model. Dashed links are logical references, or links in a different file.",
         "The cardinality of the dashed links is inferred from the text.",
         "The implementation decisions file gives the SQL types and constraints."
       ]

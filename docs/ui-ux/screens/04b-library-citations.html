@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sources from the library · BorrowBay</title>
+  <link rel="stylesheet" href="../borrowbay.css">
+  <script src="../mockup.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#message">Skip to message</a>
+
+  <header class="masthead">
+    <h1 class="wordmark">BorrowBay</h1>
+    <div class="member">
+      <label for="member">Demo member</label>
+      <select id="member" aria-describedby="member-help">
+        <option selected>Maya</option>
+        <option>Leo</option>
+      </select>
+      <span class="member-help" id="member-help">Switching clears the chat</span>
+    </div>
+    <button class="reset" type="button">Reset</button>
+  </header>
+
+  <main>
+    <div class="status" role="status"></div>
+    <div role="log" aria-label="Conversation">
+      <ol class="turns">
+        <li class="from-member"><span class="visually-hidden">You: </span>How do I prepare the thermal camera for a measurement on an open circuit, and where do I collect it?</li>
+        <li class="from-app">
+          <p><span class="visually-hidden">BorrowBay: </span>Collect the thermal camera <span class="nowrap">(<span class="nowrap">CAM-01</span>)</span> at the front desk and bring your lab badge. Let it run for 15 minutes before you record a temperature. Put matt tape on bare metal and measure the tape, because bare metal gives a wrong temperature. Keep your hands and each tool 30&nbsp;cm or more from an open part that carries more than 50&nbsp;V.</p>
+          <details class="source">
+            <summary>
+              <span class="source-id">P3</span>
+              <span class="source-title">Camera collection policy</span>
+              <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            </summary>
+            <blockquote class="passage">
+              <p>Collect the thermal camera at the front desk. Bring your lab badge.</p>
+              <cite>Policy <span class="nowrap">P3</span>, version 1</cite>
+            </blockquote>
+          </details>
+          <details class="source" open>
+            <summary>
+              <span class="source-id">MAN-CAM-01</span>
+              <span class="source-title">Thermal camera manual</span>
+              <span class="source-section">3.2 Warm-up</span>
+              <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            </summary>
+            <blockquote class="passage">
+              <p>Let the camera run for 15 minutes before you record a temperature. During this time, the reading can drift by up to 2&nbsp;°C.</p>
+              <cite>Manual <span class="nowrap">MAN-CAM-01</span>, section 3.2 Warm-up, version 2</cite>
+            </blockquote>
+          </details>
+          <details class="source">
+            <summary>
+              <span class="source-id">SOP-07</span>
+              <span class="source-title">Thermal measurements</span>
+              <span class="source-section">2.1 Shiny surfaces</span>
+              <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            </summary>
+            <blockquote class="passage">
+              <p>Bare metal reflects heat, so the camera shows a wrong temperature. Put a piece of matt tape on the metal and measure the tape.</p>
+              <cite>Procedure <span class="nowrap">SOP-07</span>, section 2.1 Shiny surfaces, version 1</cite>
+            </blockquote>
+          </details>
+          <details class="source">
+            <summary>
+              <span class="source-id">P12</span>
+              <span class="source-title">Electrical safety</span>
+              <span class="source-section">4.1 Distance from open parts</span>
+              <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            </summary>
+            <blockquote class="passage">
+              <p>Keep your hands and each tool 30&nbsp;cm or more from an open part that carries more than 50&nbsp;V. Use a cover if this distance is not possible.</p>
+              <cite>Policy <span class="nowrap">P12</span>, section 4.1 Distance from open parts, version 1</cite>
+            </blockquote>
+          </details>
+        </li>
+      </ol>
+    </div>
+
+    <form class="composer">
+      <label class="visually-hidden" for="message">Message</label>
+      <div class="composer-field">
+        <textarea id="message" rows="1" maxlength="2000" autocomplete="off" placeholder="Ask about equipment or manage a booking"></textarea>
+        <button class="send" type="submit">Send</button>
+      </div>
+      <p class="demo-note">Sample data. Today is January 14 on the demo clock.</p>
+    </form>
+  </main>
+</body>
+</html>
